@@ -55,6 +55,8 @@
   --color-border-strong: 138 121 101; /* border/control #8a7965 */
   --color-accent-sand: 226 194 149; /* accent/sand #e2c295 */
   --color-accent-clay: 212 155 133; /* accent/clay #d49b85 */
+  /* Le sable des pastilles, un sixième plus dense. Même teinte, le texte encre reste. */
+  --color-sand-dense: color-mix(in srgb, rgb(var(--color-border-strong)) 17%, rgb(var(--color-surface-emphasis)));
   --color-placeholder: 34 33 32; /* placeholder/strong */
   --color-placeholder-soft: 232 220 196; /* placeholder/soft */
   --color-media: 34 33 32; /* media/fallback */
@@ -104,6 +106,8 @@
   --size-icon-contact: 21px;
   --size-icon-18: 18px;
   --size-icon-collections: 14px;
+  /* Carré du C! : 4 px de marge de chaque côté du signe. */
+  --size-collections-mark: calc(var(--size-icon-collections) + 8px);
   --size-logo-w: 66px;
   --size-logo-compact-w: 50px;
   --size-quote-mark-w: 50px;
@@ -606,6 +610,24 @@ summary,
 
   .page-pills .chip:not([aria-pressed='true']):hover {
     background-color: rgb(var(--color-accent-sand));
+  }
+
+  /* Territoires : le sable un cran plus dense, le texte ne bouge pas. */
+  .home-territoires .chip:hover {
+    background-color: var(--color-sand-dense);
+  }
+
+  /* Recherche et menu : le disque suit le fond du bandeau. */
+  .header-bar-light .header-control:hover {
+    background-color: rgb(var(--color-surface-emphasis));
+  }
+
+  .header-bar-sand .header-control:hover {
+    background-color: var(--color-sand-dense);
+  }
+
+  .header-bar-dark .header-control:hover {
+    background-color: color-mix(in srgb, rgb(var(--color-accent-sand)) 16%, rgb(var(--color-collections)));
   }
 }
 

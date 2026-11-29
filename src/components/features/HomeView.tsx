@@ -448,10 +448,10 @@ export function SiteHeader({
     'pointer-events-auto flex items-center justify-between home-gutter',
     'transition-transform duration-200 ease-out motion-reduce:transition-none',
     dark
-      ? 'bg-collections text-[rgb(var(--color-accent-sand))]'
+      ? 'header-bar header-bar-dark bg-collections text-[rgb(var(--color-accent-sand))]'
       : sand
-        ? 'bg-[rgb(var(--color-surface-emphasis))] text-text'
-        : 'bg-[rgb(var(--color-background-warm))] text-text',
+        ? 'header-bar header-bar-sand bg-[rgb(var(--color-surface-emphasis))] text-text'
+        : 'header-bar header-bar-light bg-[rgb(var(--color-background-warm))] text-text',
     compact ? 'h-16 border-b py-2' : 'h-[var(--size-header)] py-3',
     compact
       ? dark
@@ -478,7 +478,7 @@ export function SiteHeader({
           aria-expanded={searchOpen}
           aria-haspopup="dialog"
           onClick={openSearch}
-          className={`chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
+          className={`header-control chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
         >
           <IconSearch className="size-[var(--size-icon-search)]" />
         </button>
@@ -488,7 +488,7 @@ export function SiteHeader({
           aria-expanded={menuOpen}
           aria-haspopup="dialog"
           onClick={openMenu}
-          className={`chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
+          className={`header-control chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
         >
           <IconMenu className="h-[var(--size-icon-18)] w-auto" />
         </button>
@@ -748,11 +748,11 @@ export function HomeView({
             key={item.category}
             type="button"
             onClick={item.espace ? () => onOpenGabarit(item.espace!) : undefined}
-            className="home-compact hit flex w-full items-start gap-3 border-t border-border pt-6 text-left"
+            className="home-compact hit flex w-full items-start gap-3 border-t border-border py-6 text-left last:pb-0"
           >
             <img src={item.image} alt="" className="home-viva-thumb size-20 shrink-0 object-cover" />
             <span className="min-w-0 flex-1">
-              <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
+              <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{item.title}</span>
               <span className={`${typography.uiCategory} mt-1 block text-[rgb(var(--color-text-brand))]`}>{item.category}</span>
             </span>
           </button>
