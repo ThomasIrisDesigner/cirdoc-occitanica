@@ -70,29 +70,29 @@ const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
 ]
 
 const COMPACTS: Array<{ category: string; title: string; image: string; espace?: EspaceKey }> = [
-  { category: 'Littérature', title: 'Lorem ipsum dolor', image: vivaThumb, espace: 'langue' },
-  { category: "Figures d'oc", title: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit', image: vivaThumb, espace: 'portraits' },
-  { category: 'Musiques', title: 'Lorem ipsum', image: vivaHero, espace: 'musique' },
-  { category: 'Histoires de…', title: 'Lorem ipsum dolor sit amet adipiscing', image: vivaThumb, espace: 'histoires' },
-  { category: 'Plein cadre', title: 'Lorem ipsum dolor sit amet', image: vivaHero, espace: 'cadre' },
+  { category: 'Littérature', title: 'Les troubadours et la fin’amor, une poésie d’amour et de guerre qui voyage encore', image: vivaThumb, espace: 'langue' },
+  { category: "Figures d'oc", title: 'Bernard Lubat, une vie de musicien entre l’improvisation, la scène et la transmission', image: vivaThumb, espace: 'portraits' },
+  { category: 'Musiques', title: 'La boha des Landes, une cornemuse que l’on fait encore sonner de village en village', image: vivaHero, espace: 'musique' },
+  { category: 'Histoires de…', title: 'Sur le Larzac, dix années d’une lutte racontée par celles et ceux qui l’ont tenue', image: vivaThumb, espace: 'histoires' },
+  { category: 'Plein cadre', title: 'Le carnaval de Limoux saisi en images : les bandes, les costumes, tout un hiver', image: vivaHero, espace: 'cadre' },
 ]
 
-const MOSAIC: Array<
-  Array<{
-    src: string
-    height: number
-    opacity?: number
-    fit?: 'cover-bottom' | 'contain'
-    crop?: { width: number; height: number; left: number; top: number }
-  }>
-> = [
+type MosaicCell = {
+  src: string
+  height: number
+  opacity?: number
+  fit?: 'cover-bottom' | 'contain'
+  crop?: { width: number; height: number; left: number; top: number }
+}
+
+const MOSAIC: MosaicCell[][] = [
   [
     { src: col1, height: 112, fit: 'cover-bottom' },
     { src: col2, height: 140, crop: { width: 163.74, height: 100, left: -55.5, top: 0 } },
     { src: col3, height: 170, fit: 'contain' },
   ],
   [
-    { src: col4, height: 139, crop: { width: 180.29, height: 98.55, left: -79.93, top: 2.16 } },
+    { src: col4, height: 139, crop: { width: 180.29, height: 100, left: -79.93, top: 0 } },
     { src: col5, height: 172, crop: { width: 114.51, height: 114.55, left: -7.26, top: -4.27 } },
     { src: col6, height: 142, opacity: 0.8, crop: { width: 100, height: 120.45, left: 0.37, top: -20.42 } },
   ],
@@ -102,6 +102,52 @@ const MOSAIC: Array<
     { src: col9, height: 140, crop: { width: 184.12, height: 100, left: -18.33, top: 0 } },
   ],
 ]
+
+/** Quatre colonnes dès 768. Mêmes cadrages, la colonne la plus courte fixe le bas du bloc. */
+const MOSAIC_WIDE: MosaicCell[][] = [
+  [MOSAIC[0][0], MOSAIC[1][0], MOSAIC[2][1]],
+  [MOSAIC[0][1], MOSAIC[1][1]],
+  [MOSAIC[2][0], MOSAIC[1][2]],
+  [MOSAIC[0][2], MOSAIC[2][2]],
+]
+
+function MosaicTrack({ columns, variant }: { columns: MosaicCell[][]; variant: 'short' | 'wide' }) {
+  return (
+    <div className={`home-mosaic-track home-mosaic-${variant} flex h-full gap-2 overflow-hidden`}>
+      {columns.map((column) => (
+        <div key={column[0].src} className="home-mosaic-col flex min-w-0 flex-1 flex-col gap-2">
+          {column.map((cell) => (
+            <div
+              key={cell.src}
+              className="home-mosaic-cell relative w-full overflow-hidden"
+              style={{ ['--cell-h' as string]: cell.height, opacity: cell.opacity ?? 0.9 }}
+            >
+              {cell.crop ? (
+                <img
+                  src={cell.src}
+                  alt=""
+                  className="absolute max-w-none"
+                  style={{
+                    width: `${cell.crop.width}%`,
+                    height: `${cell.crop.height}%`,
+                    left: `${cell.crop.left}%`,
+                    top: `${cell.crop.top}%`,
+                  }}
+                />
+              ) : (
+                <img
+                  src={cell.src}
+                  alt=""
+                  className={`size-full ${cell.fit === 'contain' ? 'object-contain' : 'object-cover object-bottom'}`}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export function ActionButton({
   children,
@@ -154,6 +200,24 @@ const UNE_SIDE_H = 319
 const UNE_GAP = 8
 const UNE_SLIDE_MS = 520
 
+function uneFrame(windowW: number) {
+  if (windowW >= 1100) {
+    const activeW = Math.round(windowW * 0.82)
+    return { activeW, sideW: activeW, activeH: 440, sideH: 416, stageH: 440 }
+  }
+  if (windowW >= 680) {
+    const activeW = Math.round(windowW * 0.78)
+    return { activeW, sideW: activeW, activeH: 400, sideH: 376, stageH: 400 }
+  }
+  return {
+    activeW: UNE_ACTIVE_W,
+    sideW: UNE_SIDE_W,
+    activeH: UNE_ACTIVE_H,
+    sideH: UNE_SIDE_H,
+    stageH: UNE_ACTIVE_H,
+  }
+}
+
 function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   const count = UNE_SLIDES.length
   const loop = [...UNE_SLIDES, ...UNE_SLIDES, ...UNE_SLIDES]
@@ -176,7 +240,8 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   }, [])
 
   const logical = ((pos % count) + count) % count
-  const translate = windowW / 2 - (pos * (UNE_SIDE_W + UNE_GAP) + UNE_ACTIVE_W / 2)
+  const frame = uneFrame(windowW)
+  const translate = windowW / 2 - (pos * (frame.sideW + UNE_GAP) + frame.activeW / 2)
 
   function settle(next: number) {
     const normalized = (((next % count) + count) % count) + count
@@ -209,19 +274,22 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   }
 
   return (
-    <section className="flex flex-col gap-6 px-4 py-6">
+    <section className="home-gutter flex flex-col gap-6 py-6">
       <div className="flex items-center justify-between">
-        <h1 className={typography.display}>À la Une</h1>
-        <SliderArrows
-          label="À la une"
-          onPrev={() => shift(-1)}
-          onNext={() => shift(1)}
-        />
+        <h1 className={`${typography.display} home-une-title`}>À la Une</h1>
+        <div className="home-une-nav">
+          <SliderArrows
+            label="À la une"
+            onPrev={() => shift(-1)}
+            onNext={() => shift(1)}
+          />
+        </div>
       </div>
       <div
         ref={windowRef}
         data-h-scroller="true"
-        className="h-[337px] touch-pan-y overflow-hidden"
+        className="touch-pan-y overflow-hidden"
+        style={{ height: frame.stageH }}
         onPointerDown={(event) => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
@@ -270,8 +338,8 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
                 }}
                 className="hit relative shrink-0 overflow-hidden text-left focus-ring-inset"
                 style={{
-                  width: isActive ? UNE_ACTIVE_W : UNE_SIDE_W,
-                  height: isActive ? UNE_ACTIVE_H : UNE_SIDE_H,
+                  width: isActive ? frame.activeW : frame.sideW,
+                  height: isActive ? frame.activeH : frame.sideH,
                   transition: motion
                     ? `width ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), height ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
                     : 'none',
@@ -287,7 +355,7 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
                     transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
-                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4">
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6">
                   <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
                   <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
                     Découvrir
@@ -321,9 +389,10 @@ export function SiteHeader({
 }: {
   go: (screen: Screen) => void
   onLogo?: () => void
-  tone?: 'light' | 'dark'
+  tone?: 'light' | 'dark' | 'sand'
 }) {
   const dark = tone === 'dark'
+  const sand = tone === 'sand'
   const headerRef = useRef<HTMLElement>(null)
   const [chrome, setChrome] = useState<'top' | 'hidden' | 'compact'>('top')
   const [searchOpen, setSearchOpen] = useState(false)
@@ -371,19 +440,25 @@ export function SiteHeader({
   }
   const control = dark
     ? 'border-[rgb(var(--color-accent-sand))] text-[rgb(var(--color-accent-sand))]'
-    : 'border-border'
+    : sand
+      ? 'border-[rgb(var(--color-border-strong))]'
+      : 'border-border'
   const compact = chrome === 'compact'
   const bar = [
-    'pointer-events-auto flex items-center justify-between px-4',
+    'pointer-events-auto flex items-center justify-between home-gutter',
     'transition-transform duration-200 ease-out motion-reduce:transition-none',
     dark
       ? 'bg-collections text-[rgb(var(--color-accent-sand))]'
-      : 'bg-[rgb(var(--color-background-warm))] text-text',
+      : sand
+        ? 'bg-[rgb(var(--color-surface-emphasis))] text-text'
+        : 'bg-[rgb(var(--color-background-warm))] text-text',
     compact ? 'h-16 border-b py-2' : 'h-[var(--size-header)] py-3',
     compact
       ? dark
         ? 'border-[rgb(var(--color-border-on-dark))]'
-        : 'border-border'
+        : sand
+          ? 'border-[rgb(var(--color-border-strong))]'
+          : 'border-border'
       : 'border-transparent',
     chrome === 'hidden' ? '-translate-y-full' : 'translate-y-0',
   ].join(' ')
@@ -443,6 +518,9 @@ export function SiteHeader({
   )
 }
 
+/** Emplacements des logos partenaires. La hauteur est fixe, la largeur suit le fichier. */
+const FOOTER_LOGO_SLOTS = [128, 96, 160, 112] as const
+
 function FooterPageLink({
   label,
   screen,
@@ -465,80 +543,100 @@ function FooterPageLink({
 
 export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
   return (
-    <footer className="bg-footer px-4 pt-6 text-[rgb(var(--color-background-warm))]">
-      <div className="py-6">
-        <Logo light />
-      </div>
-      <div className="flex flex-col gap-3 py-4">
-        <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Nous contacter</p>
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconContact className="h-[var(--size-icon-contact)] w-auto text-[rgb(var(--color-action-hover))]" />
-          </span>
-          <span>
-            <span className={`${typography.footerTitle} block`}>L'équipe</span>
-            <a
-              href="https://www.oc-cultura.eu/oc/descobrir/lequipa/"
-              className={typography.footerLinkQuiet}
-            >
-              www.oc-cultura.eu/oc/descobrir/lequipa/
-            </a>
-          </span>
+    <footer>
+      <div className="footer-body home-gutter bg-footer pt-6 text-[rgb(var(--color-background-warm))]">
+        <div className="footer-logo py-6">
+          <Logo light />
         </div>
-      </div>
-      <div className="flex flex-col gap-3 py-4">
-        <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Suivez-nous</p>
-        <div className="flex gap-4">
-          <span aria-label="Facebook" className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconFacebook className="h-5 w-auto text-[rgb(var(--color-action-hover))]" />
-          </span>
-          <span aria-label="Courriel" className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconMail className="h-auto w-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
-          </span>
-          <span aria-label="LinkedIn" className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconLinkedin className="h-[var(--size-icon-18)] w-auto text-[rgb(var(--color-action-hover))]" />
-          </span>
-          <span aria-label="Instagram" className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconInstagram className="size-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
-          </span>
-          <span aria-label="YouTube" className="grid size-9 place-items-center rounded-pill bg-text">
-            <IconYoutube className="h-auto w-5 text-[rgb(var(--color-action-hover))]" />
-          </span>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4 py-4">
-        <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>CIRDOC – Institut occitan de cultura</p>
-        <div className="flex gap-6">
-          <div className="space-y-1">
-            <p className={typography.footerTitle}>Mediatèca occitana</p>
-            <p className={typography.editorialSecondary}>1 bis boulevard Duguesclin</p>
-            <p className={typography.editorialSecondary}>34500 Béziers</p>
+        <div className="footer-columns">
+          <div className="footer-contact flex flex-col gap-3 py-4">
+            <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Nous contacter</p>
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconContact className="h-[var(--size-icon-contact)] w-auto text-[rgb(var(--color-action-hover))]" />
+              </span>
+              <span>
+                <span className={`${typography.footerTitle} block`}>L'équipe</span>
+                <a
+                  href="https://www.oc-cultura.eu/oc/descobrir/lequipa/"
+                  className={typography.footerLinkQuiet}
+                >
+                  www.oc-cultura.eu/oc/descobrir/lequipa/
+                </a>
+              </span>
+            </div>
           </div>
-          <div className="space-y-1">
-            <p className={typography.footerTitle}>Etnopòle occitan</p>
-            <p className={typography.editorialSecondary}>Place Recaborde</p>
-            <p className={typography.editorialSecondary}>64000 Pau</p>
+          <div className="footer-social flex flex-col gap-3 py-4">
+            <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Suivez-nous</p>
+            <div className="flex gap-4">
+              <span aria-label="Facebook" className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconFacebook className="h-5 w-auto text-[rgb(var(--color-action-hover))]" />
+              </span>
+              <span aria-label="Courriel" className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconMail className="h-auto w-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
+              </span>
+              <span aria-label="LinkedIn" className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconLinkedin className="h-[var(--size-icon-18)] w-auto text-[rgb(var(--color-action-hover))]" />
+              </span>
+              <span aria-label="Instagram" className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconInstagram className="size-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
+              </span>
+              <span aria-label="YouTube" className="grid size-9 place-items-center rounded-pill bg-text">
+                <IconYoutube className="h-auto w-5 text-[rgb(var(--color-action-hover))]" />
+              </span>
+            </div>
+          </div>
+          <div className="footer-places flex flex-col gap-4 py-4">
+            <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>CIRDOC – Institut occitan de cultura</p>
+            <div className="flex gap-10">
+              <div className="space-y-1">
+                <p className={typography.footerTitle}>Mediatèca occitana</p>
+                <p className={typography.editorialSecondary}>1 bis boulevard Duguesclin</p>
+                <p className={typography.editorialSecondary}>34500 Béziers</p>
+              </div>
+              <div className="space-y-1">
+                <p className={typography.footerTitle}>Etnopòle occitan</p>
+                <p className={typography.editorialSecondary}>Place Recaborde</p>
+                <p className={typography.editorialSecondary}>64000 Pau</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex h-8 items-center" aria-hidden>
-        <div className="h-px w-full bg-[rgb(var(--color-action-hover))]" />
-      </div>
-      <div className={`${typography.footerLink} pb-6 pt-4`}>
-        {INSTITUTION_PAGES.slice(0, 4).map((page) => (
-          <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
-        ))}
-        <div className="mt-2">
-          {INSTITUTION_PAGES.slice(4).map((page) => (
-            <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
-          ))}
-        </div>
-        <div className="mt-2 flex h-8 items-center px-4" aria-hidden>
+        <div className="footer-rule flex h-8 items-center" aria-hidden>
           <div className="h-px w-full bg-[rgb(var(--color-action-hover))]" />
         </div>
-        <p className={`${typography.footerCredit} mt-2 text-center`}>
-          © CIRDOC – Institut occitan de cultura
-        </p>
+        <div className={`${typography.footerLink} footer-legal pb-6 pt-4`}>
+          <div className="footer-legal-nav">
+            <div className="footer-legal-links">
+              {INSTITUTION_PAGES.slice(0, 4).map((page) => (
+                <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
+              ))}
+            </div>
+            <div className="footer-legal-rest mt-2">
+              {INSTITUTION_PAGES.slice(4).map((page) => (
+                <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
+              ))}
+            </div>
+          </div>
+          <div className="footer-credit-rule mt-2 flex h-8 items-center px-4" aria-hidden>
+            <div className="h-px w-full bg-[rgb(var(--color-action-hover))]" />
+          </div>
+          <p className={`${typography.footerCredit} footer-credit mt-2 text-center`}>
+            © CIRDOC – Institut occitan de cultura
+          </p>
+        </div>
+      </div>
+      <div className="footer-partners" role="region" aria-label="Logos des partenaires">
+        <div className="home-gutter footer-partners-row">
+          {FOOTER_LOGO_SLOTS.map((width, index) => (
+            <span
+              key={index}
+              className="footer-partner-logo footer-partner-slot"
+              style={{ width }}
+              aria-hidden="true"
+            />
+          ))}
+        </div>
       </div>
     </footer>
   )
@@ -560,16 +658,18 @@ export function HomeView({
 
       <UneCarousel onDiscover={() => onOpenGabarit('musique')} />
 
-      <section className="flex flex-col gap-6 px-4 pb-4 pt-6">
+      <section className="home-gutter flex flex-col gap-6 pb-8 pt-6">
         <div className="flex items-center justify-between">
           <h2 className={typography.heading}>Les espaces</h2>
-          <SliderArrows
-            label="Espaces"
-            onPrev={() => scrollRow(espacesRef.current, -1)}
-            onNext={() => scrollRow(espacesRef.current, 1)}
-          />
+          <div className="home-rail-nav">
+            <SliderArrows
+              label="Espaces"
+              onPrev={() => scrollRow(espacesRef.current, -1)}
+              onNext={() => scrollRow(espacesRef.current, 1)}
+            />
+          </div>
         </div>
-        <div ref={espacesRef} data-h-scroller="true" className="scrollbar-hidden -mr-4 flex gap-3 overflow-x-auto">
+        <div ref={espacesRef} data-h-scroller="true" className="home-espaces scrollbar-hidden -mr-4 flex gap-3 overflow-x-auto">
           {ESPACES.map((item) => (
             <button
               key={item.label}
@@ -597,16 +697,18 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 px-4 pb-6 pt-4">
+      <section className="home-gutter flex flex-col gap-4 pb-6 pt-4">
         <div className="flex items-center justify-between">
           <h2 className={typography.heading}>Nos territoires</h2>
-          <SliderArrows
-            label="Territoires"
-            onPrev={() => scrollRow(territoiresRef.current, -1)}
-            onNext={() => scrollRow(territoiresRef.current, 1)}
-          />
+          <div className="home-rail-nav">
+            <SliderArrows
+              label="Territoires"
+              onPrev={() => scrollRow(territoiresRef.current, -1)}
+              onNext={() => scrollRow(territoiresRef.current, 1)}
+            />
+          </div>
         </div>
-        <div ref={territoiresRef} data-h-scroller="true" className="scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto">
+        <div ref={territoiresRef} data-h-scroller="true" className="home-territoires scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto">
           {TERRITOIRES.map((item) => (
             <button
               key={item.label}
@@ -619,7 +721,7 @@ export function HomeView({
                     }
                   : undefined
               }
-              className={`${typography.uiLabel} chip shrink-0 rounded-pill bg-[rgb(var(--color-accent-sand))] px-4 py-2`}
+              className={`${typography.uiLabel} chip shrink-0 rounded-pill bg-[rgb(var(--color-surface-emphasis))] px-4 py-2`}
             >
               {item.label}
             </button>
@@ -627,80 +729,57 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="flex flex-col gap-6 px-4 py-10">
-        <h2 className={typography.title}>Cultura viva !</h2>
+      <section className="home-gutter flex flex-col gap-6 py-10">
+        <h2 className={`${typography.title} home-viva-title`}>Cultura viva !</h2>
+        <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">
-          <img src={vivaHero} alt="" className="h-[180px] w-full object-cover" />
+          <img src={vivaHero} alt="" className="home-viva-photo w-full object-cover" />
           <span className="flex flex-col gap-2 py-4">
-            <span className={`${typography.cardTitle} hit-title`}>Lorem ipsum dolor sit amet, consectetur adipiscing elit</span>
+            <span className={`${typography.cardTitle} hit-title`}>Le feu de la Saint-Jean rassemble encore les villages, d’un bout à l’autre du pays</span>
             <span className={`${typography.editorialLead} text-[rgb(var(--color-text-secondary))]`}>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem.
+              Chaque été, les mêmes gestes reviennent : le bûcher, la danse, le repas partagé. Une fête transmise sans mode d’emploi.
             </span>
             <span className={`${typography.uiCategory} pt-2 text-[rgb(var(--color-text-brand))]`}>Culture vivante</span>
           </span>
         </button>
+        <div className="home-viva-list flex flex-col">
         {COMPACTS.map((item) => (
           <button
             key={item.category}
             type="button"
             onClick={item.espace ? () => onOpenGabarit(item.espace!) : undefined}
-            className="hit flex w-full items-start gap-3 border-t border-border pt-6 text-left"
+            className="home-compact hit flex w-full items-start gap-3 border-t border-border pt-6 text-left"
           >
-            <img src={item.image} alt="" className="size-20 shrink-0 object-cover" />
+            <img src={item.image} alt="" className="home-viva-thumb size-20 shrink-0 object-cover" />
             <span className="min-w-0 flex-1">
               <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
               <span className={`${typography.uiCategory} mt-1 block text-[rgb(var(--color-text-brand))]`}>{item.category}</span>
             </span>
           </button>
         ))}
+        </div>
+        </div>
       </section>
 
-      <section className="bg-collections px-4 text-[rgb(var(--color-background-warm))]">
-        <div className="flex flex-col gap-4 pt-0">
-          <span className="grid size-10 place-items-center bg-[rgb(var(--color-action-hover))]">
-            <IconCollections className="h-6 w-auto text-text" />
-          </span>
-          <h2 className={typography.title}>Collections !</h2>
-        </div>
-        <p className={`${typography.editorialLead} mt-4`}>
-          Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
-        </p>
-        <div className="relative mt-4 h-[441px]">
-          <div className="flex h-full gap-2 overflow-hidden">
-            {MOSAIC.map((column) => (
-              <div key={column[0].src} className="flex min-w-0 flex-1 flex-col gap-2">
-                {column.map((cell) => (
-                  <div
-                    key={cell.src}
-                    className="relative w-full overflow-hidden"
-                    style={{ height: cell.height, opacity: cell.opacity ?? 0.9 }}
-                  >
-                    {cell.crop ? (
-                      <img
-                        src={cell.src}
-                        alt=""
-                        className="absolute max-w-none"
-                        style={{
-                          width: `${cell.crop.width}%`,
-                          height: `${cell.crop.height}%`,
-                          left: `${cell.crop.left}%`,
-                          top: `${cell.crop.top}%`,
-                        }}
-                      />
-                    ) : (
-                      <img
-                        src={cell.src}
-                        alt=""
-                        className={`size-full ${cell.fit === 'contain' ? 'object-contain' : 'object-cover object-bottom'}`}
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
+      <section className="home-collections bg-collections text-[rgb(var(--color-background-warm))]">
+        <div className="home-gutter home-collections-grid">
+          <div className="home-collections-copy">
+            <div className="flex flex-col gap-4 pt-0">
+              <span className="grid size-10 place-items-center bg-[rgb(var(--color-action-hover))]">
+                <IconCollections className="h-6 w-auto text-text" />
+              </span>
+              <h2 className={typography.title}>Collections !</h2>
+            </div>
+            <p className={`${typography.editorialLead} mt-2`}>
+              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
+            </p>
           </div>
-          <div className="absolute inset-x-0 bottom-0 flex h-[321px] items-end justify-center bg-gradient-to-t from-black to-transparent pb-12">
+          <div className="home-mosaic relative mt-6">
+          <MosaicTrack columns={MOSAIC} variant="short" />
+          <MosaicTrack columns={MOSAIC_WIDE} variant="wide" />
+          <div className="home-mosaic-fade absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t from-black to-transparent pb-12">
             <ActionButton onClick={() => go('collections')}>Explorer</ActionButton>
+          </div>
           </div>
         </div>
       </section>

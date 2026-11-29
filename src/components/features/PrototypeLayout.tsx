@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Network, QrCode, Smartphone, SwatchBook } from 'lucide-react'
+import { Monitor, Network, QrCode, Smartphone, SwatchBook } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import { PROJECT_DISPLAY_NAME, PROJECT_TYPE } from '@/config/project'
@@ -156,6 +156,19 @@ export function PrototypeLayout({
                 {allowSwitch && (
                   <button
                     type="button"
+                    aria-label="Vue élargie"
+                    onClick={() => selectView('desktop')}
+                    className={cn(
+                      'inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface',
+                      mode === 'desktop' && 'bg-secondary text-surface'
+                    )}
+                  >
+                    <Monitor className="h-4 w-4" />
+                  </button>
+                )}
+                {allowSwitch && (
+                  <button
+                    type="button"
                     aria-label="Vue mobile"
                     onClick={() => selectView('mobile')}
                     className={cn(
@@ -233,7 +246,7 @@ export function PrototypeLayout({
                     }}
                     onDragStart={(e) => e.preventDefault()}
                   >
-                    {children}
+                    <div className="page-canvas">{children}</div>
                   </div>
                 </div>
               </div>
@@ -247,7 +260,7 @@ export function PrototypeLayout({
               isRealMobileView ? 'min-h-dvh' : 'min-h-[calc(100dvh-32px)]'
             )}
           >
-            {children}
+            <div className="page-canvas">{children}</div>
           </div>
         )}
       </div>

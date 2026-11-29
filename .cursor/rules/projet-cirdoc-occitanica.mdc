@@ -24,3 +24,13 @@ alwaysApply: true
 - Typographie via `src/styles/typography.ts` (jamais inline). Interface en Bricolage Grotesque, lecture en Source Serif 4.
 - Page de référence : `/design-system`.
 
+# Livrable intégrateur
+
+À la fin, en une seule passe, pas au fil des écrans. Le prototype n’est pas la source que l’intégrateur doit mesurer.
+
+- Mettre à jour `public/integration/occitanica.css`, le zip, et la page `/integration`.
+- Traduire les paliers du prototype (container queries, classes `home-*`, utilitaires Tailwind) dans ses classes, en media queries sur la fenêtre.
+- Chaque comportement a sa règle et le palier écrit à côté. Un commentaire seul ne suffit pas.
+- La page `/integration` dit quoi poser sur quel bloc. Les chiffres restent dans le CSS.
+- La home responsive validée en fait partie : gouttière 16 / 24 / 40, colonne calée à 1280, logo inclus, À la une 56 px, tuiles 304 px, Cultura viva en deux colonnes, Collections (fenêtre raccourcie, gouttières 8 puis 16).
+

@@ -2,16 +2,28 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import introCadre from '@/assets/home/intro-cadre.jpg'
-import introCulture from '@/assets/home/intro-culture.png'
 import introFigures from '@/assets/home/intro-figures.jpg'
 import introHistoires from '@/assets/home/intro-histoires.jpg'
 import introLitterature from '@/assets/home/intro-litterature.jpg'
 import introMusiques from '@/assets/home/intro-musiques.jpg'
+import bandeauCadre from '../../../livrable/bandeaux-espaces/plein-cadre.jpg'
+import bandeauCadreLarge from '../../../livrable/bandeaux-espaces/plein-cadre-large.jpg'
+import bandeauCulture from '../../../livrable/bandeaux-espaces/culture-vivante.jpg'
+import bandeauCultureLarge from '../../../livrable/bandeaux-espaces/culture-vivante-large.jpg'
+import bandeauFigures from '../../../livrable/bandeaux-espaces/figures-oc.jpg'
+import bandeauFiguresLarge from '../../../livrable/bandeaux-espaces/figures-oc-large.jpg'
+import bandeauHistoires from '../../../livrable/bandeaux-espaces/histoires.jpg'
+import bandeauHistoiresLarge from '../../../livrable/bandeaux-espaces/histoires-large.jpg'
+import bandeauLitterature from '../../../livrable/bandeaux-espaces/litterature.jpg'
+import bandeauLitteratureLarge from '../../../livrable/bandeaux-espaces/litterature-large.jpg'
+import bandeauMusiques from '../../../livrable/bandeaux-espaces/musiques.jpg'
+import bandeauMusiquesLarge from '../../../livrable/bandeaux-espaces/musiques-large.jpg'
 import feteVisual from '@/assets/home/une-b.png'
 import { CollectionsShowcase } from '@/components/features/CollectionsShowcase'
 import { FiguresIndex } from '@/components/features/FiguresIndex'
 import { SiteFooter, SiteHeader, SliderArrows } from '@/components/features/HomeView'
 import { filtrePath } from '@/data/editorialArticle'
+import { padRailCards } from '@/data/railFill'
 import type { EspaceKey, Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
@@ -33,10 +45,10 @@ type EspacePage = {
   themes: string[]
   leadTag: string
   intro: string
+  /** Cadrage 6:1, à partir de la page large. Le 3:1 reste celui du téléphone. */
+  introWide: string
   /** Opacité du visuel d’en-tête, comme sur la maquette. */
   introOpacity: string
-  /** Absent : le visuel couvre tout l’en-tête. */
-  introCrop?: { width: string; height: string; left: string; top: string }
   cardImage: string
   collections: string
   /** Titre de l’article à la une. Absent : le lorem partagé des espaces. */
@@ -60,10 +72,11 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
     title: 'Culture vivante',
     themes: ['Fêtes', 'Carnaval', 'Sports & jeux', 'Gastronomie', 'Savoir-faire', 'Danses', 'Chants'],
     leadTag: 'Fêtes',
-    intro: introCulture,
+    intro: bandeauCulture,
+    introWide: bandeauCultureLarge,
     introOpacity: '0.08',
     cardImage: feteVisual,
-    collections: 'Fêtes et traditions à retrouver dans les collections.',
+    collections: 'Fêtes, danses et savoir-faire transmis, à retrouver dans les collections.',
     rails: [
       {
         title: 'Fêtes et célébrations',
@@ -105,11 +118,11 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
       'Contes & fables',
     ],
     leadTag: 'Poésie',
-    intro: introLitterature,
+    intro: bandeauLitterature,
+    introWide: bandeauLitteratureLarge,
     introOpacity: '0.08',
-    introCrop: { width: '104.58%', height: '259.15%', left: '-2.29%', top: '-11.38%' },
     cardImage: introLitterature,
-    collections: 'Textes et regards critiques',
+    collections: 'Textes, éditions et regards critiques conservés dans les collections.',
     rails: [
       taggedRail("Comprendre l'occitan", 'Linguistique'),
       taggedRail('Textes & littérature', 'Poésie'),
@@ -118,29 +131,40 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
   },
   portraits: {
     title: "Figures d'oc",
-    themes: ['Poètes', 'Musiciens', 'Militants', 'Conteurs'],
-    leadTag: 'Poètes',
+    themes: [
+      'Félibrige',
+      'Engagements politiques et sociaux',
+      'Transmission et éducation',
+      'Littérature et poésie',
+      'Chanson et musique',
+      'Théâtre',
+      'Recherche sur la langue',
+      'Histoire, patrimoine et traditions populaires',
+      'Arts visuels',
+      'Presse et médias',
+    ],
+    leadTag: 'Littérature et poésie',
     leadTitle: 'Portrait d’Alba Bonet',
-    intro: introFigures,
+    intro: bandeauFigures,
+    introWide: bandeauFiguresLarge,
     introOpacity: '0.08',
-    introCrop: { width: '100%', height: '437.2%', left: '0%', top: '-47.58%' },
     cardImage: introFigures,
-    collections: 'Parcours, portraits, engagements',
+    collections: 'Parcours, portraits et engagements puisés dans les collections.',
     rails: [
       {
         title: 'Figures historiques',
         cards: [
-          { title: 'Portrait d’Alba Bonet', tag: 'Poètes' },
-          { title: 'Portrait de Clara Martel', tag: 'Musiciens' },
-          { title: 'Portrait de Jeanne Rivel', tag: 'Militants' },
+          { title: 'Portrait d’Alba Bonet', tag: 'Littérature et poésie' },
+          { title: 'Portrait de Clara Martel', tag: 'Chanson et musique' },
+          { title: 'Portrait de Jeanne Rivel', tag: 'Engagements politiques et sociaux' },
         ],
       },
       {
         title: "Créateurs d'aujourd'hui",
         cards: [
-          { title: 'Portrait de Bernat Brana', tag: 'Conteurs' },
-          { title: 'Portrait de Martin Moral', tag: 'Poètes' },
-          { title: 'Portrait de Lise Vental', tag: 'Musiciens' },
+          { title: 'Portrait de Bernat Brana', tag: 'Transmission et éducation' },
+          { title: 'Portrait de Martin Moral', tag: 'Littérature et poésie' },
+          { title: 'Portrait de Lise Vental', tag: 'Chanson et musique' },
         ],
       },
     ],
@@ -149,11 +173,11 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
     title: 'Musiques',
     themes: ['Nova cançon', 'Œuvres musicales', 'Chansons actuelles', 'Organologie / Lutherie', 'Collectages'],
     leadTag: 'Collectages',
-    intro: introMusiques,
+    intro: bandeauMusiques,
+    introWide: bandeauMusiquesLarge,
     introOpacity: '0.08',
-    introCrop: { width: '100%', height: '221.59%', left: '0%', top: '-43.96%' },
     cardImage: introMusiques,
-    collections: 'Du son sous toutes ses formes',
+    collections: 'Collectages, chansons et instruments, du son sous toutes ses formes.',
     rails: [
       taggedRail('Archives sonores', 'Collectages'),
       taggedRail('Portraits de musiciens', 'Chansons actuelles'),
@@ -164,11 +188,11 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
     title: 'Histoires de…',
     themes: ['Histoire des idées', 'Politique et société', 'Événements', 'Lieux'],
     leadTag: 'Histoire des idées',
-    intro: introHistoires,
+    intro: bandeauHistoires,
+    introWide: bandeauHistoiresLarge,
     introOpacity: '0.12',
-    introCrop: { width: '100%', height: '438.09%', left: '0%', top: '-197.73%' },
     cardImage: introHistoires,
-    collections: 'Événements, luttes, idées',
+    collections: 'Luttes, idées et événements racontés par les fonds des collections.',
     rails: [
       taggedRail('Histoire des idées', 'Histoire des idées'),
       taggedRail('Politique et société', 'Politique et société'),
@@ -179,11 +203,11 @@ const PAGES: Partial<Record<EspaceKey, EspacePage>> = {
     title: 'Plein cadre',
     themes: ['Photographie', 'Arts plastiques', 'Cinéma', 'Affiches et éphémères', "Films d'archives"],
     leadTag: 'Photographie',
-    intro: introCadre,
+    intro: bandeauCadre,
+    introWide: bandeauCadreLarge,
     introOpacity: '0.08',
-    introCrop: { width: '140.38%', height: '622.15%', left: '0%', top: '-250.9%' },
     cardImage: introCadre,
-    collections: 'Des images en perspective',
+    collections: 'Photographies, affiches et films, des images à regarder de près.',
     rails: [
       taggedRail('Photographie', 'Photographie'),
       taggedRail('Cinéma', 'Cinéma'),
@@ -279,6 +303,11 @@ export function EspacePageView({
 
   useLayoutEffect(() => {
     const row = pillsRef.current
+    const scroller =
+      row?.closest<HTMLElement>('[data-page-scroll]') ??
+      document.querySelector<HTMLElement>('[data-page-scroll]')
+    if (scroller) scroller.scrollTop = 0
+    else window.scrollTo(0, 0)
     if (!row) return
     const pill = theme ? row.querySelector<HTMLElement>('[aria-pressed="true"]') : null
     if (!pill) {
@@ -295,9 +324,9 @@ export function EspacePageView({
 
   return (
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
-      <SiteHeader go={go} onLogo={() => go('home')} />
+      <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
-      <section className="relative overflow-hidden px-4 pb-6 pt-8">
+      <section className="page-intro relative overflow-hidden pb-6 pt-8">
         <div className="absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
         <div
           className="absolute inset-0 overflow-hidden mix-blend-luminosity"
@@ -306,39 +335,30 @@ export function EspacePageView({
           <img
             src={page.intro}
             alt=""
-            className={
-              page.introCrop
-                ? 'absolute max-w-none'
-                : 'absolute inset-0 size-full object-cover'
-            }
-            style={
-              page.introCrop
-                ? {
-                    width: page.introCrop.width,
-                    height: page.introCrop.height,
-                    left: page.introCrop.left,
-                    top: page.introCrop.top,
-                  }
-                : undefined
-            }
+            className="page-intro-short absolute inset-0 size-full object-cover"
+          />
+          <img
+            src={page.introWide}
+            alt=""
+            className="page-intro-wide absolute inset-0 size-full object-cover"
           />
         </div>
-        <div className="relative flex flex-col gap-3">
+        <div className="home-gutter relative flex flex-col gap-3">
           <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Les espaces</p>
           <h1 className={typography.title}>{page.title}</h1>
         </div>
       </section>
 
       {theme ? null : (
-        <section className="flex flex-col gap-6 px-4 pb-6 pt-6">
-          <h2 className={typography.heading}>À la une</h2>
+        <section className="home-gutter flex flex-col gap-6 pb-6 pt-6">
+          <h2 className={`${typography.heading} espace-une-heading`}>À la une</h2>
           <button
             type="button"
             onClick={() => onOpenGabarit(espace)}
-            className="hit flex w-full flex-col gap-4 text-left"
+            className="espace-une hit flex w-full flex-col gap-4 text-left"
           >
-            <img src={page.cardImage} alt="" className="h-[200px] w-full object-cover" />
-            <span className="flex flex-col gap-2">
+            <img src={page.cardImage} alt="" className="espace-une-photo w-full object-cover" />
+            <span className="espace-une-copy flex flex-col gap-2">
               <span className={`${typography.cardTitle} hit-title`}>{page.leadTitle ?? LEAD_TITLE}</span>
               <span className={`${typography.editorialLead} text-[rgb(var(--color-text-secondary))]`}>{LEAD_CHAPO}</span>
               {page.leadTag ? (
@@ -350,10 +370,11 @@ export function EspacePageView({
       )}
 
       {page.themes.length > 0 ? (
+        <div className="home-gutter pt-6">
         <div
           ref={pillsRef}
           data-h-scroller="true"
-          className="scrollbar-hidden flex gap-2 overflow-x-auto px-4 pt-6"
+          className="page-rail page-pills scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto"
         >
           {page.themes.map((item) => {
             const active = theme === item
@@ -374,11 +395,12 @@ export function EspacePageView({
             )
           })}
         </div>
+        </div>
       ) : null}
 
       {theme ? (
         tagged.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-x-2 gap-y-6 px-4 pb-8 pt-6">
+          <ul className="espace-tag-list home-gutter grid grid-cols-2 gap-x-2 gap-y-6 pb-8 pt-6">
             {tagged.map((card) => (
               <li key={card.title}>
                 <button
@@ -393,12 +415,12 @@ export function EspacePageView({
             ))}
           </ul>
         ) : (
-          <p className={`${typography.uiCaption} px-4 py-8 text-[rgb(var(--color-text-secondary))]`}>
+          <p className={`${typography.uiCaption} home-gutter py-8 text-[rgb(var(--color-text-secondary))]`}>
             Aucun article pour l’instant.
           </p>
         )
       ) : page.rails.map((rail, index) => (
-        <section key={rail.title} className="flex flex-col gap-6 px-4 pb-6 pt-4">
+        <section key={rail.title} className="home-gutter flex flex-col gap-4 pb-4 pt-4">
           <div className="flex items-center justify-between">
             <h2 className={typography.heading}>{rail.title}</h2>
             {rail.cards.length > 1 ? (
@@ -414,16 +436,16 @@ export function EspacePageView({
               railRefs.current[index] = node
             }}
             data-h-scroller="true"
-            className="scrollbar-hidden -mr-4 flex gap-4 overflow-x-auto"
+            className="page-rail scrollbar-hidden -mr-4 flex gap-4 overflow-x-auto"
           >
-            {rail.cards.map((card) => (
+            {padRailCards(rail.cards, index * 6).map((card) => (
               <button
                 key={card.title}
                 type="button"
                 onClick={() => onOpenGabarit(espace)}
                 className="hit flex w-60 shrink-0 flex-col gap-3 text-left"
               >
-                <img src={page.cardImage} alt="" className="h-[140px] w-full object-cover" />
+                <img src={card.image} alt="" className="page-card-photo w-full object-cover" />
                 <span className="flex flex-col gap-2">
                   <span className={`${typography.cardTitleCompact} hit-title`}>{card.title}</span>
                   {card.tag ? (
@@ -441,7 +463,7 @@ export function EspacePageView({
       )}
 
       {theme ? null : (
-        <section className="px-4 py-6">
+        <section className="collections-band home-gutter pb-10">
           <CollectionsShowcase caption={page.collections} onOpen={() => go('collections')} />
         </section>
       )}

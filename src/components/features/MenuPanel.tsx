@@ -34,7 +34,7 @@ const rowFocus =
 const currentItem = 'text-[rgb(var(--color-action))]'
 
 function GroupRule() {
-  return <div className="mx-6 my-4 h-px bg-[rgb(var(--color-border-strong))]" aria-hidden />
+  return <div className="menu-rule my-4 h-px bg-[rgb(var(--color-border-strong))]" aria-hidden />
 }
 
 export function MenuPanel({
@@ -71,7 +71,7 @@ export function MenuPanel({
       <h1 id={titleId} className="sr-only">
         Menu
       </h1>
-      <div className="flex shrink-0 touch-none items-center justify-between px-4 py-3">
+      <div className="menu-bar flex shrink-0 touch-none items-center justify-between py-3">
         <button type="button" onClick={onLogo} aria-label="Accueil" className="text-left">
           {logo}
         </button>
@@ -99,8 +99,9 @@ export function MenuPanel({
       </div>
 
       <div className="scrollbar-hidden min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-none pb-8">
-        <p className={`${typography.uiCategory} px-6 pb-2 pt-6 text-[rgb(var(--color-text-secondary))]`}>Les espaces</p>
-        <ul>
+        <div className="menu-sheet">
+        <p className={`${typography.uiCategory} menu-label pb-2 pt-6 text-[rgb(var(--color-text-secondary))]`}>Les espaces</p>
+        <ul className="menu-espaces">
           {ESPACES.map((espace) => {
             const current = pathname === `/espaces/${espace.key}` || pathname.startsWith(`/espaces/${espace.key}/`)
             return (
@@ -109,7 +110,7 @@ export function MenuPanel({
                 type="button"
                 onClick={() => go(`espace-${espace.key}`)}
                 aria-current={current ? 'page' : undefined}
-                className={`${typography.menuItem} flex w-full items-center px-6 py-4 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${current ? currentItem : ''}`}
+                className={`${typography.menuItem} flex w-full items-center py-4 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${current ? currentItem : ''}`}
               >
                 {espace.label}
               </button>
@@ -120,12 +121,12 @@ export function MenuPanel({
 
         <GroupRule />
 
-        <p className={`${typography.uiCategory} px-6 pb-2 pt-4 text-[rgb(var(--color-text-secondary))]`}>Les documents</p>
+        <p className={`${typography.uiCategory} menu-label pb-2 pt-4 text-[rgb(var(--color-text-secondary))]`}>Les documents</p>
         <button
           type="button"
           onClick={() => go('collections')}
           aria-current={collectionsCurrent ? 'page' : undefined}
-          className={`${typography.menuItem} flex w-full items-center gap-2 px-6 py-4 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${collectionsCurrent ? currentItem : ''}`}
+          className={`${typography.menuItem} menu-collections flex w-full items-center gap-2 py-4 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${collectionsCurrent ? currentItem : ''}`}
         >
           <span
             aria-hidden
@@ -138,8 +139,8 @@ export function MenuPanel({
 
         <GroupRule />
 
-        <p className={`${typography.uiCategory} px-6 pb-2 pt-4 text-[rgb(var(--color-text-secondary))]`}>Territoires</p>
-        <ul>
+        <p className={`${typography.uiCategory} menu-label pb-2 pt-4 text-[rgb(var(--color-text-secondary))]`}>Territoires</p>
+        <ul className="menu-territoires">
           {TERRITOIRES.map((territoire) => {
             const key = territoire.key
             return (
@@ -149,12 +150,12 @@ export function MenuPanel({
                   type="button"
                   onClick={() => go(`territoire-${key}`)}
                   aria-current={pathname === `/territoires/${key}` ? 'page' : undefined}
-                  className={`${typography.menuItemQuiet} flex w-full items-center px-6 py-2 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${pathname === `/territoires/${key}` ? currentItem : ''}`}
+                  className={`${typography.menuItemQuiet} flex w-full items-center py-2 text-left active:bg-[rgb(var(--color-surface-emphasis))] ${rowFocus} ${pathname === `/territoires/${key}` ? currentItem : ''}`}
                 >
                   {territoire.label}
                 </button>
               ) : (
-                <p className={`${typography.menuItemQuiet} px-6 py-2 text-[rgb(var(--color-text-secondary))]`}>
+                <p className={`${typography.menuItemQuiet} py-2 text-[rgb(var(--color-text-secondary))]`}>
                   {territoire.label}
                 </p>
               )}
@@ -162,6 +163,7 @@ export function MenuPanel({
             )
           })}
         </ul>
+        </div>
       </div>
     </div>,
     root,

@@ -36,7 +36,7 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
   const names = open ? GROUPS.get(open) : undefined
 
   return (
-    <section aria-labelledby={headingId} className="px-4 pt-8 pb-6">
+    <section aria-labelledby={headingId} className="home-gutter pt-8 pb-6">
       <div className="flex flex-col gap-6 bg-[rgb(var(--color-surface-emphasis))] px-4 pb-4 pt-6">
         <div className="flex flex-col gap-3">
           <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Index</p>

@@ -712,7 +712,7 @@ export function EditorialArticle({
 
   return (
     <div className="bg-surface text-text">
-      <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} />
+      <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} tone="sand" />
 
       <article>
         <header className="flex flex-col gap-4 bg-[rgb(var(--color-surface-emphasis))] p-6">

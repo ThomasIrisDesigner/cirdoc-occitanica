@@ -603,6 +603,10 @@ summary,
   .chip-icon:hover {
     background-color: color-mix(in srgb, currentColor 12%, transparent);
   }
+
+  .page-pills .chip:not([aria-pressed='true']):hover {
+    background-color: rgb(var(--color-accent-sand));
+  }
 }
 
 .hit-action:active,
@@ -618,6 +622,452 @@ summary,
     display: none;
     width: 0;
     height: 0;
+  }
+}
+
+/* La largeur qui compte est celle de la page, pas celle de la fenêtre.
+   Le cadre téléphone mesure 390 px : ces règles n'y entrent pas. */
+.page-canvas,
+[data-overlay-root] {
+  container-type: inline-size;
+  container-name: page;
+}
+
+.home-gutter {
+  padding-inline: var(--gutter-page);
+}
+
+/* Menu : le téléphone garde la liste. La barre est à 16 px, les entrées à 24 px. */
+.menu-bar {
+  padding-inline: var(--space-4);
+}
+
+.menu-sheet {
+  padding-inline: var(--space-6);
+}
+
+.home-viva-photo {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Collage calé sur le mobile (358 × 441). Il grandit avec la page, le cadre ne change pas. */
+.home-mosaic {
+  container-type: inline-size;
+  aspect-ratio: 358 / 441;
+}
+
+.home-mosaic-wide {
+  display: none;
+}
+
+.home-mosaic-cell {
+  height: calc((100cqi - 16px) / 342 * var(--cell-h));
+  flex-shrink: 0;
+}
+
+.home-mosaic-fade {
+  height: 321px;
+}
+
+.home-territoires .chip {
+  --chip-rest: rgb(var(--color-surface-emphasis));
+}
+
+/* Bandeau espace : le 3:1 sur le téléphone, le 6:1 dès que la page s'élargit. */
+.page-intro-wide {
+  display: none;
+}
+
+/* Filtres d'espace et de territoire : le même trait que les tags d'article, à toutes les largeurs. */
+.page-pills .chip {
+  border: 1px solid transparent;
+}
+
+.page-pills .chip:not([aria-pressed='true']) {
+  background-color: transparent;
+  border-color: rgb(var(--color-border));
+  --chip-rest: transparent;
+}
+
+/* Carte d’article des rails espace et territoire : 240 × 140, le ratio ne bouge pas. */
+.page-card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 240 / 140;
+  object-fit: cover;
+}
+
+/* Une d’espace : 16/9. À partir de 1024 le texte passe à droite, sur le fond de page. */
+.espace-une-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.collections-showcase-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Un peu plus d'air qu'entre deux carrousels, sans creuser le téléphone. */
+.collections-band {
+  padding-top: calc(var(--space-16) + var(--space-4));
+}
+
+.collections-showcase-mosaic,
+.collections-showcase-mark {
+  display: none;
+}
+
+/* Logos partenaires : hauteur fixe, largeur du fichier, retour à la ligne. Le cadre est l'emplacement. */
+.footer-partners {
+  background-color: rgb(var(--color-background-warm));
+}
+
+.footer-partners-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6) var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.footer-partner-logo {
+  display: block;
+  flex: 0 1 auto;
+  height: 32px;
+  width: auto;
+  max-width: min(160px, calc((100% - var(--space-8)) / 2));
+  object-fit: contain;
+}
+
+.footer-partner-slot {
+  border: 1px solid rgb(var(--color-border-strong));
+}
+
+@container page (min-width: 768px) {
+  .home-gutter {
+    padding-inline: var(--space-6);
+  }
+
+  .home-espaces,
+  .home-territoires,
+  .page-rail {
+    margin-right: 0;
+  }
+
+  .page-intro-short {
+    display: none;
+  }
+
+  .page-intro-wide {
+    display: block;
+  }
+
+  /* Filtres : tout est visible, le rang passe à la ligne. */
+  .page-pills {
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: var(--space-2);
+  }
+
+  /* Collections : le titre à gauche, la mosaïque tient la largeur du carrousel et se rogne à droite. */
+  .collections-showcase {
+    width: 100%;
+    max-width: none;
+  }
+
+  .collections-showcase-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .collections-showcase-copy {
+    order: -1;
+    flex: none;
+    width: 240px;
+    max-width: none;
+    /* Le carré du logo touche le haut du bloc, le texte reste dessous. */
+    margin-top: calc(var(--space-4) * -1);
+  }
+
+  .collections-showcase-mark {
+    display: grid;
+    width: var(--space-10);
+    height: var(--space-10);
+    margin-bottom: var(--space-6);
+    place-items: center;
+    background-color: rgb(var(--color-action-hover));
+  }
+
+  .collections-showcase-media {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .collections-showcase-slides {
+    display: none;
+  }
+
+  /* Carrés de 248 px : les 208 du rythme des cartes, plus les 40 px du bloc. */
+  .collections-showcase-mosaic {
+    display: block;
+    position: relative;
+    height: 248px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .collections-showcase-row {
+    display: flex;
+    gap: var(--space-4);
+    height: 248px;
+  }
+
+  .collections-showcase-cell {
+    position: relative;
+    flex: none;
+    width: 248px;
+    height: 248px;
+    overflow: hidden;
+  }
+
+  .collections-showcase-fade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 128px;
+    background: linear-gradient(to right, transparent, rgb(var(--color-collections)));
+    pointer-events: none;
+  }
+
+  .territoire-map svg {
+    width: auto;
+    max-width: 100%;
+    max-height: 480px;
+    margin-inline: auto;
+  }
+
+  .home-espaces .chip-card {
+    width: 304px;
+    --size-mark-w: 61.3px;
+    --size-mark-h: 76px;
+  }
+
+  .home-viva-thumb {
+    width: 128px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-viva-list .home-compact {
+    align-items: center;
+    border-top: 0;
+    border-bottom: 1px solid rgb(var(--color-border));
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .home-viva-list .home-compact:first-child {
+    padding-top: 0;
+  }
+
+  .home-viva-list .home-compact:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* Pied de page : contact et réseaux côte à côte, adresses sur la ligne suivante. */
+  .footer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-10);
+    align-items: start;
+  }
+
+  .footer-places {
+    grid-column: 1 / -1;
+  }
+
+  .footer-legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
+  }
+
+  .footer-legal-links,
+  .footer-legal-rest {
+    display: contents;
+  }
+
+  .footer-legal .hit {
+    width: auto;
+    min-height: var(--space-8);
+  }
+
+  .footer-credit-rule {
+    display: none;
+  }
+
+  .footer-credit {
+    text-align: left;
+  }
+
+  .footer-partners-row {
+    gap: var(--space-6) var(--space-10);
+    padding-block: var(--space-10);
+  }
+
+  .footer-partner-logo {
+    height: 40px;
+    max-width: min(200px, calc((100% - var(--space-10) * 3) / 4));
+  }
+
+  /* Mosaïque collections : 4 colonnes, les proportions du téléphone, le bas remonte sur la colonne la plus courte. */
+  .home-mosaic-short {
+    display: none;
+  }
+
+  .home-mosaic-wide {
+    display: flex;
+  }
+
+  .home-mosaic {
+    aspect-ratio: 944 / 621;
+  }
+
+  .home-mosaic-cell {
+    height: calc((100cqi - 24px) / 456 * var(--cell-h));
+  }
+
+  .home-mosaic-fade {
+    height: 176px;
+  }
+
+  /* Menu : deux colonnes, la même gouttière que la page. Les entrées se lisent de haut en bas. */
+  .menu-bar,
+  .menu-sheet {
+    padding-inline: var(--space-6);
+  }
+
+  .menu-espaces,
+  .menu-territoires {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-10);
+  }
+
+  .menu-espaces {
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .menu-territoires {
+    grid-template-rows: repeat(4, auto);
+  }
+}
+
+@container page (min-width: 1024px) {
+  .home-gutter {
+    padding-inline: var(--space-10);
+  }
+
+  .home-viva-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .page-intro {
+    padding-block: var(--space-16);
+  }
+
+  .espace-une-heading {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .espace-une {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .espace-une-copy {
+    justify-content: center;
+    background-color: rgb(var(--color-surface-subtle));
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .espace-tag-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  /* Pied de page : les trois blocs au contenu, l'espace libre se partage en deux écarts égaux. */
+  .footer-columns {
+    grid-template-columns: max-content max-content max-content;
+    justify-content: space-between;
+  }
+
+  .footer-places {
+    grid-column: auto;
+  }
+
+  .menu-bar,
+  .menu-sheet {
+    padding-inline: var(--space-10);
+  }
+}
+
+@container page (min-width: 1280px) {
+  .home-gutter {
+    padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
+  }
+
+  .menu-bar,
+  .menu-sheet {
+    padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
+  }
+
+  .home-une-title {
+    font-size: 56px;
+  }
+
+  .home-viva-layout {
+    column-gap: var(--space-10);
+  }
+
+  .home-mosaic-track,
+  .home-mosaic-col {
+    gap: var(--space-4);
+  }
+
+  .home-mosaic {
+    aspect-ratio: 1219 / 797;
+  }
+
+  .home-mosaic-cell {
+    height: calc((100cqi - 48px) / 456 * var(--cell-h));
+    flex-shrink: 0;
+  }
+
+  .home-mosaic-fade {
+    padding-bottom: var(--space-16);
   }
 }
 

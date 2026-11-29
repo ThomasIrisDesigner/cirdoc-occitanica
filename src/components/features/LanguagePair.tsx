@@ -5,7 +5,7 @@ import { typography } from '@/styles/typography'
 
 const LANG_STORAGE_KEY = 'occ-lang'
 
-export function LanguagePair({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+export function LanguagePair({ tone = 'light' }: { tone?: 'light' | 'dark' | 'sand' }) {
   const [lang, setLang] = useState<'fr' | 'oc'>(() => {
     try {
       return sessionStorage.getItem(LANG_STORAGE_KEY) === 'oc' ? 'oc' : 'fr'
@@ -39,7 +39,11 @@ export function LanguagePair({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   return (
     <div
       className={`flex h-12 items-stretch rounded-pill border px-1 ${
-        tone === 'dark' ? 'border-[rgb(var(--color-accent-sand))]' : 'border-border'
+        tone === 'dark'
+          ? 'border-[rgb(var(--color-accent-sand))]'
+          : tone === 'sand'
+            ? 'border-[rgb(var(--color-border-strong))]'
+            : 'border-border'
       }`}
     >
       {(['fr', 'oc'] as const).map((code) => (
