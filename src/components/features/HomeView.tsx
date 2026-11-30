@@ -69,11 +69,11 @@ const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
   { label: 'Dauphiné', key: null },
 ]
 
-const COMPACTS: Array<{ category: string; title: string; image: string; espace?: EspaceKey }> = [
+const COMPACTS: Array<{ category: string; title: string; image: string; espace?: EspaceKey; href?: string }> = [
   { category: 'Littérature', title: 'Les troubadours et la fin’amor, une poésie d’amour et de guerre qui voyage encore', image: vivaThumb, espace: 'langue' },
   { category: "Figures d'oc", title: 'Bernard Lubat, une vie de musicien entre l’improvisation, la scène et la transmission', image: vivaThumb, espace: 'portraits' },
   { category: 'Musiques', title: 'La boha des Landes, une cornemuse que l’on fait encore sonner de village en village', image: vivaHero, espace: 'musique' },
-  { category: 'Histoires de…', title: 'Sur le Larzac, dix années d’une lutte racontée par celles et ceux qui l’ont tenue', image: vivaThumb, espace: 'histoires' },
+  { category: 'Histoires de…', title: '[Grand format] Sur le Larzac, dix années d’une lutte racontée par celles et ceux qui l’ont tenue', image: vivaThumb, href: '/dossiers/lutte-du-larzac' },
   { category: 'Plein cadre', title: 'Le carnaval de Limoux saisi en images : les bandes, les costumes, tout un hiver', image: vivaHero, espace: 'cadre' },
 ]
 
@@ -645,9 +645,11 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
 export function HomeView({
   go,
   onOpenGabarit,
+  onPath,
 }: {
   go: (screen: Screen) => void
   onOpenGabarit: (espace: EspaceKey) => void
+  onPath: (path: string) => void
 }) {
   const espacesRef = useRef<HTMLDivElement>(null)
   const territoiresRef = useRef<HTMLDivElement>(null)
@@ -747,7 +749,13 @@ export function HomeView({
           <button
             key={item.category}
             type="button"
-            onClick={item.espace ? () => onOpenGabarit(item.espace!) : undefined}
+            onClick={
+              item.href
+                ? () => onPath(item.href!)
+                : item.espace
+                  ? () => onOpenGabarit(item.espace!)
+                  : undefined
+            }
             className="home-compact hit flex w-full items-start gap-3 border-t border-border py-6 text-left last:pb-0"
           >
             <img src={item.image} alt="" className="home-viva-thumb size-20 shrink-0 object-cover" />

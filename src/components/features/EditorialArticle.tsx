@@ -35,11 +35,22 @@ type AroundItem = {
 
 type ReadingPage = EditorialArticleContent | InstitutionPageContent
 
+export type ArticleSeries = {
+  title: string
+  to: string
+  index: number
+  total: number
+  previous?: { title: string; to: string }
+  next?: { title: string; to: string }
+}
+
 type EditorialArticleProps = {
   onNavigate: (screen: Screen) => void
   onPath: (path: string) => void
   crumbs: Crumb[]
   article?: ReadingPage
+  /** Place de cet article dans un dossier. Absent pour un article seul. */
+  series?: ArticleSeries
 }
 
 const RELATED_IMAGES = [uneB, uneA, uneD, uneC]
@@ -567,6 +578,29 @@ function BodyBlock({ block, onPath }: { block: EditorialBlock; onPath: (path: st
     return <Quote text={block.text} attribution={block.attribution} />
   }
 
+  if (block.type === 'verse') {
+    return (
+      <figure className="verse">
+        <div className="verse-fit">
+          <div className="verse-lines">
+            {block.lines.map((line, index) =>
+              line === '' ? (
+                <div key={index} className="verse-stanza" aria-hidden />
+              ) : (
+                <p key={index}>{line}</p>
+              ),
+            )}
+          </div>
+          {block.source ? (
+            <figcaption className={`${typography.uiCaption} mt-2 text-[rgb(var(--color-text-secondary))]`}>
+              {block.source}
+            </figcaption>
+          ) : null}
+        </div>
+      </figure>
+    )
+  }
+
   if (block.type === 'pair') return <PairBlock block={block} onPath={onPath} />
   if (block.type === 'video') return <VideoBlock block={block} onPath={onPath} />
   if (block.type === 'audio') return <AudioBlock block={block} onPath={onPath} />
@@ -669,6 +703,7 @@ export function EditorialArticle({
   onPath,
   crumbs,
   article = EDITORIAL_ARTICLE,
+  series,
 }: EditorialArticleProps) {
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const corpus = 'espace' in article ? article : undefined
@@ -775,6 +810,20 @@ export function EditorialArticle({
               {authorLine(corpus.author)}
             </p>
           ) : null}
+          {series ? (
+            <button
+              type="button"
+              onClick={() => onPath(series.to)}
+              className={`flex flex-col items-start gap-1 text-left ${focusRing}`}
+            >
+              <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
+                Partie {series.index} sur {series.total}
+              </span>
+              <span className={`${typography.uiCaption} hit-title text-[rgb(var(--color-text-secondary))]`}>
+                {series.title}
+              </span>
+            </button>
+          ) : null}
         </header>
 
         {article.heroSrc ? (
@@ -877,6 +926,33 @@ export function EditorialArticle({
         ) : null}
       </article>
 
+      {series && (series.previous || series.next) ? (
+        <nav
+          aria-label="Parties du dossier"
+          className={`grid border-t border-[rgb(var(--color-border))] ${series.previous && series.next ? 'grid-cols-2' : 'grid-cols-1'}`}
+        >
+          {series.previous ? (
+            <button
+              type="button"
+              onClick={() => onPath(series.previous!.to)}
+              className={`hit flex flex-col gap-1 px-6 py-6 text-left ${focusRing}`}
+            >
+              <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie précédente</span>
+              <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.previous.title}</span>
+            </button>
+          ) : null}
+          {series.next ? (
+            <button
+              type="button"
+              onClick={() => onPath(series.next!.to)}
+              className={`hit flex flex-col gap-1 px-6 py-6 text-left ${focusRing} ${series.previous ? 'border-l border-[rgb(var(--color-border))]' : ''}`}
+            >
+              <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie suivante</span>
+              <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.next.title}</span>
+            </button>
+          ) : null}
+        </nav>
+      ) : null}
       <RelatedRail items={around} />
       <SiteFooter go={onNavigate} />
     </div>

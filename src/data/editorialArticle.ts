@@ -4,6 +4,7 @@ import slideC from '@/assets/home/une-c.png'
 import larzacHero from '@/assets/home/col-1.png'
 import slidePortrait from '@/assets/home/intro-figures.jpg'
 import { gallicaResultsUrl } from '@/lib/gallica'
+import { findDossierPart } from '@/data/dossiers'
 import { ESPACE_KEYS, type EspaceKey, type Screen, type TerritoireKey } from '@/lib/prototypeRoutes'
 
 /**
@@ -25,6 +26,7 @@ export type EditorialBlock = (
   | { type: 'heading'; text: string }
   | { type: 'paragraph'; text: string | TextRun[] }
   | { type: 'quote'; text: string; attribution: string }
+  | { type: 'verse'; lines: string[]; source?: string }
   | { type: 'figure'; src?: string; caption: string | TextRun[]; credit: string | TextRun[] }
   | {
       type: 'pair'
@@ -433,6 +435,8 @@ export function getEditorialArticle(
   espace: string,
   slug: string,
 ): EditorialArticleContent | undefined {
+  const membership = findDossierPart(espace, slug)
+  if (membership) return membership.dossier.parts[membership.index].article
   const found = ARTICLES.find((article) => article.espace === espace && article.slug === slug)
   if (found) return found
   if (slug !== EDITORIAL_SPECIMEN.slug) return undefined
@@ -442,10 +446,33 @@ export function getEditorialArticle(
     label,
     href: filtrePath(`/espaces/${key}`, label),
   }))
+  const blocks =
+    key === 'langue'
+      ? [
+          EDITORIAL_SPECIMEN.blocks[0],
+          {
+            type: 'verse' as const,
+            lines: [
+              'Iam, dulcis amica, venito,',
+              'quam sicut cor meum diligo.',
+              'Intra in cubiculum meum,',
+              'ornamentis cunctis onustum.',
+              '',
+              'Ibi sunt sedilia strata',
+              'et domus velis ornata,',
+              'floresque in domo sparguntur',
+              'herbaeque fragrantes miscentur.',
+            ],
+            source: 'Iam, dulcis amica, venito',
+          },
+          ...EDITORIAL_SPECIMEN.blocks.slice(1),
+        ]
+      : EDITORIAL_SPECIMEN.blocks
   return {
     ...EDITORIAL_SPECIMEN,
     espace: key,
     kickerColorVar: `--occ-espace-${key}`,
     tags,
+    blocks,
   }
 }

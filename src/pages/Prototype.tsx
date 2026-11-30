@@ -7,6 +7,7 @@ import { CollectionEditorialView, CollectionsPageView } from '@/components/featu
 import { EditorialArticle } from '@/components/features/EditorialArticle'
 import { EspacePageView, isDressedEspace } from '@/components/features/EspacePageView'
 import { SearchPanel } from '@/components/features/SearchPanel'
+import { DossierPage } from '@/components/features/DossierPage'
 import { HomeView } from '@/components/features/HomeView'
 import { TerritoirePageView } from '@/components/features/TerritoirePageView'
 import { Badge } from '@/components/ui/badge'
@@ -14,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { getCollection, LARZAC_COLLECTION_PATH } from '@/data/collections'
 import { TERRITOIRES_CONFIG } from '@/data/territoires'
+import { articleSeries, getDossier } from '@/data/dossiers'
 import { getEditorialArticle, articlePath, filtrePath, gabaritPath, EDITORIAL_SPECIMEN, PRESENTATION_ARTICLE, PRESENTATION_ARTICLE_PATH, LARZAC_ARTICLE, type EditorialArticleContent } from '@/data/editorialArticle'
 import { getInstitutionPage } from '@/data/institutionPages'
 import {
@@ -758,11 +760,13 @@ function CollectionsCtaBlock({
 function HomeScreen({
   go,
   onOpenGabarit,
+  onPath,
 }: {
   go: (screen: Screen) => void
   onOpenGabarit: (espace: EspaceKey) => void
+  onPath: (path: string) => void
 }) {
-  return <HomeView go={go} onOpenGabarit={onOpenGabarit} />
+  return <HomeView go={go} onOpenGabarit={onOpenGabarit} onPath={onPath} />
 }
 
 // ── MenuScreen ────────────────────────────────────────────────────────────────
@@ -1175,6 +1179,7 @@ function ArticleScreen({
     <EditorialArticle
       article={article}
       crumbs={crumbs}
+      series={articleSeries(article.espace, article.slug)}
       onNavigate={go}
       onPath={onPath}
     />
@@ -1199,6 +1204,8 @@ export function Prototype() {
   const isPresentation = pathname === PRESENTATION_ARTICLE_PATH
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
+  const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
+  const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
   function go(next: Screen) {
     navigate(pathForScreen(next))
@@ -1216,13 +1223,26 @@ export function Prototype() {
     return <Navigate to="/collections" replace />
   }
 
-  if (!article && !collection && !screen && !isPresentation && !isLarzac && !isArticleSearch) {
+  if (dossierMatch && !dossier) {
+    return <Navigate to="/" replace />
+  }
+
+  if (!article && !collection && !screen && !isPresentation && !isLarzac && !isArticleSearch && !dossier) {
     return <Navigate to="/" replace />
   }
 
   let content: React.ReactNode
 
-  if (isPresentation) {
+  if (dossier) {
+    content = (
+      <DossierPage
+        key={pathname}
+        dossier={dossier}
+        onNavigate={go}
+        onPath={(path) => navigate(path)}
+      />
+    )
+  } else if (isPresentation) {
     content = (
       <EditorialArticle
         key={pathname}
@@ -1304,7 +1324,7 @@ export function Prototype() {
       />
     )
   } else {
-    content = <HomeScreen go={go} onOpenGabarit={openGabarit} />
+    content = <HomeScreen go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} />
   }
 
   return (

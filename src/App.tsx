@@ -69,6 +69,7 @@ export function App() {
         <Route path="/espaces/:espace" element={<Prototype />} />
         <Route path="/espaces/:espace/:slug" element={<Prototype />} />
         <Route path="/territoires/:territoire" element={<Prototype />} />
+        <Route path="/dossiers/:slug" element={<Prototype />} />
       </Route>
 
       <Route path="/prototype" element={<Navigate to="/" replace />} />

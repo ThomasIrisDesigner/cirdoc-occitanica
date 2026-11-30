@@ -367,6 +367,35 @@ body {
   line-height: var(--font-leading-reading);
 }
 
+/* Le paragraphe de lecture, en italique. Les vers restent alignés, le bloc est centré.
+   24 px en plus de l'écart entre blocs, au-dessus et en dessous. */
+.verse {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-6);
+}
+
+.verse-fit {
+  width: max-content;
+  max-width: 100%;
+}
+
+.verse-lines {
+  font-family: var(--font-reading);
+  font-size: var(--font-size-reading);
+  font-weight: var(--font-weight-reading);
+  line-height: var(--font-leading-reading);
+  font-style: italic;
+}
+
+.verse-lines p {
+  margin: 0;
+}
+
+.verse-stanza {
+  height: var(--font-leading-reading);
+}
+
 .type-editorial-intro {
   font-family: var(--font-reading);
   font-size: var(--font-size-intro);
