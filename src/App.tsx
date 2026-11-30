@@ -62,6 +62,7 @@ export function App() {
         <Route path="/collections/:slug" element={<Prototype />} />
         <Route path="/articles/presentation-des-collections" element={<Prototype />} />
         <Route path="/recherche" element={<Prototype />} />
+        <Route path="/derniers-articles" element={<Prototype />} />
         {INSTITUTION_SLUGS.map((slug) => (
           <Route key={slug} path={`/${slug}`} element={<Prototype />} />
         ))}

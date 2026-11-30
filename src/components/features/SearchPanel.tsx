@@ -74,6 +74,14 @@ function ExternalMark() {
   )
 }
 
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4 text-[rgb(var(--color-action))]" fill="none" aria-hidden>
+      <path d="M2.5 8H13.5M9.5 4L13.5 8L9.5 12" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function SearchPanel({
   open,
   onClose,
@@ -141,11 +149,12 @@ export function SearchPanel({
       </div>
 
       <div className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-none px-6 pb-8">
-        <section className="flex flex-col gap-4 py-6">
+        <section className="flex flex-col py-6">
           <h2 id={articlesTitleId} className={typography.heading}>
             Rechercher un article
           </h2>
           <form
+            className="mt-4"
             onSubmit={(event) => {
               event.preventDefault()
               const term = articles.trim()
@@ -163,6 +172,17 @@ export function SearchPanel({
               submitLabel="Lancer la recherche"
             />
           </form>
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              navigate('/derniers-articles')
+            }}
+            className="hit mt-2 inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+          >
+            <span className={`${typography.footerTitle} hit-title`}>Voir les derniers articles</span>
+            <ArrowRight />
+          </button>
         </section>
 
         <div className="h-px bg-[rgb(var(--color-border))]" />

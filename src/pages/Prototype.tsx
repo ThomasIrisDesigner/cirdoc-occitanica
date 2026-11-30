@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronDown, Search, X } from 'lucide-react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import { ArticleSearchPage } from '@/components/features/ArticleSearchPage'
+import { LatestArticlesPage } from '@/components/features/LatestArticlesPage'
 import { CollectionEditorialView, CollectionsPageView } from '@/components/features/CollectionsPageView'
 import { EditorialArticle } from '@/components/features/EditorialArticle'
 import { EspacePageView, isDressedEspace } from '@/components/features/EspacePageView'
@@ -14,6 +15,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { getCollection, LARZAC_COLLECTION_PATH } from '@/data/collections'
+import { LATEST_ARTICLES_PATH } from '@/data/latestArticles'
 import { TERRITOIRES_CONFIG } from '@/data/territoires'
 import { articleSeries, getDossier } from '@/data/dossiers'
 import { getEditorialArticle, articlePath, filtrePath, gabaritPath, EDITORIAL_SPECIMEN, PRESENTATION_ARTICLE, PRESENTATION_ARTICLE_PATH, LARZAC_ARTICLE, type EditorialArticleContent } from '@/data/editorialArticle'
@@ -1204,6 +1206,7 @@ export function Prototype() {
   const isPresentation = pathname === PRESENTATION_ARTICLE_PATH
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
+  const isLatestArticles = pathname === LATEST_ARTICLES_PATH
   const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
   const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
@@ -1227,7 +1230,7 @@ export function Prototype() {
     return <Navigate to="/" replace />
   }
 
-  if (!article && !collection && !screen && !isPresentation && !isLarzac && !isArticleSearch && !dossier) {
+  if (!article && !collection && !screen && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
     return <Navigate to="/" replace />
   }
 
@@ -1262,6 +1265,8 @@ export function Prototype() {
         onPath={(path) => navigate(path)}
       />
     )
+  } else if (isLatestArticles) {
+    content = <LatestArticlesPage key={pathname} go={go} />
   } else if (isArticleSearch) {
     content = (
       <ArticleSearchPage

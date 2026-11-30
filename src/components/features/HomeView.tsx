@@ -732,7 +732,7 @@ export function HomeView({
       </section>
 
       <section className="home-gutter flex flex-col gap-6 py-10">
-        <h2 className={`${typography.title} home-viva-title`}>Cultura viva !</h2>
+        <h2 className={`${typography.title} home-viva-title`}>Qué de nòu ?</h2>
         <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">
           <img src={vivaHero} alt="" className="home-viva-photo w-full object-cover" />
