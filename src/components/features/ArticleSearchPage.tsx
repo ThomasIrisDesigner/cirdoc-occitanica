@@ -72,9 +72,9 @@ export function ArticleSearchPage({
           {results.map((item) => (
             <li key={item.href + item.title} className="border-t border-[rgb(var(--color-border))] first:border-t-0">
               <Link to={item.href} className={`hit flex items-start gap-3 py-6 ${focusRing}`}>
-                <img src={item.image} alt="" className="size-20 shrink-0 object-cover" />
+                <img src={item.image} alt="" className="home-viva-thumb" />
                 <span className="min-w-0 flex-1">
-                  <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
+                  <span className={`${typography.cardTitleCompact} hit-title article-list-title`}>{item.title}</span>
                   <span className={`${typography.uiCategory} mt-1 block text-[rgb(var(--color-text-brand))]`}>
                     {item.space}
                   </span>

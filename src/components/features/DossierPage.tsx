@@ -67,12 +67,12 @@ export function DossierPage({
               onClick={() => onPath(`/espaces/${part.article.espace}/${part.article.slug}`)}
               className={`home-compact hit flex w-full items-start gap-3 border-t border-border py-6 text-left last:pb-0 ${focusRing}`}
             >
-              <img src={part.image} alt="" className="home-viva-thumb size-20 shrink-0 object-cover" />
+              <img src={part.image} alt="" className="home-viva-thumb" />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
                   Partie {index + 1}
                 </span>
-                <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{part.article.title}</span>
+                <span className={`${typography.cardTitleCompact} hit-title article-list-title`}>{part.article.title}</span>
               </span>
             </button>
           ))}

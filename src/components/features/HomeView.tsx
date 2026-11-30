@@ -71,10 +71,10 @@ const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
 
 const COMPACTS: Array<{ category: string; title: string; image: string; espace?: EspaceKey; href?: string }> = [
   { category: 'Littérature', title: 'Les troubadours et la fin’amor, une poésie d’amour et de guerre qui voyage encore', image: vivaThumb, espace: 'langue' },
-  { category: "Figures d'oc", title: 'Bernard Lubat, une vie de musicien entre l’improvisation, la scène et la transmission', image: vivaThumb, espace: 'portraits' },
+  { category: "Figures d'oc", title: 'Bernard Lubat, une vie entre la scène et la transmission', image: vivaThumb, espace: 'portraits' },
   { category: 'Musiques', title: 'La boha des Landes, une cornemuse que l’on fait encore sonner de village en village', image: vivaHero, espace: 'musique' },
   { category: 'Histoires de…', title: '[Grand format] Sur le Larzac, dix années d’une lutte racontée par celles et ceux qui l’ont tenue', image: vivaThumb, href: '/dossiers/lutte-du-larzac' },
-  { category: 'Plein cadre', title: 'Le carnaval de Limoux saisi en images : les bandes, les costumes, tout un hiver', image: vivaHero, espace: 'cadre' },
+  { category: 'Plein cadre', title: 'Le carnaval de Limoux saisi en images, tout un hiver', image: vivaHero, espace: 'cadre' },
 ]
 
 type MosaicCell = {
@@ -193,10 +193,10 @@ function scrollRow(row: HTMLDivElement | null, direction: -1 | 1) {
   row.scrollBy({ left: direction * Math.round(row.clientWidth * 0.72), behavior: 'smooth' })
 }
 
-const UNE_ACTIVE_W = 294
-const UNE_SIDE_W = 299
-const UNE_ACTIVE_H = 337
-const UNE_SIDE_H = 319
+const UNE_ACTIVE_W = 304
+const UNE_SIDE_W = 304
+const UNE_ACTIVE_H = 336
+const UNE_SIDE_H = 320
 const UNE_GAP = 8
 const UNE_SLIDE_MS = 520
 
@@ -758,9 +758,9 @@ export function HomeView({
             }
             className="home-compact hit flex w-full items-start gap-3 border-t border-border py-6 text-left last:pb-0"
           >
-            <img src={item.image} alt="" className="home-viva-thumb size-20 shrink-0 object-cover" />
+            <img src={item.image} alt="" className="home-viva-thumb" />
             <span className="min-w-0 flex-1">
-              <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{item.title}</span>
+              <span className={`${typography.cardTitleCompact} hit-title article-list-title`}>{item.title}</span>
               <span className={`${typography.uiCategory} mt-1 block text-[rgb(var(--color-text-brand))]`}>{item.category}</span>
             </span>
           </button>

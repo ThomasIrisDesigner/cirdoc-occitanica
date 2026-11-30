@@ -702,6 +702,22 @@ summary,
   aspect-ratio: 16 / 9;
 }
 
+/* Liste d'articles : portrait 80×88 sur le téléphone. Le 16/9 est dans la requête 768. */
+.home-viva-thumb {
+  width: 80px;
+  height: 88px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Téléphone : jusqu'à 3 lignes. Dès 768 la vignette est plus basse, on revient à 2. */
+.article-list-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
 /* Collage calé sur le mobile (358 × 441). Il grandit avec la page, le cadre ne change pas. */
 .home-mosaic {
   container-type: inline-size;
@@ -919,6 +935,10 @@ summary,
     width: 128px;
     height: auto;
     aspect-ratio: 16 / 9;
+  }
+
+  .article-list-title {
+    -webkit-line-clamp: 2;
   }
 
   .home-viva-list .home-compact {
