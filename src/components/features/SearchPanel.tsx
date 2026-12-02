@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type RefObject } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 
@@ -24,6 +24,21 @@ const RESOURCES = [
     name: 'IEO',
     description: "Institut d'estudis occitans",
     href: 'https://ieo-oc.org/',
+  },
+  {
+    name: 'Lo Congrès',
+    description: 'Dictionnaire occitan',
+    href: 'https://www.locongres.org/',
+  },
+  {
+    name: 'Revirada',
+    description: 'Traduction en ligne',
+    href: 'https://revirada.eu/',
+  },
+  {
+    name: "L'Agenda",
+    description: 'Rendez-vous culturels',
+    href: 'https://www.occitanica.eu/',
   },
 ] as const
 
@@ -82,6 +97,25 @@ function ArrowRight() {
   )
 }
 
+function usePageWide() {
+  const [wide, setWide] = useState(() => {
+    const page = document.querySelector('.page-canvas')
+    return (page?.clientWidth ?? 0) >= 768
+  })
+
+  useEffect(() => {
+    const page = document.querySelector('.page-canvas')
+    if (!page) return
+    const update = () => setWide(page.clientWidth >= 768)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(page)
+    return () => observer.disconnect()
+  }, [])
+
+  return wide
+}
+
 export function SearchPanel({
   open,
   onClose,
@@ -94,19 +128,214 @@ export function SearchPanel({
   const titleId = useId()
   const articlesTitleId = useId()
   const collectionsTitleId = useId()
+  const resourcesTitleId = useId()
   const collectionsRef = useRef<HTMLInputElement>(null)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const [articles, setArticles] = useState('')
   const [collections, setCollections] = useState('')
-  const { dialogRef, root, fixed } = useOverlayLock(open, onClose)
+  const [pageRoot, setPageRoot] = useState<HTMLElement | null>(null)
+  const [sheetTop, setSheetTop] = useState(0)
+  const wide = usePageWide()
+  const { dialogRef, root, fixed } = useOverlayLock(open && !wide, onClose)
 
   useEffect(() => {
     if (!open || pathname !== '/recherche') return
     setArticles(new URLSearchParams(search).get('q') ?? '')
   }, [open, pathname, search])
 
-  if (!open || !root) return null
+  useEffect(() => {
+    if (!open || !wide) return
+    setPageRoot(document.querySelector<HTMLElement>('[data-overlay-root="page"]'))
+  }, [open, wide])
+
+  useLayoutEffect(() => {
+    if (!open || !wide) return
+    const header = document.querySelector('.page-canvas header')
+    const parent = header?.parentElement
+    const locked: HTMLElement[] = []
+    if (parent) {
+      for (const child of parent.children) {
+        if (!(child instanceof HTMLElement)) continue
+        if (child === header || child.contains(header)) continue
+        if (child.hasAttribute('inert')) continue
+        child.setAttribute('inert', '')
+        locked.push(child)
+      }
+    }
+
+    const scrollY = window.scrollY
+    const html = document.documentElement
+    const body = document.body
+    const previous = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    }
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.width = '100%'
+
+    const bar = document.querySelector('header .header-bar')
+    if (bar) setSheetTop(bar.getBoundingClientRect().bottom)
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCloseRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      for (const el of locked) el.removeAttribute('inert')
+      html.style.overflow = previous.htmlOverflow
+      body.style.overflow = previous.bodyOverflow
+      body.style.position = previous.position
+      body.style.top = previous.top
+      body.style.width = previous.width
+      window.scrollTo(0, scrollY)
+      setSheetTop(0)
+    }
+  }, [open, wide])
+
+  const submitArticles = (event: FormEvent) => {
+    event.preventDefault()
+    const term = articles.trim()
+    if (!term) return
+    onClose()
+    navigate(`/recherche?q=${encodeURIComponent(term)}`)
+  }
+
+  const submitCollections = (event: FormEvent) => {
+    event.preventDefault()
+    const term = collections.trim()
+    if (!term) {
+      collectionsRef.current?.focus()
+      return
+    }
+    window.open(gallicaResultsUrl(term), '_blank', 'noopener,noreferrer')
+  }
+
+  if (!open) return null
+
+  const articleFields = (
+    <SearchField
+      id={`${titleId}-articles`}
+      labelledBy={articlesTitleId}
+      placeholder="Que recherchez-vous ?"
+      value={articles}
+      onChange={setArticles}
+      submitLabel="Lancer la recherche"
+    />
+  )
+
+  const collectionFields = (
+    <SearchField
+      id={`${titleId}-collections`}
+      labelledBy={collectionsTitleId}
+      placeholder={'17\u00a0857 ressources numérisées'}
+      value={collections}
+      onChange={setCollections}
+      submitLabel="Rechercher dans Gallica"
+      inputRef={collectionsRef}
+    />
+  )
+
+  if (wide) {
+    if (!pageRoot || sheetTop <= 0) return null
+    return createPortal(
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="search-screen"
+      >
+        <div className="search-screen-sheet" style={{ top: sheetTop }}>
+        <div className="search-screen-frame home-gutter">
+          <div className="search-screen-column">
+          <h1 id={titleId} className="sr-only">
+            Recherche
+          </h1>
+          <section className="search-screen-block">
+            <h2 id={articlesTitleId} className={typography.heading}>
+              Rechercher un article
+            </h2>
+            <form className="mt-4" onSubmit={submitArticles}>
+              {articleFields}
+            </form>
+            <div className="search-screen-action">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose()
+                  navigate('/derniers-articles')
+                }}
+                className="hit inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+              >
+                <span className={`${typography.footerTitle} hit-title`}>Voir les derniers articles</span>
+                <ArrowRight />
+              </button>
+            </div>
+          </section>
+          <section className="search-screen-block">
+            <h2 id={collectionsTitleId} className={typography.heading}>
+              Rechercher dans nos collections
+            </h2>
+            <form className="mt-4" onSubmit={submitCollections}>
+              {collectionFields}
+            </form>
+            <div className="search-screen-action">
+              <a
+                href={GALLICA_ADVANCED}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hit inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+              >
+                <span className={`${typography.footerTitle} hit-title`}>Recherche avancée</span>
+                <ExternalMark />
+                <span className="sr-only">, nouvel onglet</span>
+              </a>
+            </div>
+          </section>
+          <section className="search-screen-block" aria-labelledby={resourcesTitleId}>
+            <h2 id={resourcesTitleId} className={typography.heading}>
+              Nos autres ressources
+            </h2>
+            <ul className="search-screen-resource-list">
+              {RESOURCES.map((resource) => (
+                <li key={resource.name}>
+                  <a
+                    href={resource.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="search-resource-link hit flex min-h-11 flex-col items-start py-3 focus-ring"
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className={`${typography.footerTitle} hit-title`}>{resource.name}</span>
+                      <ExternalMark />
+                    </span>
+                    <span className={`${typography.editorialSecondary} text-[rgb(var(--color-text-secondary))]`}>
+                      {resource.description}
+                    </span>
+                    <span className="sr-only">, nouvel onglet</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          </div>
+        </div>
+        </div>
+      </div>,
+      pageRoot,
+    )
+  }
+
+  if (!root) return null
 
   return createPortal(
     <div
@@ -236,7 +465,7 @@ export function SearchPanel({
                   href={resource.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hit flex min-h-11 flex-col justify-center gap-1 py-3 focus-ring"
+                  className="search-resource-link hit flex min-h-11 flex-col justify-center py-3 focus-ring"
                 >
                   <span className="flex items-center gap-2">
                     <span className={`${typography.footerTitle} hit-title`}>{resource.name}</span>

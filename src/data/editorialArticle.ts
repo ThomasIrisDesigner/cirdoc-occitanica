@@ -2,6 +2,11 @@ import unePresentation from '@/assets/home/une-a.png'
 import slideB from '@/assets/home/une-b.png'
 import slideC from '@/assets/home/une-c.png'
 import larzacHero from '@/assets/home/col-1.png'
+import col2 from '@/assets/home/col-2.png'
+import col3 from '@/assets/home/col-3.png'
+import col4 from '@/assets/home/col-4.png'
+import col5 from '@/assets/home/col-5.png'
+import col6 from '@/assets/home/col-6.png'
 import slidePortrait from '@/assets/home/intro-figures.jpg'
 import { gallicaResultsUrl } from '@/lib/gallica'
 import { findDossierPart } from '@/data/dossiers'
@@ -20,7 +25,7 @@ export function filtrePath(path: string, label: string) {
   return `${path}?filtre=${encodeURIComponent(label)}`
 }
 
-export type TextRun = string | { text: string; to: string }
+export type TextRun = string | { text: string; to?: string; strong?: boolean }
 
 export type EditorialBlock = (
   | { type: 'heading'; text: string }
@@ -103,6 +108,11 @@ export type EditorialArticleContent = {
    * Réservé à une page de collection : il s'affiche sous le titre.
    */
   documentsUrl?: string
+  /**
+   * Sous-ensembles d'une collection. Chacun a son texte, puis un lien vers ses documents.
+   * Absent quand la collection n'en a pas.
+   */
+  subsets?: Array<{ title: string; intro: string; image: string; documentsUrl: string }>
   /**
    * Tags de l'espace de l'article. Ils classent l'article et ouvrent sa liste.
    * href ouvre la page du tag. null : la pastille s'affiche, sans navigation.
@@ -222,6 +232,27 @@ function before(name: string) {
   return `${LOREM_SHORT} ${name}\u00a0:`
 }
 
+/** Nom du composant, seul sur sa ligne, en gras. */
+function label(name: string): EditorialBlock {
+  return { type: 'paragraph', text: [{ text: name, strong: true }] }
+}
+
+const SPECIMEN_VERSE: EditorialBlock = {
+  type: 'verse',
+  lines: [
+    'Iam, dulcis amica, venito,',
+    'quam sicut cor meum diligo.',
+    'Intra in cubiculum meum,',
+    'ornamentis cunctis onustum.',
+    '',
+    'Ibi sunt sedilia strata',
+    'et domus velis ornata,',
+    'floresque in domo sparguntur',
+    'herbaeque fragrantes miscentur.',
+  ],
+  source: 'Iam, dulcis amica, venito',
+}
+
 /** Même gabarit que la fiche Boha, avec un contenu neutre. */
 export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
   espace: 'musique',
@@ -239,19 +270,21 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
       type: 'paragraph',
       text: [
         `${LOREM_SHORT} Lien dans le texte\u00a0: `,
-        { text: 'Lien souligné', to: '/espaces/musique/boha' },
+        { text: 'Article sur la Boha', to: '/espaces/musique/boha' },
         '.',
       ],
     },
-    { type: 'paragraph', text: before('Citation') },
+    label('Bloc citation'),
     {
       type: 'quote',
       text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
       attribution: 'Source de la citation',
     },
+    label('Bloc poésie'),
+    SPECIMEN_VERSE,
     { type: 'paragraph', text: before('Intertitre') },
     { type: 'heading', text: 'Intertitre' },
-    { type: 'paragraph', text: before('Paire d’images') },
+    label('Bloc image'),
     {
       type: 'pair',
       caption: [
@@ -260,8 +293,8 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
       ],
       credit: 'Crédit · Source',
     },
-    { type: 'paragraph', text: before('À lire aussi') },
-    { type: 'paragraph', text: before('Vidéo') },
+    label('Bloc Article lié'),
+    label('Bloc vidéo'),
     {
       type: 'video',
       title: 'Titre de la vidéo',
@@ -271,7 +304,7 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
       transcript:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
-    { type: 'paragraph', text: before('Audio') },
+    label('Bloc audio'),
     {
       type: 'audio',
       title: 'Titre de l’enregistrement',
@@ -280,7 +313,7 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
       credit: 'Crédit · Source',
       transcript: 'Air instrumental, sans parole. [Titre de l’air], joué à la boha par [interprète].',
     },
-    { type: 'paragraph', text: before('Carrousel') },
+    label('Bloc diaporama'),
     {
       type: 'carousel',
       slides: [
@@ -304,7 +337,7 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
         },
       ],
     },
-    { type: 'paragraph', text: before('Collection à voir') },
+    label('Bloc collection liée'),
   ],
   sources: [
     {
@@ -371,6 +404,7 @@ export const PRESENTATION_ARTICLE: EditorialArticleContent = {
   heroSrc: unePresentation,
   tags: [],
   collection: undefined,
+  blocks: EDITORIAL_SPECIMEN.blocks.slice(0, -1),
   sources: [{ title: 'Titre de la source', detail: 'Gallica' }],
 }
 
@@ -389,6 +423,40 @@ export const LARZAC_ARTICLE: EditorialArticleContent = {
   heroCaption: 'Rassemblement sur le causse du Larzac.',
   heroCredit: 'CIRDOC',
   documentsUrl: gallicaResultsUrl('Lutte du Larzac'),
+  subsets: [
+    {
+      title: 'Affiches du Larzac',
+      image: col2,
+      intro:
+        'Les affiches de rassemblement et d’appel au soutien, dessinées et imprimées au fil des dix années de mobilisation. On y suit les marches, les comités et les mots d’ordre qui ont circulé hors du causse.',
+      documentsUrl: gallicaResultsUrl('Affiches du Larzac'),
+    },
+    {
+      title: 'Photographies du Larzac',
+      image: col3,
+      intro:
+        'Clichés de manifestations, de rassemblements et de la vie sur le causse pendant la mobilisation.',
+      documentsUrl: gallicaResultsUrl('Photographies du Larzac'),
+    },
+    {
+      title: 'Tracts du Larzac',
+      image: col4,
+      intro: 'Tracts distribués sur le causse.',
+      documentsUrl: gallicaResultsUrl('Tracts du Larzac'),
+    },
+    {
+      title: 'Presse du Larzac',
+      image: col5,
+      intro: 'Articles de presse qui ont suivi la lutte, du pays occitan à la presse nationale.',
+      documentsUrl: gallicaResultsUrl('Presse du Larzac'),
+    },
+    {
+      title: 'Comités de soutien',
+      image: col6,
+      intro: 'Appels et comptes rendus des comités créés hors du causse.',
+      documentsUrl: gallicaResultsUrl('Comités de soutien Larzac'),
+    },
+  ],
   blocks: [
     {
       type: 'paragraph',
@@ -446,33 +514,11 @@ export function getEditorialArticle(
     label,
     href: filtrePath(`/espaces/${key}`, label),
   }))
-  const blocks =
-    key === 'langue'
-      ? [
-          EDITORIAL_SPECIMEN.blocks[0],
-          {
-            type: 'verse' as const,
-            lines: [
-              'Iam, dulcis amica, venito,',
-              'quam sicut cor meum diligo.',
-              'Intra in cubiculum meum,',
-              'ornamentis cunctis onustum.',
-              '',
-              'Ibi sunt sedilia strata',
-              'et domus velis ornata,',
-              'floresque in domo sparguntur',
-              'herbaeque fragrantes miscentur.',
-            ],
-            source: 'Iam, dulcis amica, venito',
-          },
-          ...EDITORIAL_SPECIMEN.blocks.slice(1),
-        ]
-      : EDITORIAL_SPECIMEN.blocks
   return {
     ...EDITORIAL_SPECIMEN,
     espace: key,
     kickerColorVar: `--occ-espace-${key}`,
     tags,
-    blocks,
+    blocks: EDITORIAL_SPECIMEN.blocks,
   }
 }

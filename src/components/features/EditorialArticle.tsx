@@ -153,18 +153,22 @@ function InlineText({
   return runs.map((run, index) =>
     typeof run === 'string' ? (
       <span key={index}>{run}</span>
-    ) : (
+    ) : run.to ? (
       <a
         key={index}
         href={run.to}
         onClick={(event) => {
           event.preventDefault()
-          onPath(run.to)
+          onPath(run.to!)
         }}
         className={`cursor-pointer text-inherit underline ${line} ${focusRing}`}
       >
         {run.text}
       </a>
+    ) : (
+      <strong key={index} className="font-bold">
+        {run.text}
+      </strong>
     ),
   )
 }
@@ -652,6 +656,57 @@ function CollectionDocuments({ item, onOpen }: { item: CollectionCard; onOpen: (
   return <AsideTile label="Collection" title={item.title} mark onOpen={onOpen} />
 }
 
+function DocumentsLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${typography.footerTitle} hit inline-flex min-h-11 items-center gap-2 self-start text-text ${focusRing}`}
+    >
+      <span aria-hidden className="grid size-[var(--size-collections-mark)] shrink-0 place-items-center bg-action">
+        <IconCollections className="h-[var(--size-icon-collections)] w-auto text-[rgb(var(--color-background-warm))]" />
+      </span>
+      <span className="hit-title inline-flex items-center gap-2">
+        Voir les documents
+        <span aria-hidden>↗</span>
+      </span>
+      <span className="sr-only">, nouvel onglet</span>
+    </a>
+  )
+}
+
+function CollectionSubsets({
+  items,
+}: {
+  items: NonNullable<EditorialArticleContent['subsets']>
+}) {
+  return (
+    <section className="article-measure flex flex-col gap-6">
+      <h2 className={typography.heading}>Dans cette collection</h2>
+      <div className="flex flex-col">
+        {items.map((item) => (
+          <article
+            key={item.title}
+            className="border-t border-[rgb(var(--color-border))] py-6 first:border-t-0 first:pt-0"
+          >
+            <div className="collection-subset-body">
+              <img src={item.image} alt="" className="collection-subset-thumb" />
+              <div className="flex min-w-0 flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <h3 className={typography.cardTitleCompact}>{item.title}</h3>
+                  <p className={typography.editorialLead}>{item.intro}</p>
+                </div>
+                <DocumentsLink href={item.documentsUrl} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function ReadAlso({ item, onOpen }: { item: Suggestion; onOpen: () => void }) {
   return <AsideTile label="À lire aussi" title={item.title} onOpen={onOpen} />
 }
@@ -798,23 +853,7 @@ export function EditorialArticle({
             </nav>
           ) : null}
           <h1 className={typography.articleTitle}>{article.title}</h1>
-          {corpus?.documentsUrl ? (
-            <a
-              href={corpus.documentsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${typography.footerTitle} hit inline-flex min-h-11 items-center gap-2 self-start text-text ${focusRing}`}
-            >
-              <span aria-hidden className="grid size-[var(--size-collections-mark)] shrink-0 place-items-center bg-action">
-                <IconCollections className="h-[var(--size-icon-collections)] w-auto text-[rgb(var(--color-background-warm))]" />
-              </span>
-              <span className="hit-title inline-flex items-center gap-2">
-                Voir les documents
-                <span aria-hidden>↗</span>
-              </span>
-              <span className="sr-only">, nouvel onglet</span>
-            </a>
-          ) : null}
+          {corpus?.documentsUrl ? <DocumentsLink href={corpus.documentsUrl} /> : null}
           {corpus?.author ? (
             <p className={`${typography.uiCaption} text-text`}>
               {authorLine(corpus.author)}
@@ -854,6 +893,9 @@ export function EditorialArticle({
 
         <div className="article-sheet flex flex-col gap-10 py-10">
           {article.chapo ? <p className={`${typography.editorialIntro} article-measure`}>{article.chapo}</p> : null}
+          {'subsets' in article && article.subsets?.length ? (
+            <CollectionSubsets items={article.subsets} />
+          ) : null}
           {chapters.map((chapter, chapterIndex) => (
             <div key={chapterIndex} className="flex flex-col gap-6">
               {chapter.map((block) => {
@@ -962,7 +1004,7 @@ export function EditorialArticle({
         <nav aria-label="Parties du dossier" className="border-t border-[rgb(var(--color-border))]">
           <div className="article-sheet">
           <div
-            className={`article-measure grid ${series.previous && series.next ? 'grid-cols-2' : 'grid-cols-1'}`}
+            className="article-measure grid grid-cols-2"
           >
           {series.previous ? (
             <button
@@ -973,12 +1015,21 @@ export function EditorialArticle({
               <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie précédente</span>
               <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.previous.title}</span>
             </button>
-          ) : null}
+          ) : (
+            <button
+              type="button"
+              onClick={() => onPath(series.to)}
+              className={`hit flex flex-col gap-1 py-6 pr-6 text-left ${focusRing}`}
+            >
+              <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Sommaire</span>
+              <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>Retour au sommaire</span>
+            </button>
+          )}
           {series.next ? (
             <button
               type="button"
               onClick={() => onPath(series.next!.to)}
-              className={`hit flex flex-col gap-1 py-6 text-left ${focusRing} ${series.previous ? 'border-l border-[rgb(var(--color-border))] pl-6' : ''}`}
+              className={`hit col-start-2 flex flex-col gap-1 border-l border-[rgb(var(--color-border))] py-6 pl-6 text-left ${focusRing}`}
             >
               <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie suivante</span>
               <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.next.title}</span>

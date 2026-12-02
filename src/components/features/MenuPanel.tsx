@@ -34,7 +34,7 @@ const rowFocus =
 const currentItem = 'text-[rgb(var(--color-action))]'
 
 function GroupRule() {
-  return <div className="menu-rule my-4 h-px bg-[rgb(var(--color-border-strong))]" aria-hidden />
+  return <div className="menu-rule my-4 h-px bg-[rgb(var(--color-border))]" aria-hidden />
 }
 
 export function MenuPanel({

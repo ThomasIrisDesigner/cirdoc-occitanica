@@ -729,6 +729,21 @@ summary,
   margin-inline: auto;
 }
 
+/* Sous-ensemble : portrait au-dessus du texte. La ligne revient dès 768. */
+.collection-subset-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.collection-subset-thumb {
+  width: 120px;
+  height: 160px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
 /* Menu : le téléphone garde la liste. La barre est à 16 px, les entrées à 24 px. */
 .menu-bar {
   padding-inline: var(--space-4);
@@ -825,6 +840,66 @@ summary,
 /* Un peu plus d'air qu'entre deux carrousels, sans creuser le téléphone. */
 .collections-band {
   padding-top: calc(var(--space-16) + var(--space-4));
+}
+
+/* Index Collections : gouttière de la page. Les rangées débordent à droite sur le téléphone. */
+.collections-page {
+  padding-inline: var(--gutter-page);
+  overflow-x: clip;
+}
+
+.collections-rail {
+  position: relative;
+  margin-right: calc(var(--gutter-page) * -1);
+  min-width: 0;
+}
+
+.collections-lead-photo {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.collections-une {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.collections-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: calc(var(--space-16) + var(--space-4));
+  padding-bottom: var(--space-10);
+}
+
+.collections-search {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 664px;
+}
+
+.collections-search-field {
+  width: 100%;
+}
+
+.collections-documents {
+  margin-top: var(--space-6);
+}
+
+.collections-fonds-title,
+.collections-fonds-list {
+  display: none;
+}
+
+.collections-fonds[data-open] .collections-fonds-list {
+  display: block;
 }
 
 .collections-showcase-mosaic,
@@ -974,6 +1049,12 @@ summary,
   opacity: 0.55;
 }
 
+/* Le téléphone défile dans son cadre. Le décalage sous la barre du prototype
+   ne s'applique qu'à la fenêtre : ici le header part du haut du cadre. */
+[data-page-scroll] header {
+  top: 0;
+}
+
 .header-nav-chevron {
   --chevron-size: 8px;
   box-sizing: border-box;
@@ -1010,8 +1091,104 @@ summary,
   border-bottom-color: rgb(var(--color-border-on-dark));
 }
 
+.search-screen {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+}
+
+.search-screen-sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(var(--color-background-warm));
+  color: rgb(var(--color-text));
+  pointer-events: auto;
+}
+
+.search-screen-frame {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.search-screen-column {
+  width: min(100%, 664px);
+  margin-inline: auto;
+}
+
+.search-screen-block {
+  padding-bottom: var(--space-8);
+}
+
+.search-screen-block + .search-screen-block {
+  border-top: 1px solid rgb(var(--color-border));
+  padding-top: var(--space-8);
+}
+
+.search-screen-action {
+  padding-top: var(--space-4);
+}
+
+.search-screen-resource-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: var(--space-8);
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.search-screen-resource-list li {
+  position: relative;
+  min-width: 0;
+}
+
+.search-screen-resource-list li:not(:nth-child(3n + 1)) {
+  padding-left: var(--space-4);
+}
+
+.search-screen-resource-list li:not(:nth-child(3n)) {
+  padding-right: var(--space-4);
+}
+
+.search-screen-resource-list li:not(:nth-child(3n + 1))::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: 0;
+  width: 1px;
+  background: rgb(var(--color-border));
+}
+
+.search-screen-resource-list li:nth-child(n + 4)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-8) / -2);
+  left: 50%;
+  width: calc(100% - var(--space-12));
+  height: 1px;
+  transform: translate(-50%, -50%);
+  background: rgb(var(--color-border));
+}
+
+.search-resource-link {
+  gap: 0;
+}
+
+.search-resource-link .type-editorial-secondary {
+  margin-top: -2px;
+}
+
 @container page (min-width: 768px) {
-  .home-gutter {
+  .home-gutter,
+  .collections-page {
     padding-inline: var(--space-6);
   }
 
@@ -1088,6 +1265,11 @@ summary,
      Le téléphone suit le titre, jusqu'à la largeur de la colonne. */
   .article-aside {
     max-width: 50%;
+  }
+
+  .collection-subset-body {
+    flex-direction: row;
+    gap: var(--space-6);
   }
 
   .article-rail {
@@ -1178,6 +1360,54 @@ summary,
     overflow: hidden;
   }
 
+  .collections-rail {
+    margin-right: 0;
+  }
+
+  .collections-lead-photo {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Sous le bloc Collections, et sous YouTube sur la page Collections.
+     Le téléphone garde les 40 px. */
+  .collections-band,
+  .collections-page {
+    padding-bottom: var(--space-16);
+  }
+
+  .collections-video,
+  .collections-fonds {
+    margin-top: var(--space-10);
+  }
+
+  .collections-fonds-toggle {
+    display: none;
+  }
+
+  .collections-fonds-title {
+    display: block;
+  }
+
+  .collections-fonds .collections-fonds-list,
+  .collections-fonds[data-open] .collections-fonds-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-2);
+  }
+
+  .collections-fonds-list a {
+    align-items: flex-start;
+    padding-top: 0;
+    min-height: var(--space-8);
+  }
+
+  .collections-fonds-list li {
+    border: none;
+  }
+
   .collections-showcase-fade {
     position: absolute;
     top: 0;
@@ -1187,6 +1417,10 @@ summary,
     width: 128px;
     background: linear-gradient(to right, transparent, rgb(var(--color-collections)));
     pointer-events: none;
+  }
+
+  .collections-youtube .collections-showcase-fade {
+    background: linear-gradient(to right, transparent, rgb(var(--color-collections-deep)));
   }
 
   .territoire-map svg {
@@ -1337,9 +1571,52 @@ summary,
 
 @container page (min-width: 1024px) {
   .home-gutter,
+  .collections-page,
   .article-sheet {
     --article-inline: var(--space-10);
     padding-inline: var(--space-10);
+  }
+
+  .collections-une {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    column-gap: var(--space-8);
+    row-gap: var(--space-4);
+  }
+
+  .collections-une-title {
+    grid-column: 1 / -1;
+  }
+
+  .collections-lead {
+    grid-column: 1;
+    grid-row: 2;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .collections-lead-photo {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .collections-documents {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .collections-document {
+    align-items: center;
+  }
+
+  .collections-document-thumb {
+    width: 128px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .article-hero-frame {
@@ -1353,13 +1630,22 @@ summary,
     align-items: start;
   }
 
-  .page-intro {
+  .page-intro,
+  .collections-intro {
+    gap: var(--space-8);
     padding-block: var(--space-16);
   }
 
-  .espace-une-heading {
+  .espace-une-heading,
+  .collections-une-title {
     font-size: 34px;
     line-height: 1.2;
+  }
+
+  .collections-lead-title {
+    font-size: var(--font-size-card-title);
+    font-weight: var(--font-weight-card-title);
+    line-height: var(--font-leading-card-title);
   }
 
   .espace-une {
@@ -1398,9 +1684,14 @@ summary,
 
 @container page (min-width: 1280px) {
   .home-gutter,
+  .collections-page,
   .article-sheet {
     --article-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
     padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
+  }
+
+  .collections-une {
+    column-gap: var(--space-10);
   }
 
   .article-hero-frame {

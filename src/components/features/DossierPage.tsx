@@ -33,33 +33,34 @@ export function DossierPage({
       <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} tone="sand" />
 
       <article>
-        <header className="flex flex-col gap-4 bg-[rgb(var(--color-surface-emphasis))] p-6">
-          <nav aria-label="Fil d'Ariane">
-            <button
-              type="button"
-              onClick={() => onPath(`/espaces/${dossier.espace}`)}
-              className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))] ${focusRing}`}
-            >
-              {SPACE_LABEL[dossier.espace] ?? 'Accueil'}
-            </button>
-          </nav>
-          <h1 className={typography.articleTitle}>{dossier.title}</h1>
-          <p className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>
-            {authorLine(dossier.author)}
-          </p>
+        <header className="bg-[rgb(var(--color-surface-emphasis))]">
+          <div className="article-sheet py-6">
+            <div className="article-opener flex flex-col gap-4">
+              <nav aria-label="Fil d'Ariane">
+                <button
+                  type="button"
+                  onClick={() => onPath(`/espaces/${dossier.espace}`)}
+                  className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))] ${focusRing}`}
+                >
+                  {SPACE_LABEL[dossier.espace] ?? 'Accueil'}
+                </button>
+              </nav>
+              <h1 className={typography.articleTitle}>{dossier.title}</h1>
+              <p className={`${typography.uiCaption} text-text`}>{authorLine(dossier.author)}</p>
+            </div>
+          </div>
         </header>
 
-        <figure className="bg-[rgb(var(--color-background-warm))]">
-          <div className="h-[220px] overflow-hidden bg-[rgb(var(--color-text))]">
+        <figure className="article-hero">
+          <div className="article-hero-frame relative bg-[rgb(var(--color-text))]">
             <img src={dossier.heroSrc} alt="" className="size-full object-cover" />
           </div>
         </figure>
 
-        <div className="px-6 pb-6 pt-10">
-          <p className={typography.editorialIntro}>{dossier.chapo}</p>
-        </div>
+        <div className="article-sheet flex flex-col gap-10 py-10">
+          <p className={`${typography.editorialIntro} article-measure`}>{dossier.chapo}</p>
 
-        <div className="home-viva-list px-6 pb-10">
+          <div className="home-viva-list article-measure">
           {dossier.parts.map((part, index) => (
             <button
               key={part.article.slug}
@@ -76,6 +77,7 @@ export function DossierPage({
               </span>
             </button>
           ))}
+          </div>
         </div>
       </article>
 

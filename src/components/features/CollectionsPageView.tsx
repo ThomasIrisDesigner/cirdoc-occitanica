@@ -89,7 +89,7 @@ function CardRail({ title, items }: { title: string; items: Array<CollectionCard
   const rowRef = useRef<HTMLDivElement | null>(null)
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex min-w-0 flex-col gap-4">
       <div className="flex items-center justify-between">
         <h2 className={typography.heading}>{title}</h2>
         <SliderArrows
@@ -101,7 +101,7 @@ function CardRail({ title, items }: { title: string; items: Array<CollectionCard
       <div
         ref={rowRef}
         data-h-scroller="true"
-        className="scrollbar-hidden -mr-4 flex gap-4 overflow-x-auto"
+        className="collections-rail scrollbar-hidden flex gap-4 overflow-x-auto"
       >
         {items.map((item) => (
           <RailCard key={item.title} item={item} />
@@ -115,6 +115,7 @@ function YoutubeBand() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
+  const mosaic = [...YOUTUBE_FRAMES, YOUTUBE_FRAMES[0]]
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -133,51 +134,75 @@ function YoutubeBand() {
   }, [paused, reduced])
 
   return (
-    <section>
-      <div className="flex flex-col gap-4 bg-[rgb(var(--color-collections-deep))] p-4">
-        <div className="relative h-[200px] overflow-hidden">
-          {YOUTUBE_FRAMES.map((src, frame) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              className={`absolute inset-0 size-full object-cover transition-opacity duration-[1600ms] ease-in-out ${
-                frame === index ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          ))}
-          <span className="absolute left-0 top-0 grid size-10 place-items-center bg-[rgb(var(--color-text)/0.8)]">
-            <IconYoutube className="h-4 w-auto text-[rgb(var(--color-action))]" />
-          </span>
-          {reduced ? null : (
-            <button
-              type="button"
-              aria-pressed={paused}
-              aria-label={paused ? 'Relancer le défilement des vidéos' : 'Mettre en pause le défilement des vidéos'}
-              onClick={() => setPaused((current) => !current)}
-              className="absolute bottom-2 right-2 grid size-11 place-items-center bg-[rgb(var(--color-text)/0.8)] text-[rgb(var(--color-background-warm))] focus-ring-sand"
-            >
-              <span aria-hidden className="text-xs font-bold">
-                {paused ? '▶' : '❚❚'}
+    <section className="collections-video">
+      <div className="collections-youtube collections-showcase bg-[rgb(var(--color-collections-deep))] p-4">
+        <div className="collections-showcase-layout">
+          <div className="collections-showcase-media relative">
+            <div className="collections-showcase-slides">
+              <span className="relative block aspect-square w-full overflow-hidden">
+                {YOUTUBE_FRAMES.map((src, frame) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt=""
+                    className={`absolute inset-0 size-full object-cover transition-opacity duration-[1600ms] ease-in-out ${
+                      frame === index ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                ))}
+                <span className="absolute left-0 top-0 grid size-10 place-items-center bg-[rgb(var(--color-text)/0.8)]">
+                  <IconYoutube className="h-4 w-auto text-[rgb(var(--color-action))]" />
+                </span>
               </span>
-            </button>
-          )}
-        </div>
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
+              {reduced ? null : (
+                <button
+                  type="button"
+                  aria-pressed={paused}
+                  aria-label={paused ? 'Relancer le défilement des vidéos' : 'Mettre en pause le défilement des vidéos'}
+                  onClick={() => setPaused((current) => !current)}
+                  className="absolute bottom-2 right-2 z-10 grid size-8 place-items-center bg-[rgb(var(--color-text)/0.8)] text-[rgb(var(--color-background-warm))] focus-ring-sand"
+                >
+                  <span aria-hidden className="text-xs font-bold">
+                    {paused ? '▶' : '❚❚'}
+                  </span>
+                </button>
+              )}
+            </div>
+            <a
+              href={CIRDOC_YOUTUBE}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Voir la chaîne YouTube"
+              className="collections-showcase-mosaic hit"
+            >
+              <span className="collections-showcase-row">
+                {mosaic.map((src, cellIndex) => (
+                  <span key={cellIndex} className="collections-showcase-cell">
+                    <img src={src} alt="" className="size-full object-cover" />
+                  </span>
+                ))}
+              </span>
+              <span className="collections-showcase-fade" aria-hidden="true" />
+              <span className="sr-only">, nouvel onglet</span>
+            </a>
+          </div>
+          <div className="collections-showcase-copy flex min-w-0 flex-col gap-3 pb-2 text-[rgb(var(--color-background-warm))]">
+            <span className="collections-showcase-mark">
+              <IconYoutube className="h-4 w-auto text-text" />
+            </span>
             <h2 className={typography.heading}>Nos vidéos sur YouTube</h2>
             <p className={typography.editorialSecondary}>Entretiens, collectages et archives filmées</p>
+            <a
+              href={CIRDOC_YOUTUBE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hit inline-flex min-h-11 items-center gap-2 self-start ${focusRing}`}
+            >
+              <span className={`${typography.footerTitle} hit-title`}>Voir la chaîne</span>
+              <span aria-hidden>↗</span>
+              <span className="sr-only">, nouvel onglet</span>
+            </a>
           </div>
-          <a
-            href={CIRDOC_YOUTUBE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`hit inline-flex min-h-11 items-center gap-2 self-start ${focusRing}`}
-          >
-            <span className={`${typography.footerTitle} hit-title`}>Voir la chaîne</span>
-            <span aria-hidden>↗</span>
-            <span className="sr-only">, nouvel onglet</span>
-          </a>
         </div>
       </div>
     </section>
@@ -195,14 +220,15 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
     <div className="bg-collections text-[rgb(var(--color-background-warm))]">
       <SiteHeader go={go} onLogo={() => go('home')} tone="dark" />
 
-      <div className="flex flex-col gap-10 px-4 pb-10 pt-8">
-      <section>
+      <div className="collections-page flex flex-col pb-10">
+      <section className="collections-intro">
         <h1 className={`${typography.title} flex items-end gap-3`}>
           <IconCollections className="mb-[var(--offset-collections-mark)] h-7 w-auto shrink-0 text-[rgb(var(--color-background-warm))]" />
           Collections
         </h1>
+        <div className="collections-search">
         <form
-          className="mt-8"
+          className="collections-search-field"
           onSubmit={(event) => {
             event.preventDefault()
             const term = query.trim()
@@ -224,11 +250,11 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
               inputMode="search"
               enterKeyHint="search"
               autoComplete="off"
-              placeholder={'17\u00a0857 ressources numérisées'}
+              placeholder={'Rechercher parmi 17\u00a0857 ressources numérisées'}
               value={query}
               aria-labelledby={titleId}
               onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent pl-4 font-ui text-base font-normal leading-6 text-text outline-none placeholder:text-[rgb(var(--color-text-secondary))]"
+              className="min-w-0 flex-1 truncate bg-transparent pl-4 font-ui text-base font-normal leading-6 text-text outline-none placeholder:text-[rgb(var(--color-text-secondary))]"
             />
             <button type="submit" aria-label="Rechercher dans Gallica" className="grid h-full w-12 shrink-0 place-items-center">
               <IconSearch className="size-[var(--size-icon-search)]" />
@@ -239,41 +265,39 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
           href={GALLICA_ADVANCED}
           target="_blank"
           rel="noopener noreferrer"
-            className="hit mt-2 inline-flex min-h-11 items-center gap-2 self-start focus-ring"
-          >
-            <span className={`${typography.footerTitle} hit-title`}>Recherche avancée</span>
+          className="collections-search-advanced hit inline-flex min-h-11 shrink-0 items-center gap-2 focus-ring"
+        >
+          <span className={`${typography.footerTitle} hit-title`}>Recherche avancée</span>
           <span aria-hidden>↗</span>
           <span className="sr-only">, nouvel onglet</span>
         </a>
+        </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className={typography.heading}>À la une</h2>
-        <Link to={PRESENTATION_ARTICLE_PATH} className={`hit flex w-full flex-col gap-4 text-left ${focusRing}`}>
-          <img src={COLLECTIONS_LEAD.image} alt="" className="h-[200px] w-full object-cover" />
-          <span className={`${typography.cardTitle} hit-title`}>{COLLECTIONS_LEAD.title}</span>
+      <div className="collections-body flex flex-col gap-10">
+      <section className="collections-une">
+        <h2 className={`${typography.heading} collections-une-title`}>À la une</h2>
+        <Link to={PRESENTATION_ARTICLE_PATH} className={`collections-lead hit flex w-full flex-col gap-2 text-left ${focusRing}`}>
+          <img src={COLLECTIONS_LEAD.image} alt="" className="collections-lead-photo w-full object-cover" />
+          <span className={`${typography.cardTitleCompact} collections-lead-title hit-title`}>{COLLECTIONS_LEAD.title}</span>
         </Link>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <h2 className={typography.heading}>Documents remarquables</h2>
-        <div className="flex flex-col">
-          {DOCUMENTS_REMARQUABLES.map((item) => (
-            <a
-              key={item.title}
-              href={item.href}
-              onClick={holdPlaceholder}
-              className={`hit flex items-start gap-3 border-t border-[rgb(var(--color-border-on-dark))] py-4 text-left first:border-t-0 first:pt-0 last:pb-0 ${focusRing}`}
-            >
-              <img src={item.image} alt="" className="size-20 shrink-0 object-cover" />
-              <span className="min-w-0 flex-1">
-                <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
-                <span className={`${typography.uiCategory} mt-2 block text-[rgb(var(--color-accent-clay))]`}>
-                  {item.collection}
+        <div className="collections-documents flex flex-col">
+            {DOCUMENTS_REMARQUABLES.map((item) => (
+              <a
+                key={item.title}
+                href={item.href}
+                onClick={holdPlaceholder}
+                className={`collections-document hit flex items-start gap-3 border-t border-[rgb(var(--color-border-on-dark))] py-4 text-left first:border-t-0 first:pt-0 last:pb-0 ${focusRing}`}
+              >
+                <img src={item.image} alt="" className="collections-document-thumb size-20 shrink-0 object-cover" />
+                <span className="min-w-0 flex-1">
+                  <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
+                  <span className={`${typography.uiCategory} mt-2 block text-[rgb(var(--color-accent-clay))]`}>
+                    {item.collection}
+                  </span>
                 </span>
-              </span>
-            </a>
-          ))}
+              </a>
+            ))}
         </div>
       </section>
 
@@ -285,15 +309,17 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
 
       <CardRail title="En images" items={EN_IMAGES} />
 
-      <section>
-        <div className="border border-[rgb(var(--color-border-on-dark))] p-4">
+      <YoutubeBand />
+
+      <section className="collections-fonds" data-open={fondsOpen || undefined}>
+        <div className="collections-fonds-panel border border-[rgb(var(--color-border-on-dark))] p-4">
           <h2 className={typography.heading}>
             <button
               type="button"
               aria-expanded={fondsOpen}
               aria-controls={fondsId}
               onClick={() => setFondsOpen((open) => !open)}
-              className={`flex w-full items-center gap-4 text-left ${focusRing}`}
+              className={`collections-fonds-toggle flex w-full items-center gap-4 text-left ${focusRing}`}
             >
               <span className="min-w-0 flex-1">
                 <span className="block">Autres fonds d'archives</span>
@@ -305,26 +331,28 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
                 className={`size-6 shrink-0 text-[rgb(var(--color-accent-sand))] ${fondsOpen ? 'rotate-45' : ''}`}
               />
             </button>
+            <span className="collections-fonds-title">Autres fonds d'archives</span>
           </h2>
-          {fondsOpen ? (
-            <ul id={fondsId} className="mt-4">
-              {FONDS_ARCHIVES.map((name) => (
-                <li key={name} className="border-t border-[rgb(var(--color-border-on-dark))]">
-                  <a
-                    href="#"
-                    onClick={holdPlaceholder}
-                    className={`hit flex min-h-12 items-center py-3 ${typography.footerTitle} ${focusRing}`}
-                  >
-                    <span className="hit-title">{name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ul id={fondsId} className="collections-fonds-list mt-4">
+            {FONDS_ARCHIVES.map((name) => (
+              <li key={name} className="border-t border-[rgb(var(--color-border-on-dark))]">
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={holdPlaceholder}
+                  className={`hit inline-flex min-h-11 items-center gap-2 py-3 ${typography.footerTitle} ${focusRing}`}
+                >
+                  <span className="hit-title">{name}</span>
+                  <span aria-hidden>↗</span>
+                  <span className="sr-only">, nouvel onglet</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
-      <YoutubeBand />
+      </div>
       </div>
 
       <SiteFooter go={go} />

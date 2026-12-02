@@ -462,6 +462,7 @@ export function SiteHeader({
 
   useEffect(() => {
     setBand(null)
+    setSearchOpen(false)
   }, [pathname])
 
   useEffect(() => {
@@ -491,7 +492,7 @@ export function SiteHeader({
   const openSearch = () => {
     setMenuOpen(false)
     setBand(null)
-    setSearchOpen(true)
+    setSearchOpen((current) => !current)
   }
   const openMenu = () => {
     setSearchOpen(false)
@@ -518,9 +519,11 @@ export function SiteHeader({
     compact ? 'header-bar-compact' : '',
     compact ? 'h-16 border-b py-2' : 'h-[var(--size-header)] py-3',
     compact
-      ? dark || sand
-        ? 'border-transparent'
-        : 'border-border'
+      ? dark
+        ? 'border-[rgb(var(--color-border-on-dark))]'
+        : sand
+          ? 'border-transparent'
+          : 'border-border'
       : 'border-transparent',
   ].join(' ')
   const logo = <Logo light={dark} compact={compact} />
@@ -589,13 +592,19 @@ export function SiteHeader({
       <div className="flex items-center gap-2">
         <button
           type="button"
-          aria-label="Rechercher"
+          aria-label={searchOpen ? 'Fermer la recherche' : 'Rechercher'}
           aria-expanded={searchOpen}
           aria-haspopup="dialog"
           onClick={openSearch}
           className={`header-control chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
         >
-          <IconSearch className="size-[var(--size-icon-search)]" />
+          {searchOpen ? (
+            <svg viewBox="0 0 16 16" className="size-[var(--size-icon-22)]" fill="none" aria-hidden>
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <IconSearch className="size-[var(--size-icon-search)]" />
+          )}
         </button>
         <button
           type="button"
@@ -676,11 +685,7 @@ export function SiteHeader({
           go(screen)
         }}
       />
-      <SearchPanel
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onMenu={openMenu}
-      />
+      <SearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} onMenu={openMenu} />
       </div>
     </header>
     </>
