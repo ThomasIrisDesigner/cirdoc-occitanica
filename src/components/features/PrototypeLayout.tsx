@@ -34,6 +34,22 @@ function readStoredChrome(): boolean {
   }
 }
 
+const LOGO_CLICKS = { n: 0, timer: 0 }
+
+/** Trois clics rapprochés sur le logo affichent ou masquent la barre du prototype. */
+export function notePrototypeLogoClick(toggle?: () => void) {
+  LOGO_CLICKS.n += 1
+  window.clearTimeout(LOGO_CLICKS.timer)
+  if (LOGO_CLICKS.n >= 3) {
+    LOGO_CLICKS.n = 0
+    toggle?.()
+    return
+  }
+  LOGO_CLICKS.timer = window.setTimeout(() => {
+    LOGO_CLICKS.n = 0
+  }, 1000)
+}
+
 function readStoredMode(): ViewMode | null {
   try {
     const v = sessionStorage.getItem(VIEW_MODE_STORAGE_KEY)
@@ -56,7 +72,7 @@ export function PrototypeLayout({
   const [mode, setMode] = React.useState<ViewMode>(() => {
     const stored = readStoredMode()
     if (stored) return stored
-    return PROJECT_TYPE === 'desktop' ? 'desktop' : 'mobile'
+    return PROJECT_TYPE === 'mobile' ? 'mobile' : 'desktop'
   })
   const [chromeOn, setChromeOn] = React.useState(readStoredChrome)
   const [mobileScale, setMobileScale] = React.useState(1)
@@ -66,7 +82,9 @@ export function PrototypeLayout({
     ? 'desktop'
     : isDesktop
       ? allowSwitch
-        ? mode
+        ? chromeOn
+          ? mode
+          : 'desktop'
         : PROJECT_TYPE === 'desktop'
           ? 'desktop'
           : 'mobile'

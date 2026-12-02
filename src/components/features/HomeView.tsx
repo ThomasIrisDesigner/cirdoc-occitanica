@@ -31,7 +31,7 @@ import { IconChevron, IconCollections, IconContact, IconFacebook, IconInstagram,
 import { LanguagePair } from '@/components/features/LanguagePair'
 import { Logo } from '@/components/features/Logo'
 import { MenuPanel } from '@/components/features/MenuPanel'
-import { usePrototypeChrome } from '@/components/features/PrototypeLayout'
+import { notePrototypeLogoClick, usePrototypeChrome } from '@/components/features/PrototypeLayout'
 import { SearchPanel } from '@/components/features/SearchPanel'
 import { INSTITUTION_PAGES } from '@/data/institutionPages'
 import type { EspaceKey, Screen, TerritoireKey } from '@/lib/prototypeRoutes'
@@ -211,14 +211,14 @@ const UNE_SIDE_H = 320
 const UNE_GAP = 8
 const UNE_SLIDE_MS = 520
 
-function uneFrame(windowW: number) {
-  if (windowW >= 1100) {
-    const activeW = Math.round(windowW * 0.82)
-    return { activeW, sideW: activeW, activeH: 440, sideH: 416, stageH: 440 }
+/* Trois cadres fixes, pas un pourcentage de la fenêtre.
+   Téléphone : portrait. Dès 768 et dès 1280 : le même 16/9, recadré. */
+function uneFrame(pageW: number) {
+  if (pageW >= 1280) {
+    return { activeW: 960, sideW: 960, activeH: 440, sideH: 416, stageH: 440 }
   }
-  if (windowW >= 680) {
-    const activeW = Math.round(windowW * 0.78)
-    return { activeW, sideW: activeW, activeH: 400, sideH: 376, stageH: 400 }
+  if (pageW >= 768) {
+    return { activeW: 640, sideW: 640, activeH: 400, sideH: 376, stageH: 400 }
   }
   return {
     activeW: UNE_ACTIVE_W,
@@ -237,21 +237,27 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   const animating = useRef(false)
   const swiped = useRef(false)
   const [windowW, setWindowW] = useState(358)
+  const [pageW, setPageW] = useState(390)
   const [pos, setPos] = useState(count)
   const [motion, setMotion] = useState(true)
 
   useEffect(() => {
     const el = windowRef.current
     if (!el) return
-    const measure = () => setWindowW(el.clientWidth)
+    const page = el.closest('.page-canvas')
+    const measure = () => {
+      setWindowW(el.clientWidth)
+      setPageW(page instanceof HTMLElement ? page.clientWidth : el.clientWidth)
+    }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
+    if (page instanceof HTMLElement && page !== el) observer.observe(page)
     return () => observer.disconnect()
   }, [])
 
   const logical = ((pos % count) + count) % count
-  const frame = uneFrame(windowW)
+  const frame = uneFrame(pageW)
   const translate = windowW / 2 - (pos * (frame.sideW + UNE_GAP) + frame.activeW / 2)
 
   function settle(next: number) {
@@ -366,7 +372,13 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
                     transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
-                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6">
+                <div
+                  className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6"
+                  style={{
+                    opacity: isActive ? 1 : 0,
+                    transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                  }}
+                >
                   <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
                   <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
                     Découvrir
@@ -519,9 +531,17 @@ export function SiteHeader({
       <div className={shell} {...(chrome === 'hidden' ? { inert: true } : {})}>
       <div className={bar}>
       <div className="header-brand flex min-w-0 items-end gap-8">
-      {onLogo ? (
-        <button type="button" onClick={onLogo} aria-label="Accueil" className="shrink-0 text-left">{logo}</button>
-      ) : logo}
+      <button
+        type="button"
+        onClick={() => {
+          notePrototypeLogoClick(protoChrome?.toggle)
+          onLogo?.()
+        }}
+        aria-label="Accueil"
+        className="shrink-0 text-left"
+      >
+        {logo}
+      </button>
       <nav className="header-nav" aria-label="Sections">
         <button
           type="button"
