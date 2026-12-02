@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import col1 from '@/assets/home/col-1.png'
 import col2 from '@/assets/home/col-2.png'
@@ -30,10 +31,20 @@ import { IconChevron, IconCollections, IconContact, IconFacebook, IconInstagram,
 import { LanguagePair } from '@/components/features/LanguagePair'
 import { Logo } from '@/components/features/Logo'
 import { MenuPanel } from '@/components/features/MenuPanel'
+import { usePrototypeChrome } from '@/components/features/PrototypeLayout'
 import { SearchPanel } from '@/components/features/SearchPanel'
 import { INSTITUTION_PAGES } from '@/data/institutionPages'
 import type { EspaceKey, Screen, TerritoireKey } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
+
+const HEADER_ESPACES: Array<{ label: string; key: EspaceKey }> = [
+  { label: 'Culture vivante', key: 'fetes' },
+  { label: 'Littérature', key: 'langue' },
+  { label: "Figures d'oc", key: 'portraits' },
+  { label: 'Musiques', key: 'musique' },
+  { label: 'Histoires de…', key: 'histoires' },
+  { label: 'Plein cadre', key: 'cadre' },
+]
 
 const UNE_TITLE = 'Lorem ipsum dolor sit amet, consectetur adipiscing'
 
@@ -59,14 +70,14 @@ const ESPACES: Array<{
 ]
 
 const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
-  { label: 'Gascogne', key: 'gascogne' },
-  { label: 'Languedoc', key: 'languedoc' },
-  { label: 'Pyrénées', key: 'pyrenees' },
-  { label: 'Provence', key: 'provence' },
-  { label: 'Limousin', key: null },
-  { label: 'Périgord', key: null },
-  { label: "Val d'Aran", key: null },
-  { label: 'Dauphiné', key: null },
+  { label: 'Territoire 1', key: 'gascogne' },
+  { label: 'Territoire 2', key: 'languedoc' },
+  { label: 'Territoire 3', key: 'pyrenees' },
+  { label: 'Territoire 4', key: 'provence' },
+  { label: 'Territoire 5', key: null },
+  { label: 'Territoire 6', key: null },
+  { label: 'Territoire 7', key: null },
+  { label: 'Territoire 8', key: null },
 ]
 
 const COMPACTS: Array<{ category: string; title: string; image: string; espace?: EspaceKey; href?: string }> = [
@@ -274,7 +285,7 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   }
 
   return (
-    <section className="home-gutter flex flex-col gap-6 py-6">
+    <section className="home-une home-gutter flex flex-col gap-6 py-6">
       <div className="flex items-center justify-between">
         <h1 className={`${typography.display} home-une-title`}>À la Une</h1>
         <div className="home-une-nav">
@@ -394,9 +405,15 @@ export function SiteHeader({
   const dark = tone === 'dark'
   const sand = tone === 'sand'
   const headerRef = useRef<HTMLElement>(null)
+  const protoChrome = usePrototypeChrome()
+  const { pathname } = useLocation()
   const [chrome, setChrome] = useState<'top' | 'hidden' | 'compact'>('top')
   const [searchOpen, setSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [band, setBand] = useState<null | 'espaces' | 'territoires'>(null)
+  const onCollections = pathname === '/collections' || pathname.startsWith('/collections/')
+  const onEspace = pathname.startsWith('/espaces/')
+  const onTerritoire = pathname.startsWith('/territoires/')
 
   useEffect(() => {
     const header = headerRef.current
@@ -430,8 +447,38 @@ export function SiteHeader({
     target.addEventListener('scroll', onScroll, { passive: true })
     return () => target.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    setBand(null)
+  }, [pathname])
+
+  useEffect(() => {
+    if (chrome === 'top') return
+    setBand(null)
+  }, [chrome])
+
+  useEffect(() => {
+    if (!band) return
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target
+      if (!(target instanceof Node)) return
+      if (headerRef.current?.contains(target)) return
+      setBand(null)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setBand(null)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [band])
+
   const openSearch = () => {
     setMenuOpen(false)
+    setBand(null)
     setSearchOpen(true)
   }
   const openMenu = () => {
@@ -444,33 +491,81 @@ export function SiteHeader({
       ? 'border-[rgb(var(--color-border-strong))]'
       : 'border-border'
   const compact = chrome === 'compact'
+  const ground = dark
+    ? 'header-bar header-bar-dark bg-collections text-[rgb(var(--color-accent-sand))]'
+    : sand
+      ? 'header-bar header-bar-sand bg-[rgb(var(--color-surface-emphasis))] text-text'
+      : 'header-bar header-bar-light bg-[rgb(var(--color-background-warm))] text-text'
+  const shell = [
+    'relative transition-transform duration-200 ease-out motion-reduce:transition-none',
+    chrome === 'hidden' ? '-translate-y-full' : 'translate-y-0',
+  ].join(' ')
   const bar = [
     'pointer-events-auto flex items-center justify-between home-gutter',
-    'transition-transform duration-200 ease-out motion-reduce:transition-none',
-    dark
-      ? 'header-bar header-bar-dark bg-collections text-[rgb(var(--color-accent-sand))]'
-      : sand
-        ? 'header-bar header-bar-sand bg-[rgb(var(--color-surface-emphasis))] text-text'
-        : 'header-bar header-bar-light bg-[rgb(var(--color-background-warm))] text-text',
+    ground,
+    compact ? 'header-bar-compact' : '',
     compact ? 'h-16 border-b py-2' : 'h-[var(--size-header)] py-3',
     compact
-      ? dark
-        ? 'border-[rgb(var(--color-border-on-dark))]'
-        : sand
-          ? 'border-[rgb(var(--color-border-strong))]'
-          : 'border-border'
+      ? dark || sand
+        ? 'border-transparent'
+        : 'border-border'
       : 'border-transparent',
-    chrome === 'hidden' ? '-translate-y-full' : 'translate-y-0',
   ].join(' ')
   const logo = <Logo light={dark} compact={compact} />
   return (
     <>
     <div aria-hidden className="h-[var(--size-header)]" />
-    <header ref={headerRef} className="pointer-events-none sticky top-0 z-30 -mt-[var(--size-header)] h-[var(--size-header)]">
-      <div className={bar} {...(chrome === 'hidden' ? { inert: true } : {})}>
+    <header ref={headerRef} className={`pointer-events-none sticky z-30 -mt-[var(--size-header)] h-[var(--size-header)] ${protoChrome?.visible ? 'top-8' : 'top-0'}`}>
+      <div className={shell} {...(chrome === 'hidden' ? { inert: true } : {})}>
+      <div className={bar}>
+      <div className="header-brand flex min-w-0 items-end gap-8">
       {onLogo ? (
-        <button type="button" onClick={onLogo} aria-label="Accueil" className="text-left">{logo}</button>
+        <button type="button" onClick={onLogo} aria-label="Accueil" className="shrink-0 text-left">{logo}</button>
       ) : logo}
+      <nav className="header-nav" aria-label="Sections">
+        <button
+          type="button"
+          className="header-nav-link hit focus-ring"
+          aria-expanded={band === 'espaces'}
+          aria-controls="header-spaces"
+          aria-current={onEspace ? 'true' : undefined}
+          onClick={() => {
+            setSearchOpen(false)
+            setMenuOpen(false)
+            setBand((current) => (current === 'espaces' ? null : 'espaces'))
+          }}
+        >
+          <span className="hit-title">Espaces</span>
+          <span className={`header-nav-chevron${band === 'espaces' ? ' is-open' : ''}`} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className="header-nav-link hit focus-ring"
+          aria-current={onCollections ? 'page' : undefined}
+          onClick={() => {
+            setBand(null)
+            go('collections')
+          }}
+        >
+          <span className="hit-title">Collections</span>
+        </button>
+        <button
+          type="button"
+          className="header-nav-link hit focus-ring"
+          aria-expanded={band === 'territoires'}
+          aria-controls="header-territoires"
+          aria-current={onTerritoire ? 'true' : undefined}
+          onClick={() => {
+            setSearchOpen(false)
+            setMenuOpen(false)
+            setBand((current) => (current === 'territoires' ? null : 'territoires'))
+          }}
+        >
+          <span className="hit-title">Territoires</span>
+          <span className={`header-nav-chevron${band === 'territoires' ? ' is-open' : ''}`} aria-hidden />
+        </button>
+      </nav>
+      </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -488,12 +583,66 @@ export function SiteHeader({
           aria-expanded={menuOpen}
           aria-haspopup="dialog"
           onClick={openMenu}
-          className={`header-control chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
+          className={`header-menu header-control chip-icon grid size-12 place-items-center rounded-pill border ${control}`}
         >
           <IconMenu className="h-[var(--size-icon-18)] w-auto" />
         </button>
         <LanguagePair tone={tone} />
       </div>
+      </div>
+      {band === 'espaces' ? (
+        <div id="header-spaces" className={`header-spaces home-gutter ${ground}`}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 py-4">
+            {HEADER_ESPACES.map((espace) => {
+              const current = pathname === `/espaces/${espace.key}` || pathname.startsWith(`/espaces/${espace.key}/`)
+              return (
+                <li key={espace.key}>
+                  <button
+                    type="button"
+                    className="header-nav-link hit focus-ring"
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => {
+                      setBand(null)
+                      go(`espace-${espace.key}`)
+                    }}
+                  >
+                    <span className="hit-title">{espace.label}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ) : null}
+      {band === 'territoires' ? (
+        <div id="header-territoires" className={`header-spaces home-gutter ${ground}`}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 py-4">
+            {TERRITOIRES.map((territoire) => {
+              const key = territoire.key
+              const current = key !== null && pathname === `/territoires/${key}`
+              return (
+                <li key={territoire.label}>
+                  {key ? (
+                    <button
+                      type="button"
+                      className="header-nav-link hit focus-ring"
+                      aria-current={current ? 'page' : undefined}
+                      onClick={() => {
+                        setBand(null)
+                        go(`territoire-${key}`)
+                      }}
+                    >
+                      <span className="hit-title">{territoire.label}</span>
+                    </button>
+                  ) : (
+                    <span className="header-nav-link header-nav-quiet">{territoire.label}</span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ) : null}
       <MenuPanel
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
@@ -537,6 +686,20 @@ function FooterPageLink({
       className="hit flex min-h-9 w-full items-center text-left"
     >
       <span className="hit-title">{label}</span>
+    </button>
+  )
+}
+
+function FooterChromeLink() {
+  const chrome = usePrototypeChrome()
+  if (!chrome) return null
+  return (
+    <button
+      type="button"
+      onClick={chrome.toggle}
+      className="hit flex min-h-9 w-full items-center text-left"
+    >
+      <span className="hit-title">{chrome.visible ? 'Masquer la barre' : 'Afficher la barre'}</span>
     </button>
   )
 }
@@ -616,6 +779,7 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
               {INSTITUTION_PAGES.slice(4).map((page) => (
                 <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
               ))}
+              <FooterChromeLink />
             </div>
           </div>
           <div className="footer-credit-rule mt-2 flex h-8 items-center px-4" aria-hidden>
@@ -660,7 +824,7 @@ export function HomeView({
 
       <UneCarousel onDiscover={() => onOpenGabarit('musique')} />
 
-      <section className="home-gutter flex flex-col gap-6 pb-8 pt-6">
+      <section className="home-espaces-section home-gutter flex flex-col gap-6 pb-8 pt-6">
         <div className="flex items-center justify-between">
           <h2 className={typography.heading}>Les espaces</h2>
           <div className="home-rail-nav">
@@ -731,8 +895,8 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="home-gutter flex flex-col gap-6 py-10">
-        <h2 className={`${typography.title} home-viva-title`}>Qué de nòu ?</h2>
+      <section className="home-viva home-gutter flex flex-col gap-6 py-10">
+        <h2 className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
         <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">
           <img src={vivaHero} alt="" className="home-viva-photo w-full object-cover" />
@@ -776,7 +940,7 @@ export function HomeView({
               <span className="grid size-10 place-items-center bg-[rgb(var(--color-action-hover))]">
                 <IconCollections className="h-6 w-auto text-text" />
               </span>
-              <h2 className={typography.title}>Collections !</h2>
+              <h2 className={`${typography.title} home-block-title`}>Collections !</h2>
             </div>
             <p className={`${typography.editorialLead} mt-2`}>
               Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.

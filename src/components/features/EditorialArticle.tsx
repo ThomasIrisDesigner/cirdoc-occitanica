@@ -221,7 +221,7 @@ function Legend({
 
 function ArticleClose() {
   return (
-    <div className="flex items-center justify-center gap-2 p-6" aria-hidden>
+    <div className="article-measure flex items-center justify-center gap-2 py-6" aria-hidden>
       <img src={filetLine} alt="" className="block h-[var(--size-filet-line)] min-w-0 flex-1" />
       <img src={filetMark} alt="" className="block h-[var(--size-filet)] w-5 shrink-0" />
       <img src={filetLine} alt="" className="block h-[var(--size-filet-line)] min-w-0 flex-1" />
@@ -436,7 +436,7 @@ function VideoBlock({
 
   return (
     <FigureFrame caption={block.caption} credit={block.credit} onPath={onPath} transcript={block.transcript}>
-      <div className="relative h-[192px] overflow-hidden bg-[rgb(var(--color-text))]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[rgb(var(--color-text))]">
         {playing ? (
           <iframe
             src={src}
@@ -615,37 +615,45 @@ function BodyBlock({ block, onPath }: { block: EditorialBlock; onPath: (path: st
   )
 }
 
-function CollectionDocuments({ item, onOpen }: { item: CollectionCard; onOpen: () => void }) {
+function AsideTile({
+  label,
+  title,
+  mark = false,
+  onOpen,
+}: {
+  label: string
+  title: string
+  mark?: boolean
+  onOpen: () => void
+}) {
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="hit flex w-full items-start gap-3 bg-collections text-left text-[rgb(var(--color-background-warm))] focus-ring-sand"
+      className={`hit article-aside flex w-fit max-w-full flex-col items-start gap-1 bg-[rgb(var(--color-background-warm))] px-4 py-3 text-left ${focusRing}`}
     >
-      <img src={item.image} alt="" className="w-20 shrink-0 self-stretch object-cover" />
-      <span className="flex min-w-0 flex-1 flex-col pb-2 pr-3 pt-3">
-        <span className={`${typography.uiCategory} text-[rgb(var(--color-accent-clay))]`}>Collection à voir</span>
-        <span className={`${typography.cardTitleCompact} hit-title mt-1`}>{item.title}</span>
-        <span className={`${typography.editorialSecondary} -mt-1`}>{item.documents}</span>
+      <span className="flex items-center gap-2">
+        {mark ? (
+          <span
+            aria-hidden
+            className="grid size-[var(--size-collections-mark)] shrink-0 place-items-center bg-collections"
+          >
+            <IconCollections className="h-[var(--size-icon-collections)] w-auto text-[rgb(var(--color-background-warm))]" />
+          </span>
+        ) : null}
+        <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>{label}</span>
       </span>
+      <span className={`${typography.cardTitleCompact} hit-title min-w-0 max-w-full truncate`}>{title}</span>
     </button>
   )
 }
 
+function CollectionDocuments({ item, onOpen }: { item: CollectionCard; onOpen: () => void }) {
+  return <AsideTile label="Collection" title={item.title} mark onOpen={onOpen} />
+}
+
 function ReadAlso({ item, onOpen }: { item: Suggestion; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className={`hit flex w-full min-h-20 items-start gap-3 bg-[rgb(var(--color-background-warm))] text-left ${focusRing}`}
-    >
-      <img src={RELATED_IMAGES[0]} alt="" className="w-20 shrink-0 self-stretch object-cover" />
-      <span className="flex min-w-0 flex-1 flex-col gap-1 py-4 pr-3">
-        <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>À lire aussi</span>
-        <span className={`${typography.cardTitleCompact} hit-title`}>{item.title}</span>
-      </span>
-    </button>
-  )
+  return <AsideTile label="À lire aussi" title={item.title} onOpen={onOpen} />
 }
 
 function RelatedRail({ items }: { items: AroundItem[] }) {
@@ -653,7 +661,7 @@ function RelatedRail({ items }: { items: AroundItem[] }) {
   if (items.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-6 bg-[rgb(var(--color-background-warm))] px-6 pb-10 pt-10">
+    <section className="article-sheet flex flex-col gap-6 bg-[rgb(var(--color-background-warm))] pb-10 pt-10">
       <div className="flex items-center justify-between gap-2">
         <h2 className={typography.heading}>Autour de cet article</h2>
         {items.length > 1 ? (
@@ -667,7 +675,7 @@ function RelatedRail({ items }: { items: AroundItem[] }) {
       <div
         ref={row}
         data-h-scroller="true"
-        className="scrollbar-hidden -mr-6 flex gap-8 overflow-x-auto"
+        className="article-rail scrollbar-hidden flex gap-8 overflow-x-auto"
       >
         {items.map((item, index) => (
           <button
@@ -750,7 +758,9 @@ export function EditorialArticle({
       <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} tone="sand" />
 
       <article>
-        <header className="flex flex-col gap-4 bg-[rgb(var(--color-surface-emphasis))] p-6">
+        <header className="bg-[rgb(var(--color-surface-emphasis))]">
+          <div className="article-sheet py-6">
+          <div className="article-opener flex flex-col gap-4">
           {crumbs.length > 0 ? (
             <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {crumbs.map((crumb, index) => (
@@ -806,7 +816,7 @@ export function EditorialArticle({
             </a>
           ) : null}
           {corpus?.author ? (
-            <p className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>
+            <p className={`${typography.uiCaption} text-text`}>
               {authorLine(corpus.author)}
             </p>
           ) : null}
@@ -819,23 +829,31 @@ export function EditorialArticle({
               <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
                 Partie {series.index} sur {series.total}
               </span>
-              <span className={`${typography.uiCaption} hit-title text-[rgb(var(--color-text-secondary))]`}>
+              <span className={`${typography.uiCaption} hit-title text-text`}>
                 {series.title}
               </span>
             </button>
           ) : null}
+          </div>
+          </div>
         </header>
 
-        {article.heroSrc ? (
-          <figure className="bg-[rgb(var(--color-background-warm))]">
-            <div className="h-[220px] overflow-hidden bg-[rgb(var(--color-text))]">
-              <Photo src={article.heroSrc} alt="" />
+        {article.heroSrc || article.slug === 'titre-de-l-article' ? (
+          <figure className="article-hero">
+            <div className="article-hero-frame relative bg-[rgb(var(--color-text))]">
+              {article.slug === 'titre-de-l-article' ? (
+                <div className="absolute inset-0">
+                  <Visuel />
+                </div>
+              ) : (
+                <Photo src={article.heroSrc} alt="" />
+              )}
             </div>
           </figure>
         ) : null}
 
-        <div className="flex flex-col gap-10 px-6 py-10">
-          {article.chapo ? <p className={typography.editorialIntro}>{article.chapo}</p> : null}
+        <div className="article-sheet flex flex-col gap-10 py-10">
+          {article.chapo ? <p className={`${typography.editorialIntro} article-measure`}>{article.chapo}</p> : null}
           {chapters.map((chapter, chapterIndex) => (
             <div key={chapterIndex} className="flex flex-col gap-6">
               {chapter.map((block) => {
@@ -843,12 +861,18 @@ export function EditorialArticle({
                 cursor += 1
                 return (
                   <div key={`${block.type}-${index}`} className="flex flex-col gap-6">
-                    <BodyBlock block={block} onPath={onPath} />
+                    <div className="article-measure">
+                      <BodyBlock block={block} onPath={onPath} />
+                    </div>
                     {inline && index === readAlsoIndex ? (
-                      <ReadAlso item={inline} onOpen={() => onNavigate(inline.screen)} />
+                      <div className="article-measure">
+                        <ReadAlso item={inline} onOpen={() => onNavigate(inline.screen)} />
+                      </div>
                     ) : null}
                     {collection && index === lastParagraph ? (
-                      <CollectionDocuments item={collection} onOpen={() => onPath('/collections')} />
+                      <div className="article-measure">
+                        <CollectionDocuments item={collection} onOpen={() => onPath('/collections')} />
+                      </div>
                     ) : null}
                   </div>
                 )
@@ -857,10 +881,13 @@ export function EditorialArticle({
           ))}
         </div>
 
-        <ArticleClose />
+        <div className="article-sheet">
+          <ArticleClose />
+        </div>
 
         {corpus?.sources?.length ? (
-          <section className="px-6 pt-6 pb-12">
+          <section className="article-sheet pt-6 pb-12">
+            <div className="article-measure">
             <h2 className="sr-only">Sources et références</h2>
             <div className="border border-[rgb(var(--color-border))] p-4">
               <button
@@ -900,11 +927,14 @@ export function EditorialArticle({
                 </ul>
               ) : null}
             </div>
+            </div>
           </section>
         ) : null}
 
         {footerTags.length > 0 ? (
-          <section className="border-t border-[rgb(var(--color-border))] px-6 py-6">
+          <section className="border-t border-[rgb(var(--color-border))]">
+            <div className="article-sheet py-6">
+            <div className="article-measure">
             <h2 className={`${typography.uiCategory} text-text`}>Tags</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {footerTags.map((tag) => {
@@ -922,20 +952,23 @@ export function EditorialArticle({
                 )
               })}
             </ul>
+            </div>
+            </div>
           </section>
         ) : null}
       </article>
 
       {series && (series.previous || series.next) ? (
-        <nav
-          aria-label="Parties du dossier"
-          className={`grid border-t border-[rgb(var(--color-border))] ${series.previous && series.next ? 'grid-cols-2' : 'grid-cols-1'}`}
-        >
+        <nav aria-label="Parties du dossier" className="border-t border-[rgb(var(--color-border))]">
+          <div className="article-sheet">
+          <div
+            className={`article-measure grid ${series.previous && series.next ? 'grid-cols-2' : 'grid-cols-1'}`}
+          >
           {series.previous ? (
             <button
               type="button"
               onClick={() => onPath(series.previous!.to)}
-              className={`hit flex flex-col gap-1 px-6 py-6 text-left ${focusRing}`}
+              className={`hit flex flex-col gap-1 py-6 pr-6 text-left ${focusRing}`}
             >
               <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie précédente</span>
               <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.previous.title}</span>
@@ -945,12 +978,14 @@ export function EditorialArticle({
             <button
               type="button"
               onClick={() => onPath(series.next!.to)}
-              className={`hit flex flex-col gap-1 px-6 py-6 text-left ${focusRing} ${series.previous ? 'border-l border-[rgb(var(--color-border))]' : ''}`}
+              className={`hit flex flex-col gap-1 py-6 text-left ${focusRing} ${series.previous ? 'border-l border-[rgb(var(--color-border))] pl-6' : ''}`}
             >
               <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Partie suivante</span>
               <span className={`${typography.cardTitleCompact} hit-title line-clamp-2`}>{series.next.title}</span>
             </button>
           ) : null}
+          </div>
+          </div>
         </nav>
       ) : null}
       <RelatedRail items={around} />

@@ -37,14 +37,14 @@ const TAGS_BY_SPACE: Record<(typeof SPACES)[number]['value'], string[]> = {
 const TYPES = ['Article', 'Archive', 'Portrait', 'Fiche PCI', 'Ressource', 'Vidéo']
 
 const TERRITOIRE_LABELS: Record<keyof typeof TERRITOIRE_SOUS_TITRES, string> = {
-  gascogne: 'Gascogne',
-  languedoc: 'Languedoc',
-  provence: 'Provence',
-  pyrenees: 'Pyrénées',
-  limousin: 'Limousin',
-  perigord: 'Périgord',
-  valdaran: "Val d'Aran",
-  dauphine: 'Dauphiné',
+  gascogne: 'Territoire 1',
+  languedoc: 'Territoire 2',
+  pyrenees: 'Territoire 3',
+  provence: 'Territoire 4',
+  limousin: 'Territoire 5',
+  perigord: 'Territoire 6',
+  valdaran: 'Territoire 7',
+  dauphine: 'Territoire 8',
 }
 
 const CITIES: Record<string, string[]> = Object.fromEntries(
@@ -80,7 +80,7 @@ export function ArticleForm() {
   const [reboundSpace, setReboundSpace] = useState<(typeof SPACES)[number]['value']>('musique')
   const [reboundTag, setReboundTag] = useState('Organologie / Lutherie')
   const [places, setPlaces] = useState<string[]>(['gascogne'])
-  const [city, setCity] = useState('Pau')
+  const [city, setCity] = useState('Tag terr. 1')
   const [title, setTitle] = useState('Le bal de la fête votive')
   const [links, setLinks] = useState<string[]>(['Le concert de clôture'])
   const [linkDraft, setLinkDraft] = useState('')

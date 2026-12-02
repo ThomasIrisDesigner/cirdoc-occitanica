@@ -19,14 +19,14 @@ const ESPACES: Array<{ label: string; key: EspaceKey }> = [
 ]
 
 const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
-  { label: 'Gascogne', key: 'gascogne' },
-  { label: 'Languedoc', key: 'languedoc' },
-  { label: 'Pyrénées', key: 'pyrenees' },
-  { label: 'Provence', key: 'provence' },
-  { label: 'Limousin', key: null },
-  { label: 'Périgord', key: null },
-  { label: "Val d'Aran", key: null },
-  { label: 'Dauphiné', key: null },
+  { label: 'Territoire 1', key: 'gascogne' },
+  { label: 'Territoire 2', key: 'languedoc' },
+  { label: 'Territoire 3', key: 'pyrenees' },
+  { label: 'Territoire 4', key: 'provence' },
+  { label: 'Territoire 5', key: null },
+  { label: 'Territoire 6', key: null },
+  { label: 'Territoire 7', key: null },
+  { label: 'Territoire 8', key: null },
 ]
 
 const rowFocus =

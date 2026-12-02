@@ -13,6 +13,26 @@ const MOBILE_MOCKUP_W = 390
 const MOBILE_MOCKUP_H = 844
 const MOBILE_PADDING = 32
 const VIEW_MODE_STORAGE_KEY = 'proto-view-mode'
+const CHROME_STORAGE_KEY = 'proto-chrome'
+
+type PrototypeChrome = {
+  visible: boolean
+  toggle: () => void
+}
+
+const PrototypeChromeContext = React.createContext<PrototypeChrome | null>(null)
+
+export function usePrototypeChrome() {
+  return React.useContext(PrototypeChromeContext)
+}
+
+function readStoredChrome(): boolean {
+  try {
+    return sessionStorage.getItem(CHROME_STORAGE_KEY) === 'on'
+  } catch {
+    return false
+  }
+}
 
 function readStoredMode(): ViewMode | null {
   try {
@@ -38,6 +58,7 @@ export function PrototypeLayout({
     if (stored) return stored
     return PROJECT_TYPE === 'desktop' ? 'desktop' : 'mobile'
   })
+  const [chromeOn, setChromeOn] = React.useState(readStoredChrome)
   const [mobileScale, setMobileScale] = React.useState(1)
 
   const allowSwitch = PROJECT_TYPE === 'responsive'
@@ -58,6 +79,19 @@ export function PrototypeLayout({
   const mobileActive = onPrototype && effectiveMode === 'mobile'
   // Consultation sur téléphone : prototype plein écran, pas le mockup desktop
   const isRealMobileView = !isDesktop && effectiveMode === 'desktop'
+  const barVisible = chromeOn && !isRealMobileView
+
+  function toggleChrome() {
+    setChromeOn((current) => {
+      const next = !current
+      try {
+        sessionStorage.setItem(CHROME_STORAGE_KEY, next ? 'on' : 'off')
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
 
   function selectView(next: ViewMode) {
     setMode(next)
@@ -73,8 +107,9 @@ export function PrototypeLayout({
 
   React.useEffect(() => {
     function recomputeScale() {
+      const topBar = barVisible ? HEADER_HEIGHT : 0
       const scale = Math.min(
-        (window.innerHeight - HEADER_HEIGHT - MOBILE_PADDING * 2) /
+        (window.innerHeight - topBar - MOBILE_PADDING * 2) /
           MOBILE_MOCKUP_H,
         (window.innerWidth - MOBILE_PADDING) / MOBILE_MOCKUP_W,
         1
@@ -85,7 +120,7 @@ export function PrototypeLayout({
     recomputeScale()
     window.addEventListener('resize', recomputeScale)
     return () => window.removeEventListener('resize', recomputeScale)
-  }, [])
+  }, [barVisible])
 
   // Drag souris vertical sur le mockup mobile (simule le swipe)
   const mobileScrollRef = React.useRef<HTMLDivElement | null>(null)
@@ -100,8 +135,9 @@ export function PrototypeLayout({
   const dragMovedRef = React.useRef(false)
 
   return (
+    <PrototypeChromeContext.Provider value={{ visible: barVisible, toggle: toggleChrome }}>
     <div className={cn('min-h-dvh', isRealMobileView ? 'bg-background text-text' : 'bg-primary text-surface')}>
-      {isRealMobileView ? null : (
+      {barVisible ? (
       <div className="fixed inset-x-0 top-0 z-50 h-8 border-b border-surface/10 bg-primary text-surface">
         <div className="mx-auto flex h-8 w-full max-w-7xl items-center justify-between px-4">
           <div className="flex min-w-0 items-center gap-2">
@@ -174,11 +210,11 @@ export function PrototypeLayout({
           </div>
         </div>
       </div>
-      )}
+      ) : null}
 
-      <div className={isRealMobileView ? undefined : 'pt-8'}>
+      <div className={barVisible ? 'pt-8' : undefined}>
         {effectiveMode === 'mobile' ? (
-          <div className="mx-auto flex h-[calc(100dvh-32px)] w-full items-center justify-center px-4 py-8">
+          <div className={cn('mx-auto flex w-full items-center justify-center px-4 py-8', barVisible ? 'h-[calc(100dvh-32px)]' : 'h-dvh')}>
             <div
               style={{
                 width: MOBILE_MOCKUP_W * mobileScale,
@@ -247,7 +283,7 @@ export function PrototypeLayout({
             data-overlay-root="page"
             className={cn(
               'relative bg-background text-text',
-              isRealMobileView ? 'min-h-dvh' : 'min-h-[calc(100dvh-32px)]'
+              barVisible ? 'min-h-[calc(100dvh-32px)]' : 'min-h-dvh'
             )}
           >
             <div className="page-canvas">{children}</div>
@@ -255,6 +291,7 @@ export function PrototypeLayout({
         )}
       </div>
     </div>
+    </PrototypeChromeContext.Provider>
   )
 }
 

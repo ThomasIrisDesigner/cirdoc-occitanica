@@ -35,7 +35,7 @@ export const TERRITOIRES_CONFIG: Record<
   }
 > = {
   gascogne: {
-    label: 'Gascogne',
+    label: 'Territoire 1',
     docsCount: '1 240',
     sections: [
       { title: 'Musique', badge: 'Archive' },
@@ -49,7 +49,7 @@ export const TERRITOIRES_CONFIG: Record<
     ],
   },
   languedoc: {
-    label: 'Languedoc',
+    label: 'Territoire 2',
     docsCount: '2 180',
     sections: [
       { title: 'Langue', badge: 'Article' },
@@ -64,7 +64,7 @@ export const TERRITOIRES_CONFIG: Record<
     ],
   },
   pyrenees: {
-    label: 'Pyrénées',
+    label: 'Territoire 3',
     docsCount: '890',
     sections: [
       { title: 'Musique', badge: 'Archive' },
@@ -75,7 +75,7 @@ export const TERRITOIRES_CONFIG: Record<
     agendaItems: [],
   },
   provence: {
-    label: 'Provence',
+    label: 'Territoire 4',
     docsCount: '760',
     sections: [
       { title: 'Langue', badge: 'Article' },
@@ -89,8 +89,8 @@ export const TERRITOIRES_CONFIG: Record<
 }
 
 export const TERRITOIRE_LOCALISATIONS: Record<keyof typeof TERRITOIRES_CONFIG, string[]> = {
-  gascogne: ['Tout', 'Auch', 'Bordeaux', 'Pau', 'Bayonne', 'Gers'],
-  languedoc: ['Tout', 'Toulouse', 'Montpellier', 'Nîmes', 'Carcassonne'],
-  provence: ['Tout', 'Marseille', 'Aix-en-Provence', 'Arles', 'Nice'],
-  pyrenees: ['Tout', 'Foix', 'Tarbes', 'Perpignan'],
+  gascogne: ['Tout', 'Tag terr. 1', 'Tag terr. 2', 'Tag terr. 3', 'Tag terr. 4', 'Tag terr. 5'],
+  languedoc: ['Tout', 'Tag terr. 1', 'Tag terr. 2', 'Tag terr. 3', 'Tag terr. 4'],
+  pyrenees: ['Tout', 'Tag terr. 1', 'Tag terr. 2', 'Tag terr. 3'],
+  provence: ['Tout', 'Tag terr. 1', 'Tag terr. 2', 'Tag terr. 3', 'Tag terr. 4'],
 }

@@ -688,6 +688,47 @@ summary,
   padding-inline: var(--gutter-page);
 }
 
+/* Article : 24 px sur le téléphone. En large, titre et photo à 960,
+   chapô, texte et images du corps à 664. La photo reste en 16/9. */
+.article-sheet {
+  --article-inline: var(--gutter-prose);
+  padding-inline: var(--article-inline);
+}
+
+.article-opener {
+  width: min(100%, 960px);
+  min-width: 0;
+  margin-inline: auto;
+  align-self: center;
+}
+
+.article-measure {
+  width: min(100%, 664px);
+  min-width: 0;
+  margin-inline: auto;
+  align-self: center;
+}
+
+.article-rail {
+  margin-right: calc(var(--article-inline) * -1);
+}
+
+/* Derrière la photo : le sable du header sur les deux tiers du haut, blanc ensuite. */
+.article-hero {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--color-surface-emphasis)) calc(100% * 2 / 3),
+    rgb(var(--color-surface)) calc(100% * 2 / 3)
+  );
+}
+
+.article-hero-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-inline: auto;
+}
+
 /* Menu : le téléphone garde la liste. La barre est à 16 px, les entrées à 24 px. */
 .menu-bar {
   padding-inline: var(--space-4);
@@ -818,9 +859,239 @@ summary,
   border: 1px solid rgb(var(--color-border-strong));
 }
 
+/* Logo empilé. Dès 768, le nom passe à droite du signe, calé sur son bas. */
+.logo {
+  position: relative;
+  display: block;
+  width: var(--size-logo-w);
+  height: var(--space-16);
+}
+
+.logo-compact {
+  width: var(--size-logo-compact-w);
+  height: var(--space-12);
+}
+
+.logo-mark {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  height: var(--space-12);
+  object-fit: contain;
+}
+
+.logo-compact .logo-mark {
+  height: var(--space-9);
+}
+
+.logo-word {
+  position: absolute;
+  bottom: 0;
+  left: 2%;
+  width: 95%;
+  height: auto;
+}
+
+/* Navigation du header : cachée sur le téléphone, où le bouton menu reste. */
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-11);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Dans la barre, le texte partage la ligne du nom : même hauteur, calé sur sa base. */
+.header-nav .header-nav-link {
+  align-items: flex-end;
+  line-height: calc(var(--space-12) / 3);
+}
+
+.header-nav .header-nav-chevron {
+  margin-bottom: calc((var(--space-12) / 3 - var(--chevron-size)) / 2);
+}
+
+/* Au retour du scroll, les menus quittent le logo et se centrent dans la barre. */
+.header-bar-compact {
+  position: relative;
+}
+
+.header-bar-compact .header-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.header-bar-compact .header-nav .header-nav-link {
+  align-items: center;
+  line-height: 24px;
+}
+
+.header-bar-compact .header-nav .header-nav-chevron {
+  margin-bottom: 0;
+}
+
+.header-nav-link[aria-current='true'],
+.header-nav-link[aria-current='page'] {
+  color: rgb(var(--color-action));
+}
+
+.header-nav-link[aria-expanded='true'] .header-nav-chevron {
+  color: rgb(var(--color-action));
+}
+
+.header-bar-dark .header-nav-link[aria-current='true'],
+.header-bar-dark .header-nav-link[aria-current='page'] {
+  color: rgb(var(--color-background-warm));
+}
+
+.header-bar-dark .header-nav-link[aria-expanded='true'] .header-nav-chevron {
+  color: rgb(var(--color-background-warm));
+}
+
+.header-nav-quiet {
+  color: rgb(var(--color-text-secondary));
+  cursor: default;
+}
+
+.header-bar-dark .header-nav-quiet {
+  color: rgb(var(--color-accent-sand));
+  opacity: 0.55;
+}
+
+.header-nav-chevron {
+  --chevron-size: 8px;
+  box-sizing: border-box;
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  border-style: solid;
+  border-color: currentColor;
+  border-width: 0 2px 2px 0;
+  /* La pointe est sous le centre de la boîte : on la remonte sur les lettres. */
+  transform: translateY(-2.5px) rotate(45deg);
+}
+
+.header-nav-chevron.is-open {
+  transform: translateY(2.5px) rotate(225deg);
+}
+
+.header-spaces {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 1;
+  pointer-events: auto;
+  border-top: 1px solid rgb(var(--color-border));
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+
+.header-bar-sand.header-spaces {
+  border-top-color: rgb(var(--color-border-strong));
+  border-bottom-color: rgb(var(--color-border-strong));
+}
+
+.header-bar-dark.header-spaces {
+  border-top-color: rgb(var(--color-border-on-dark));
+  border-bottom-color: rgb(var(--color-border-on-dark));
+}
+
 @container page (min-width: 768px) {
   .home-gutter {
     padding-inline: var(--space-6);
+  }
+
+  .header-nav {
+    display: flex;
+  }
+
+  .header-menu {
+    display: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+    width: auto;
+    height: var(--space-12);
+  }
+
+  .logo-compact {
+    height: var(--space-8);
+  }
+
+  .logo-mark,
+  .logo-word {
+    position: static;
+  }
+
+  .logo-mark {
+    width: var(--size-logo-w);
+    height: var(--space-12);
+  }
+
+  .logo-compact .logo-mark {
+    width: calc(var(--size-logo-w) * var(--space-8) / var(--space-12));
+    height: var(--space-8);
+  }
+
+  /* Un tiers du signe : le dessin mène, le nom suit sa base. */
+  .logo-word {
+    width: auto;
+    height: calc(var(--space-12) / 3);
+  }
+
+  /* Titres de bloc de la home : 36 px dès la tablette. Le téléphone garde 40.
+     À la Une reste à 40 partout. */
+  .home-block-title {
+    font-size: 36px;
+  }
+
+  .logo-compact .logo-word {
+    display: none;
+  }
+
+  /* La photo s'aligne sur le titre : même largeur, toujours en 16/9, plafonnée à 960. */
+  .article-hero-frame {
+    width: min(100cqi - 2 * var(--space-6), 960px);
+  }
+
+  /* Le titre d'article grandit avec la page. Le téléphone garde 34 px et le gras. */
+  .type-article-title {
+    font-size: 52px;
+    font-weight: 600;
+  }
+
+  /* Chapô : plus grand dès la tablette, en regular. Le téléphone garde 20 / 30 / 600. */
+  .type-editorial-intro {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 34px;
+  }
+
+  /* Tuile À lire aussi / Collection : moitié de la colonne dès la tablette.
+     Le téléphone suit le titre, jusqu'à la largeur de la colonne. */
+  .article-aside {
+    max-width: 50%;
+  }
+
+  .article-rail {
+    margin-right: 0;
   }
 
   .home-espaces,
@@ -925,10 +1196,24 @@ summary,
     margin-inline: auto;
   }
 
+  /* Sous la une : un seul écart entre les points et Les espaces. Le téléphone garde les deux marges. */
+  .home-une {
+    padding-bottom: var(--space-4);
+  }
+
+  .home-espaces-section {
+    padding-top: 0;
+  }
+
   .home-espaces .chip-card {
     width: 304px;
     --size-mark-w: 61.3px;
     --size-mark-h: 76px;
+  }
+
+  /* Le bandeau noir des collections demande un peu plus d'air que les 40 px du téléphone. */
+  .home-viva {
+    padding-bottom: var(--space-16);
   }
 
   .home-viva-thumb {
@@ -1051,8 +1336,14 @@ summary,
 }
 
 @container page (min-width: 1024px) {
-  .home-gutter {
+  .home-gutter,
+  .article-sheet {
+    --article-inline: var(--space-10);
     padding-inline: var(--space-10);
+  }
+
+  .article-hero-frame {
+    width: min(100cqi - 2 * var(--space-10), 960px);
   }
 
   .home-viva-layout {
@@ -1106,17 +1397,19 @@ summary,
 }
 
 @container page (min-width: 1280px) {
-  .home-gutter {
+  .home-gutter,
+  .article-sheet {
+    --article-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
     padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
+  }
+
+  .article-hero-frame {
+    width: 960px;
   }
 
   .menu-bar,
   .menu-sheet {
     padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
-  }
-
-  .home-une-title {
-    font-size: 56px;
   }
 
   .home-viva-layout {

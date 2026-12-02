@@ -176,14 +176,14 @@ const ESPACES_CONFIG: Record<EspaceKey, EspaceConfig> = {
 
 // Territoire pills on home — only the 4 with full pages get navigation
 const TERRITOIRE_PILLS: Array<{ key: TerritoireKey | null; label: string }> = [
-  { key: 'gascogne',  label: 'Gascogne' },
-  { key: 'languedoc', label: 'Languedoc' },
-  { key: 'provence',  label: 'Provence' },
-  { key: 'pyrenees',  label: 'Pyrénées' },
-  { key: null,        label: 'Limousin' },
-  { key: null,        label: 'Périgord' },
-  { key: null,        label: "Val d'Aran" },
-  { key: null,        label: 'Dauphiné' },
+  { key: 'gascogne',  label: 'Territoire 1' },
+  { key: 'languedoc', label: 'Territoire 2' },
+  { key: 'pyrenees',  label: 'Territoire 3' },
+  { key: 'provence',  label: 'Territoire 4' },
+  { key: null,        label: 'Territoire 5' },
+  { key: null,        label: 'Territoire 6' },
+  { key: null,        label: 'Territoire 7' },
+  { key: null,        label: 'Territoire 8' },
 ]
 
 // ── Utilities ─────────────────────────────────────────────────────────────────

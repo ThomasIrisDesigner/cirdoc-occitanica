@@ -178,7 +178,7 @@ export function getCollection(slug: string): CollectionItem | undefined {
 
 /** Carte neutre du gabarit d'article. */
 const SPECIMEN_COLLECTION: CollectionCard = {
-  title: 'Titre de la collection',
+  title: 'Titre de la collection, lorem ipsum dolor sit amet',
   documents: documents(120),
   image: uneB,
   href: '#',

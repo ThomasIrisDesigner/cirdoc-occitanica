@@ -190,7 +190,7 @@ export const EDITORIAL_ARTICLE: EditorialArticleContent = {
     },
   ],
   territoire: {
-    name: 'Gascogne',
+    name: 'Territoire 1',
     line: 'De Bordeaux aux Pyrénées',
     screen: 'territoire-gascogne',
   },
@@ -347,7 +347,7 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
     screen: 'espace-portraits',
   },
   lireAussi: { title: 'Titre d’un article lié, lorem ipsum dolor sit amet', screen: 'article' },
-  collection: 'Titre de la collection',
+  collection: 'Titre de la collection, lorem ipsum dolor sit amet',
   suggestions: [
     { title: 'Titre d’une fiche liée', screen: 'espace-fetes' },
     { title: 'Titre d’un portrait lié', screen: 'espace-portraits' },

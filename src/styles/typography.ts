@@ -79,7 +79,7 @@ export const typeScale = [
   { label: 'resultTitle', className: typography.resultTitle, sizePx: 24, weight: 700, spec: 'Bricolage Grotesque Bold · 24 / 1.2 · --font-size-result', sample: '2 articles' },
   { label: 'heading', className: typography.heading, sizePx: 20, weight: 700, spec: 'Bricolage Grotesque Bold · 20 / 24', sample: 'Fêtes et célébrations' },
   { label: 'menuItem', className: typography.menuItem, sizePx: 20, weight: 500, spec: 'Bricolage Grotesque Medium · 20 / 24', sample: 'Culture vivante' },
-  { label: 'menuItemQuiet', className: typography.menuItemQuiet, sizePx: 16, weight: 400, spec: 'Bricolage Grotesque Regular · 16 / 24', sample: 'Gascogne' },
+  { label: 'menuItemQuiet', className: typography.menuItemQuiet, sizePx: 16, weight: 400, spec: 'Bricolage Grotesque Regular · 16 / 24', sample: 'Territoire 1' },
   { label: 'cardTitle', className: typography.cardTitle, sizePx: 18, weight: 700, spec: 'Bricolage Grotesque Bold · 18 / 28', sample: 'Célébrer les cultures vivantes' },
   { label: 'cardTitleCompact', className: typography.cardTitleCompact, sizePx: 16, weight: 600, spec: 'Bricolage Grotesque SemiBold · 16 / 24', sample: 'Les rondeaux gascons' },
   { label: 'tileTitle', className: typography.tileTitle, sizePx: 22, weight: 700, spec: 'Bricolage Grotesque Bold · 22 / 22 · approche 1 px', sample: 'Culture vivante' },
