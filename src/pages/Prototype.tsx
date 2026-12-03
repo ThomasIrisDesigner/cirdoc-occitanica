@@ -1157,7 +1157,8 @@ function ArticleScreen({
     fromGabarit && territoire && territoire in TERRITOIRES_CONFIG
       ? (territoire as TerritoireKey)
       : undefined
-  const crumbs = !espace
+  const series = articleSeries(article.espace, article.slug)
+  const trail = !espace
     ? []
     : territoireKey
       ? [
@@ -1176,12 +1177,13 @@ function ArticleScreen({
             ? [{ label: sousEspace, to: filtrePath(`/espaces/${espace.key}`, sousEspace) }]
             : []),
         ]
+  const crumbs = series ? [...trail, { label: series.title, to: series.to, truncate: true }] : trail
 
   return (
     <EditorialArticle
       article={article}
       crumbs={crumbs}
-      series={articleSeries(article.espace, article.slug)}
+      series={series}
       onNavigate={go}
       onPath={onPath}
     />
@@ -1272,7 +1274,7 @@ export function Prototype() {
       <ArticleSearchPage
         key={search}
         query={params.get('q') ?? ''}
-        onSearch={(next) => navigate(next ? `/recherche?q=${encodeURIComponent(next)}` : '/recherche')}
+        onSearch={(next) => navigate(next ? `/recherche?q=${encodeURIComponent(next)}` : '/derniers-articles')}
         go={go}
       />
     )

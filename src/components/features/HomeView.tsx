@@ -920,7 +920,7 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="home-viva home-gutter flex flex-col gap-6 py-10">
+      <section className="home-viva home-gutter flex flex-col gap-6 pt-10 pb-16">
         <h2 className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
         <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">

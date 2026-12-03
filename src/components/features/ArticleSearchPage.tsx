@@ -31,10 +31,12 @@ export function ArticleSearchPage({
   }, [query])
 
   return (
-    <div className="bg-surface text-text">
+    <div className="article-results bg-surface text-text">
+      <div className="article-results-body">
       <SiteHeader go={go} onLogo={() => go('home')} />
 
-      <header className="flex flex-col gap-6 bg-[rgb(var(--color-surface-emphasis))] p-6">
+      <header className="article-results-band bg-[rgb(var(--color-surface-emphasis))]">
+        <div className="article-results-sheet flex flex-col gap-6 py-6">
         <p id={titleId} className="sr-only">
           Recherche d’articles
         </p>
@@ -65,10 +67,12 @@ export function ArticleSearchPage({
         {term && results.length === 0 ? (
           <h1 className={resultTitle}>{articleCountLabel(0)}</h1>
         ) : null}
+        </div>
       </header>
 
       {results.length > 0 ? (
-        <ul className="px-6">
+        <div className="article-results-sheet">
+        <ul className="article-results-list">
           {results.map((item) => (
             <li key={item.href + item.title} className="border-t border-[rgb(var(--color-border))] first:border-t-0">
               <Link to={item.href} className={`hit flex items-start gap-3 py-6 ${focusRing}`}>
@@ -83,8 +87,11 @@ export function ArticleSearchPage({
             </li>
           ))}
         </ul>
+        </div>
       ) : null}
 
+      <div className="article-results-fill" />
+      </div>
       <SiteFooter go={go} />
     </div>
   )

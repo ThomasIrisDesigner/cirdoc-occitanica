@@ -68,6 +68,16 @@ export function Integration() {
       </section>
 
       <section className="mt-10">
+        <h2 className="type-heading">Liste courte</h2>
+        <p className="type-reading mt-4">
+          Résultats de recherche et derniers articles. Le pied de page ne remonte jamais dans l’écran quand la liste est courte. Le bloc au-dessus du pied de page (en-tête, bandeau de recherche, liste) fait au minimum la hauteur de la fenêtre. L’espace entre le dernier contenu et le pied de page s’étire pour combler ce minimum. Le bandeau bordeaux commence donc au bas de l’écran, et on le fait défiler pour le lire.
+        </p>
+        <p className="type-reading mt-4">
+          Cet espace a un plancher de 64 px. Quand la liste est plus haute que la fenêtre, il ne grandit plus : il reste 64 px, et le pied de page suit le contenu. Le plancher se mesure après le dernier élément de la zone, y compris le bouton « Articles plus anciens » quand il est là.
+        </p>
+      </section>
+
+      <section className="mt-10">
         <h2 className="type-heading">À laisser</h2>
         <p className="type-reading mt-4">
           La barre noire du prototype, les écrans encore en wireframe, et la page <Link className="underline" to="/design-system">Design system</Link>. Cette dernière sert à voir le rendu. Les valeurs à intégrer sont dans le fichier CSS.

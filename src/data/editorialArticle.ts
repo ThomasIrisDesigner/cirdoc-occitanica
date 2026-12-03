@@ -112,7 +112,18 @@ export type EditorialArticleContent = {
    * Sous-ensembles d'une collection. Chacun a son texte, puis un lien vers ses documents.
    * Absent quand la collection n'en a pas.
    */
-  subsets?: Array<{ title: string; intro: string; image: string; documentsUrl: string }>
+  subsets?: Array<{
+    title: string
+    intro: string
+    image: string
+    documentsUrl: string
+    /** Feuille A4. Portrait par défaut. */
+    orientation?: 'portrait' | 'landscape'
+  }>
+  /**
+   * Ressources conservées ailleurs. Le tiroir s'affiche sous le filet de fin.
+   */
+  outsideResources?: Array<{ title: string; detail: string }>
   /**
    * Tags de l'espace de l'article. Ils classent l'article et ouvrent sa liste.
    * href ouvre la page du tag. null : la pastille s'affiche, sans navigation.
@@ -434,6 +445,7 @@ export const LARZAC_ARTICLE: EditorialArticleContent = {
     {
       title: 'Photographies du Larzac',
       image: col3,
+      orientation: 'landscape',
       intro:
         'Clichés de manifestations, de rassemblements et de la vie sur le causse pendant la mobilisation.',
       documentsUrl: gallicaResultsUrl('Photographies du Larzac'),
@@ -456,6 +468,12 @@ export const LARZAC_ARTICLE: EditorialArticleContent = {
       intro: 'Appels et comptes rendus des comités créés hors du causse.',
       documentsUrl: gallicaResultsUrl('Comités de soutien Larzac'),
     },
+  ],
+  outsideResources: [
+    { title: 'Fonds de la lutte du Larzac', detail: 'Archives départementales de l’Aveyron' },
+    { title: 'Films de la mobilisation', detail: 'Cinémathèque de Toulouse' },
+    { title: 'Témoignages filmés, 1973-1981', detail: 'INA' },
+    { title: 'Affiches et tracts', detail: 'Musée de Millau et des Grands Causses' },
   ],
   blocks: [
     {

@@ -66,12 +66,12 @@ export function MenuPanel({
       aria-modal="true"
       aria-labelledby={titleId}
       tabIndex={-1}
-      className={`${fixed ? 'fixed' : 'absolute'} inset-0 z-40 flex touch-none flex-col overflow-hidden bg-[rgb(var(--color-background-warm))] text-text outline-none`}
+      className={`${fixed ? 'fixed inset-0 h-dvh w-full' : 'absolute inset-0'} z-40 flex flex-col overflow-hidden bg-[rgb(var(--color-background-warm))] text-text outline-none`}
     >
       <h1 id={titleId} className="sr-only">
         Menu
       </h1>
-      <div className="menu-bar flex shrink-0 touch-none items-center justify-between py-3">
+      <div className="menu-bar flex shrink-0 items-center justify-between py-3">
         <button type="button" onClick={onLogo} aria-label="Accueil" className="text-left">
           {logo}
         </button>
@@ -166,6 +166,8 @@ export function MenuPanel({
         </div>
       </div>
     </div>,
-    root,
+    // Sur la page réelle, le panneau sort du cadre : dedans, il suivait le document
+    // et s'ouvrait dans le vide une fois la page défilée.
+    fixed ? document.body : root,
   )
 }

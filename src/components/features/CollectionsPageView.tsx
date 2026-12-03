@@ -8,7 +8,8 @@ import {
   COLLECTION_THEMES,
   COLLECTIONS_LEAD,
   COLLECTIONS_PHARES,
-  DOCUMENTS_REMARQUABLES,
+  UNE_LIST,
+  type UnePick,
   EN_IMAGES,
   FONDS_ARCHIVES,
   YOUTUBE_FRAMES,
@@ -16,7 +17,7 @@ import {
   type CollectionItem,
   type ImageCollection,
 } from '@/data/collections'
-import { PRESENTATION_ARTICLE_PATH } from '@/data/editorialArticle'
+import { PRESENTATION_ARTICLE, PRESENTATION_ARTICLE_PATH } from '@/data/editorialArticle'
 import { GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
 import type { Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
@@ -59,7 +60,7 @@ function RailCard({ item }: { item: CollectionCard | ImageCollection }) {
   const className = `hit flex w-60 shrink-0 flex-col gap-4 text-left ${focusRing}`
   const body = (
     <>
-      <img src={item.image} alt="" className="h-[140px] w-full object-cover" />
+      <img src={item.image} alt="" className="page-card-photo w-full object-cover" />
       <span className="flex flex-col gap-2">
         <span className={`${typography.cardTitleCompact} hit-title`}>{item.title}</span>
         <span className={`${typography.editorialSecondary} text-[rgb(var(--color-accent-sand))]`}>
@@ -209,6 +210,39 @@ function YoutubeBand() {
   )
 }
 
+function UneRow({ item }: { item: UnePick }) {
+  const className = `collections-document hit flex items-start gap-3 border-t border-[rgb(var(--color-border-on-dark))] py-4 text-left first:border-t-0 first:pt-0 last:pb-0 ${focusRing}`
+  const body = (
+    <>
+      <img src={item.image} alt="" className="collections-document-thumb size-20 shrink-0 object-cover" />
+      <span className="min-w-0 flex-1">
+        <span className={`${typography.cardTitleCompact} hit-title block`}>
+          {item.title}
+          {item.external ? <span aria-hidden>{'\u00a0↗'}</span> : null}
+        </span>
+        {item.label ? (
+          <span className={`${typography.uiCategory} mt-2 block text-[rgb(var(--color-accent-clay))]`}>{item.label}</span>
+        ) : null}
+      </span>
+      {item.external ? <span className="sr-only">, nouvel onglet</span> : null}
+    </>
+  )
+
+  if (!item.external) {
+    return (
+      <Link to={item.href} className={className}>
+        {body}
+      </Link>
+    )
+  }
+
+  return (
+    <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+      {body}
+    </a>
+  )
+}
+
 export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
   const titleId = useId()
   const fondsId = useId()
@@ -218,10 +252,11 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
 
   return (
     <div className="bg-collections text-[rgb(var(--color-background-warm))]">
+      <div className="collections-shell">
       <SiteHeader go={go} onLogo={() => go('home')} tone="dark" />
 
-      <div className="collections-page flex flex-col pb-10">
       <section className="collections-intro">
+      <div className="collections-page">
         <h1 className={`${typography.title} flex items-end gap-3`}>
           <IconCollections className="mb-[var(--offset-collections-mark)] h-7 w-auto shrink-0 text-[rgb(var(--color-background-warm))]" />
           Collections
@@ -272,31 +307,24 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
           <span className="sr-only">, nouvel onglet</span>
         </a>
         </div>
+      </div>
       </section>
+      </div>
 
+      <div className="collections-page flex flex-col pb-10">
       <div className="collections-body flex flex-col gap-10">
       <section className="collections-une">
         <h2 className={`${typography.heading} collections-une-title`}>À la une</h2>
-        <Link to={PRESENTATION_ARTICLE_PATH} className={`collections-lead hit flex w-full flex-col gap-2 text-left ${focusRing}`}>
+        <Link to={PRESENTATION_ARTICLE_PATH} className={`collections-lead hit flex w-full flex-col text-left ${focusRing}`}>
           <img src={COLLECTIONS_LEAD.image} alt="" className="collections-lead-photo w-full object-cover" />
-          <span className={`${typography.cardTitleCompact} collections-lead-title hit-title`}>{COLLECTIONS_LEAD.title}</span>
+          <span className="flex flex-col gap-2 pt-4">
+            <span className={`${typography.cardTitleCompact} collections-lead-title hit-title`}>{COLLECTIONS_LEAD.title}</span>
+            <span className={typography.editorialLead}>{PRESENTATION_ARTICLE.chapo}</span>
+          </span>
         </Link>
         <div className="collections-documents flex flex-col">
-            {DOCUMENTS_REMARQUABLES.map((item) => (
-              <a
-                key={item.title}
-                href={item.href}
-                onClick={holdPlaceholder}
-                className={`collections-document hit flex items-start gap-3 border-t border-[rgb(var(--color-border-on-dark))] py-4 text-left first:border-t-0 first:pt-0 last:pb-0 ${focusRing}`}
-              >
-                <img src={item.image} alt="" className="collections-document-thumb size-20 shrink-0 object-cover" />
-                <span className="min-w-0 flex-1">
-                  <span className={`${typography.cardTitleCompact} hit-title block`}>{item.title}</span>
-                  <span className={`${typography.uiCategory} mt-2 block text-[rgb(var(--color-accent-clay))]`}>
-                    {item.collection}
-                  </span>
-                </span>
-              </a>
+            {UNE_LIST.map((item) => (
+              <UneRow key={item.title} item={item} />
             ))}
         </div>
       </section>

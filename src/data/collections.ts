@@ -7,6 +7,7 @@ import col6 from '@/assets/home/col-6.png'
 import col7 from '@/assets/home/col-7.png'
 import col8 from '@/assets/home/col-8.png'
 import col9 from '@/assets/home/col-9.png'
+import introLitterature from '@/assets/home/intro-litterature.jpg'
 import introMusiques from '@/assets/home/intro-musiques.jpg'
 import uneA from '@/assets/home/une-a.png'
 import uneB from '@/assets/home/une-b.png'
@@ -71,11 +72,17 @@ function documents(count: number) {
   return `${formatted} documents`
 }
 
-export type RemarkableDocument = {
+/** Label sous le titre. Absent : le titre suffit. */
+export type UneLabel = 'Document' | 'Collection' | 'Vidéo'
+
+/** Liste à droite de la une. Le label dit ce que c'est, pas où le clic aboutit. */
+export type UnePick = {
   title: string
-  collection: string
   image: string
-  href: '#'
+  label?: UneLabel
+  href: string
+  /** Sortie du site : nouvel onglet et flèche. */
+  external?: boolean
 }
 
 export type CollectionCard = {
@@ -92,10 +99,27 @@ export type ImageCollection = {
   href: string
 }
 
-export const DOCUMENTS_REMARQUABLES: RemarkableDocument[] = [
-  { title: 'Affiche du 1er festival de Pau, 1964', collection: "À l'affiche !", image: nextPhoto(), href: '#' },
-  { title: 'Manuscrit de troubadour, XIIe siècle', collection: 'Troubadours', image: nextPhoto(), href: '#' },
-  { title: 'Enregistrement Félix Arnaudin, 1897', collection: 'Archives orales', image: nextPhoto(), href: '#' },
+export const UNE_LIST: UnePick[] = [
+  {
+    title: 'Affiche du 1er festival de Pau, 1964',
+    label: 'Document',
+    image: nextPhoto(),
+    href: 'https://gallica.bnf.fr/ark:/12148/btv1b531181807.r=affiche%20troubadour?rk=21459;2',
+    external: true,
+  },
+  {
+    title: 'Troubadours',
+    label: 'Collection',
+    image: nextPhoto(),
+    href: gallicaResultsUrl('Troubadours'),
+    external: true,
+  },
+  {
+    title: 'Lutte du Larzac',
+    label: 'Collection',
+    image: nextPhoto(),
+    href: LARZAC_COLLECTION_PATH,
+  },
 ]
 
 export const COLLECTIONS_PHARES: CollectionCard[] = [
@@ -103,6 +127,7 @@ export const COLLECTIONS_PHARES: CollectionCard[] = [
   { title: 'Nòva Cançon', documents: '218 documents', image: nextPhoto(), href: gallicaResultsUrl('Nòva Cançon') },
   { title: 'Carnaval', documents: '156 documents', image: nextPhoto(), href: gallicaResultsUrl('Carnaval') },
   { title: 'Militantisme', documents: '487 documents', image: nextPhoto(), href: gallicaResultsUrl('Militantisme') },
+  { title: 'Presse occitane', documents: '890 documents', image: introLitterature, href: gallicaResultsUrl('Presse occitane') },
 ]
 
 function themeCard(title: string, count: number, href = gallicaResultsUrl(title)): CollectionCard {

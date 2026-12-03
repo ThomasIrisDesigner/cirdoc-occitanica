@@ -23,7 +23,7 @@ import type { InstitutionPageContent } from '@/data/institutionPages'
 import type { EspaceKey, Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
-export type Crumb = { label: string; to?: string }
+export type Crumb = { label: string; to?: string; truncate?: boolean }
 
 type Suggestion = NonNullable<EditorialArticleContent['lireAussi']>
 
@@ -220,6 +220,40 @@ function Legend({
         </>
       ) : null}
     </figcaption>
+  )
+}
+
+function ArticleDrawer({
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string
+  open: boolean
+  onToggle: () => void
+  children: ReactNode
+}) {
+  return (
+    <section className="article-sheet pt-6 pb-12">
+      <div className="article-measure">
+        <h2 className="sr-only">{title}</h2>
+        <div className="border border-[rgb(var(--color-border))] p-4">
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={onToggle}
+            className={`flex w-full items-center gap-4 text-left ${focusRing}`}
+          >
+            <span className={`${typography.uiCategory} flex-1 text-[rgb(var(--color-text-brand))]`}>{title}</span>
+            <span className="grid size-11 place-items-center bg-[rgb(var(--color-background-warm))]">
+              <img src={plusIcon} alt="" className={open ? 'rotate-45' : undefined} />
+            </span>
+          </button>
+          {open ? children : null}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -691,7 +725,12 @@ function CollectionSubsets({
             className="border-t border-[rgb(var(--color-border))] py-6 first:border-t-0 first:pt-0"
           >
             <div className="collection-subset-body">
-              <img src={item.image} alt="" className="collection-subset-thumb" />
+              <img
+                src={item.image}
+                alt=""
+                data-orientation={item.orientation === 'landscape' ? 'landscape' : 'portrait'}
+                className="collection-subset-thumb"
+              />
               <div className="flex min-w-0 flex-col gap-4">
                 <div className="flex flex-col gap-2">
                   <h3 className={typography.cardTitleCompact}>{item.title}</h3>
@@ -769,6 +808,7 @@ export function EditorialArticle({
   series,
 }: EditorialArticleProps) {
   const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [outsideOpen, setOutsideOpen] = useState(false)
   const corpus = 'espace' in article ? article : undefined
   const chapters = groupChapters(article.blocks)
   const anchor = article.blocks.findIndex((block) => block.type === 'pair' || block.type === 'figure')
@@ -819,7 +859,7 @@ export function EditorialArticle({
           {crumbs.length > 0 ? (
             <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {crumbs.map((crumb, index) => (
-                <span key={crumb.label} className="inline-flex items-center gap-2">
+                <span key={crumb.label} className={`inline-flex items-center gap-2 ${crumb.truncate ? 'min-w-0 max-w-full' : ''}`}>
                   {index > 0 ? (
                     <span aria-hidden className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>
                       ›
@@ -829,10 +869,11 @@ export function EditorialArticle({
                     <button
                       type="button"
                       onClick={() => onPath(crumb.to!)}
+                      title={crumb.truncate ? crumb.label : undefined}
                       className={
                         index === 0
                           ? `${typography.uiCategory} text-[rgb(var(--color-text-brand))] ${focusRing}`
-                          : `${typography.uiCaption} text-[rgb(var(--color-text-brand))] ${focusRing}`
+                          : `${typography.uiCaption} text-[rgb(var(--color-text-brand))] ${focusRing} ${crumb.truncate ? 'max-w-[28ch] truncate' : ''}`
                       }
                     >
                       {crumb.label}
@@ -852,26 +893,19 @@ export function EditorialArticle({
               ))}
             </nav>
           ) : null}
-          <h1 className={typography.articleTitle}>{article.title}</h1>
+          <div className={`flex flex-col gap-1 ${series ? 'mt-2' : ''}`}>
+            {series ? (
+              <p className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>
+                Partie {series.index} sur {series.total}
+              </p>
+            ) : null}
+            <h1 className={typography.articleTitle}>{article.title}</h1>
+          </div>
           {corpus?.documentsUrl ? <DocumentsLink href={corpus.documentsUrl} /> : null}
           {corpus?.author ? (
             <p className={`${typography.uiCaption} text-text`}>
               {authorLine(corpus.author)}
             </p>
-          ) : null}
-          {series ? (
-            <button
-              type="button"
-              onClick={() => onPath(series.to)}
-              className={`flex flex-col items-start gap-1 text-left ${focusRing}`}
-            >
-              <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
-                Partie {series.index} sur {series.total}
-              </span>
-              <span className={`${typography.uiCaption} hit-title text-text`}>
-                {series.title}
-              </span>
-            </button>
           ) : null}
           </div>
           </div>
@@ -928,49 +962,45 @@ export function EditorialArticle({
         </div>
 
         {corpus?.sources?.length ? (
-          <section className="article-sheet pt-6 pb-12">
-            <div className="article-measure">
-            <h2 className="sr-only">Sources et références</h2>
-            <div className="border border-[rgb(var(--color-border))] p-4">
-              <button
-                type="button"
-                aria-expanded={sourcesOpen}
-                onClick={() => setSourcesOpen((open) => !open)}
-                className={`flex w-full items-center gap-4 text-left ${focusRing}`}
-              >
-                <span className={`${typography.uiCategory} flex-1 text-[rgb(var(--color-text-brand))]`}>
-                  Sources & références
-                </span>
-                <span className="grid size-11 place-items-center bg-[rgb(var(--color-background-warm))]">
-                  <img
-                    src={plusIcon}
-                    alt=""
-                    className={sourcesOpen ? 'rotate-45' : undefined}
-                  />
-                </span>
-              </button>
-              {sourcesOpen ? (
-                <ul className="mt-4">
-                  {corpus.sources.map((source, index) => (
-                    <li
-                      key={index}
-                      className="border-t border-[rgb(var(--color-border))] py-4 last:pb-0"
-                    >
-                      <p className={typography.footerLink}>
-                        <InlineText runs={source.title} onPath={onPath} tone="text" />
-                      </p>
-                      {source.detail ? (
-                        <p className={`${typography.uiCaption} mt-1 text-[rgb(var(--color-text-secondary))]`}>
-                          <InlineText runs={source.detail} onPath={onPath} tone="text" />
-                        </p>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-            </div>
-          </section>
+          <ArticleDrawer
+            title="Sources & références"
+            open={sourcesOpen}
+            onToggle={() => setSourcesOpen((open) => !open)}
+          >
+            <ul className="mt-4">
+              {corpus.sources.map((source, index) => (
+                <li key={index} className="border-t border-[rgb(var(--color-border))] py-4 last:pb-0">
+                  <p className={typography.footerLink}>
+                    <InlineText runs={source.title} onPath={onPath} tone="text" />
+                  </p>
+                  {source.detail ? (
+                    <p className={`${typography.uiCaption} mt-1 text-[rgb(var(--color-text-secondary))]`}>
+                      <InlineText runs={source.detail} onPath={onPath} tone="text" />
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </ArticleDrawer>
+        ) : null}
+
+        {corpus?.outsideResources?.length ? (
+          <ArticleDrawer
+            title="Autres ressources hors occitanica"
+            open={outsideOpen}
+            onToggle={() => setOutsideOpen((open) => !open)}
+          >
+            <ul className="mt-4">
+              {corpus.outsideResources.map((resource) => (
+                <li key={resource.title} className="border-t border-[rgb(var(--color-border))] py-4 last:pb-0">
+                  <p className={typography.footerLink}>{resource.title}</p>
+                  <p className={`${typography.uiCaption} mt-1 text-[rgb(var(--color-text-secondary))]`}>
+                    {resource.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </ArticleDrawer>
         ) : null}
 
         {footerTags.length > 0 ? (

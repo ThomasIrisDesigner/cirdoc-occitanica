@@ -205,9 +205,8 @@ export function SearchPanel({
   const submitArticles = (event: FormEvent) => {
     event.preventDefault()
     const term = articles.trim()
-    if (!term) return
     onClose()
-    navigate(`/recherche?q=${encodeURIComponent(term)}`)
+    navigate(term ? `/recherche?q=${encodeURIComponent(term)}` : '/derniers-articles')
   }
 
   const submitCollections = (event: FormEvent) => {
@@ -274,7 +273,7 @@ export function SearchPanel({
                   onClose()
                   navigate('/derniers-articles')
                 }}
-                className="hit inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+                className="hit inline-flex min-h-8 items-center gap-2 self-start focus-ring"
               >
                 <span className={`${typography.footerTitle} hit-title`}>Voir les derniers articles</span>
                 <ArrowRight />
@@ -293,7 +292,7 @@ export function SearchPanel({
                 href={GALLICA_ADVANCED}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hit inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+                className="hit inline-flex min-h-8 items-center gap-2 self-start focus-ring"
               >
                 <span className={`${typography.footerTitle} hit-title`}>Recherche avancée</span>
                 <ExternalMark />
@@ -312,7 +311,7 @@ export function SearchPanel({
                     href={resource.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="search-resource-link hit flex min-h-11 flex-col items-start py-3 focus-ring"
+                    className="search-resource-link hit flex min-h-8 flex-col items-start py-2 focus-ring"
                   >
                     <span className="flex items-center gap-2">
                       <span className={`${typography.footerTitle} hit-title`}>{resource.name}</span>
@@ -344,12 +343,12 @@ export function SearchPanel({
       aria-modal="true"
       aria-labelledby={titleId}
       tabIndex={-1}
-      className={`${fixed ? 'fixed' : 'absolute'} inset-0 z-40 flex touch-none flex-col overflow-hidden bg-[rgb(var(--color-background-warm))] text-text outline-none`}
+      className={`${fixed ? 'fixed inset-0 h-dvh w-full' : 'absolute inset-0'} z-40 flex flex-col overflow-hidden bg-[rgb(var(--color-background-warm))] text-text outline-none`}
     >
       <h1 id={titleId} className="sr-only">
         Recherche
       </h1>
-      <div className="flex shrink-0 touch-none items-center justify-between px-4 py-3">
+      <div className="flex shrink-0 items-center justify-between px-4 py-3">
         <button type="button" onClick={onClose} aria-label="Fermer la recherche" className="text-left">
           <Logo />
         </button>
@@ -382,16 +381,7 @@ export function SearchPanel({
           <h2 id={articlesTitleId} className={typography.heading}>
             Rechercher un article
           </h2>
-          <form
-            className="mt-4"
-            onSubmit={(event) => {
-              event.preventDefault()
-              const term = articles.trim()
-              if (!term) return
-              onClose()
-              navigate(`/recherche?q=${encodeURIComponent(term)}`)
-            }}
-          >
+          <form className="mt-4" onSubmit={submitArticles}>
             <SearchField
               id={`${titleId}-articles`}
               labelledBy={articlesTitleId}
@@ -482,6 +472,6 @@ export function SearchPanel({
         </section>
       </div>
     </div>,
-    root,
+    fixed ? document.body : root,
   )
 }
