@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 
 import bandeauLitterature from '../../../livrable/bandeaux-espaces/litterature.jpg'
 import bandeauLitteratureLarge from '../../../livrable/bandeaux-espaces/litterature-large.jpg'
-import { GascogneMap } from '@/components/features/GascogneMap'
 import { CollectionsShowcase } from '@/components/features/CollectionsShowcase'
 import { SiteFooter, SiteHeader, SliderArrows } from '@/components/features/HomeView'
 import { RAIL_FILL_IMAGES, RAIL_FILL_TITLES } from '@/data/railFill'
@@ -38,7 +37,6 @@ export function TerritoirePageView({
   const config = TERRITOIRES_CONFIG[terKey]
   const places = TERRITOIRE_LOCALISATIONS[terKey]
   const railRefs = useRef<Array<HTMLDivElement | null>>([])
-  const [mapOpen, setMapOpen] = useState(false)
   const [place, setPlace] = useState(() => (filtre && places.includes(filtre) ? filtre : places[0]))
 
   return (
@@ -56,36 +54,7 @@ export function TerritoirePageView({
         <h1 className={`${typography.title} mt-3`}>{config.label}</h1>
         <p className={`${typography.editorialLead} mt-1 text-[rgb(var(--color-text-secondary))]`}>
           {TERRITOIRE_SOUS_TITRES[terKey]}
-          <span aria-hidden="true" className="mx-2">
-            ·
-          </span>
-          <button
-            type="button"
-            aria-expanded={mapOpen}
-            aria-controls="territoire-carte"
-            onClick={() => setMapOpen((open) => !open)}
-            className={`${typography.editorialLead} underline decoration-[rgb(var(--color-text-secondary))] underline-offset-[var(--underline-offset)]`}
-          >
-            {mapOpen ? 'Fermer' : 'Carte'}
-          </button>
         </p>
-
-        <div
-          id="territoire-carte"
-          className={[
-            'grid transition-[grid-template-rows] duration-300 ease-out',
-            mapOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-          ].join(' ')}
-        >
-          <div
-            className={[
-              'overflow-hidden transition-opacity duration-300',
-              mapOpen ? 'opacity-100' : 'opacity-0',
-            ].join(' ')}
-          >
-            <GascogneMap tone="da" region={terKey === 'gascogne' ? 'gascogne' : null} className="territoire-map" />
-          </div>
-        </div>
         </div>
       </section>
 
