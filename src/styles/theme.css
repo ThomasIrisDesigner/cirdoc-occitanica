@@ -709,6 +709,48 @@ summary,
   align-self: center;
 }
 
+/* Image fixée : le fond tient la colonne, 16 px autour sur mobile, 24 px dès 768.
+   L'image entière reste visible, au plus 480 px de haut, et au plus la largeur intérieure. */
+.article-figure-fixed {
+  display: flex;
+  justify-content: center;
+  background-color: rgb(var(--color-background-warm));
+  padding: var(--space-4);
+}
+
+.article-figure-fixed img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+/* Diaporama : la zone suit un 3/2 de la colonne, plafonnée à 320 px.
+   16 px autour de l'image sur mobile, 24 px dès 768. */
+.article-carousel {
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.article-carousel-frame {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 320px;
+}
+
+.article-carousel-caption {
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.article-figure-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 210 / 297;
+  width: min(100%, 339px);
+  background-color: rgb(var(--color-text));
+}
+
 .article-rail {
   margin-right: calc(var(--article-inline) * -1);
 }
@@ -1258,6 +1300,24 @@ summary,
   .home-gutter,
   .collections-page {
     padding-inline: var(--space-6);
+  }
+
+  .article-measure .article-figure-fixed {
+    padding: var(--space-6);
+  }
+
+  .article-measure .article-carousel {
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .article-measure .article-carousel-frame {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+
+  .article-measure .article-carousel-caption {
+    padding: var(--space-6) 0 var(--space-2);
   }
 
   .header-nav {

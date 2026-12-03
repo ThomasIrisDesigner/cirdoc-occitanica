@@ -101,9 +101,15 @@ function groupChapters(blocks: EditorialBlock[]) {
   return groups
 }
 
-function Visuel() {
+function Visuel({ fixed = false }: { fixed?: boolean }) {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[rgb(var(--color-text))]">
+    <div
+      className={
+        fixed
+          ? 'article-figure-placeholder'
+          : 'flex h-full w-full items-center justify-center bg-[rgb(var(--color-text))]'
+      }
+    >
       <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Visuel</span>
     </div>
   )
@@ -529,8 +535,8 @@ function CarouselBlock({
 
   return (
     <div role="region" aria-roledescription="carrousel" aria-label="Visuels" className="bg-[rgb(var(--color-background-warm))]">
-      <figure className="px-4 pt-4">
-        <div className="relative h-[220px] overflow-hidden">
+      <figure className="article-carousel">
+        <div className="article-carousel-frame relative overflow-hidden">
           {block.slides.map((item, i) => (
             <span
               key={item.label}
@@ -541,7 +547,7 @@ function CarouselBlock({
             </span>
           ))}
         </div>
-        <figcaption className="px-6 pb-2 pt-4 text-center">
+        <figcaption className="article-carousel-caption text-center">
           <div className="relative h-[52px]">
             {block.slides.map((item, i) => {
               const active = i === index
@@ -550,7 +556,7 @@ function CarouselBlock({
                   key={item.label}
                   aria-hidden={active ? undefined : true}
                   inert={active ? undefined : true}
-                  className={`absolute inset-0 flex flex-col justify-center transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  className={`absolute inset-0 flex flex-col justify-start transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                 >
                   <p className={`${typography.uiCaption} line-clamp-2`}>
                     <InlineText runs={item.caption} onPath={onPath} tone="text" />
@@ -644,11 +650,19 @@ function BodyBlock({ block, onPath }: { block: EditorialBlock; onPath: (path: st
   if (block.type === 'audio') return <AudioBlock block={block} onPath={onPath} />
   if (block.type === 'carousel') return <CarouselBlock block={block} onPath={onPath} />
 
+  const fixed = block.frame === 'fixed'
+
   return (
     <FigureFrame caption={block.caption} credit={block.credit} onPath={onPath}>
-      <div className="h-[294px] overflow-hidden bg-[rgb(var(--color-text))]">
-        <Photo src={block.src} alt="" />
-      </div>
+      {fixed ? (
+        <div className="article-figure-fixed">
+          {block.src ? <Photo src={block.src} alt="" fit="contain" /> : <Visuel fixed />}
+        </div>
+      ) : (
+        <div className="h-[294px] overflow-hidden bg-[rgb(var(--color-text))]">
+          <Photo src={block.src} alt="" />
+        </div>
+      )}
     </FigureFrame>
   )
 }
@@ -813,10 +827,13 @@ export function EditorialArticle({
   const chapters = groupChapters(article.blocks)
   const anchor = article.blocks.findIndex((block) => block.type === 'pair' || block.type === 'figure')
   const inline = anchor >= 0 ? corpus?.lireAussi : undefined
-  const readAlsoIndex =
-    article.slug === 'titre-de-l-article' && article.blocks[anchor + 1]?.type === 'paragraph'
-      ? anchor + 1
-      : anchor
+  const articleLieIndex = article.blocks.findIndex(
+    (block) =>
+      block.type === 'paragraph' &&
+      Array.isArray(block.text) &&
+      block.text.some((run) => typeof run !== 'string' && run.strong && run.text === 'Bloc Article lié'),
+  )
+  const readAlsoIndex = articleLieIndex >= 0 ? articleLieIndex : anchor
   const collection = corpus?.collection ? findCollectionCard(corpus.collection) : undefined
   const lastParagraph = article.blocks.findLastIndex((block) => block.type === 'paragraph')
   const suggestions = corpus?.suggestions ?? []

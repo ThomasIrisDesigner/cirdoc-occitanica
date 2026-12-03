@@ -32,7 +32,14 @@ export type EditorialBlock = (
   | { type: 'paragraph'; text: string | TextRun[] }
   | { type: 'quote'; text: string; attribution: string }
   | { type: 'verse'; lines: string[]; source?: string }
-  | { type: 'figure'; src?: string; caption: string | TextRun[]; credit: string | TextRun[] }
+  | {
+      type: 'figure'
+      src?: string
+      /** Pleine colonne, ou image posée dans un cadre fixé. */
+      frame?: 'full' | 'fixed'
+      caption: string | TextRun[]
+      credit: string | TextRun[]
+    }
   | {
       type: 'pair'
       leftSrc?: string
@@ -295,13 +302,28 @@ export const EDITORIAL_SPECIMEN: EditorialArticleContent = {
     SPECIMEN_VERSE,
     { type: 'paragraph', text: before('Intertitre') },
     { type: 'heading', text: 'Intertitre' },
-    label('Bloc image'),
+    label('Bloc image pleine largeur'),
     {
       type: 'pair',
       caption: [
         'Légende commune aux deux visuels. ',
         { text: 'Lien', to: '/espaces/musique/boha' },
       ],
+      credit: 'Crédit · Source',
+    },
+    label('Bloc image fixé'),
+    {
+      type: 'figure',
+      src: slidePortrait,
+      frame: 'fixed',
+      caption: 'Légende du visuel. Lorem ipsum dolor sit amet.',
+      credit: 'Crédit · Source',
+    },
+    {
+      type: 'figure',
+      src: slideB,
+      frame: 'fixed',
+      caption: 'Légende du visuel paysage. Lorem ipsum dolor sit amet.',
       credit: 'Crédit · Source',
     },
     label('Bloc Article lié'),
