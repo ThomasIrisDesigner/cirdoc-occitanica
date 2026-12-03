@@ -368,6 +368,7 @@ body {
 }
 
 /* Le paragraphe de lecture, en italique. Les vers restent alignés, le bloc est centré.
+   Les filets font la largeur du texte, à 24 px du contenu : 1 px au-dessus, 3 px en dessous.
    24 px en plus de l'écart entre blocs, au-dessus et en dessous. */
 .verse {
   display: flex;
@@ -378,6 +379,10 @@ body {
 .verse-fit {
   width: max-content;
   max-width: 100%;
+  box-sizing: content-box;
+  padding-block: var(--space-6);
+  border-top: 1px solid rgb(var(--color-border));
+  border-bottom: 3px solid rgb(var(--color-border));
 }
 
 .verse-lines {
@@ -1553,13 +1558,6 @@ summary,
 
   .collections-youtube .collections-showcase-fade {
     background: linear-gradient(to right, transparent, rgb(var(--color-collections-deep)));
-  }
-
-  .territoire-map svg {
-    width: auto;
-    max-width: 100%;
-    max-height: 480px;
-    margin-inline: auto;
   }
 
   /* Sous la une : un seul écart entre les points et Les espaces. Le téléphone garde les deux marges. */
