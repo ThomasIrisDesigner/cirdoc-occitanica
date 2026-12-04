@@ -27,12 +27,13 @@ import uneNext from '@/assets/home/une-d.png'
 import unePrev from '@/assets/home/une-b.png'
 import vivaHero from '@/assets/home/viva-c.png'
 import vivaThumb from '@/assets/home/viva-b.png'
-import { IconChevron, IconCollections, IconContact, IconFacebook, IconInstagram, IconLinkedin, IconMail, IconMenu, IconSearch, IconYoutube } from '@/components/features/HomeIcons'
+import { IconChevron, IconCollections, IconFacebook, IconInstagram, IconLinkedin, IconMail, IconMenu, IconSearch, IconYoutube } from '@/components/features/HomeIcons'
 import { LanguagePair } from '@/components/features/LanguagePair'
 import { Logo } from '@/components/features/Logo'
 import { MenuPanel } from '@/components/features/MenuPanel'
 import { notePrototypeLogoClick, usePrototypeChrome } from '@/components/features/PrototypeLayout'
 import { SearchPanel } from '@/components/features/SearchPanel'
+import { CIRDOC_YOUTUBE } from '@/data/collections'
 import { INSTITUTION_PAGES } from '@/data/institutionPages'
 import type { EspaceKey, Screen, TerritoireKey } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
@@ -739,39 +740,33 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
         <div className="footer-columns">
           <div className="footer-contact flex flex-col gap-3 py-4">
             <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Nous contacter</p>
-            <div className="flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconContact className="h-[var(--size-icon-contact)] w-auto text-[rgb(var(--color-action-hover))]" />
+            <a
+              href="https://www.oc-cultura.eu/services/service-question-reponse/"
+              className="group flex items-center gap-3 focus-ring"
+            >
+              <span className="footer-disc grid size-9 place-items-center rounded-pill">
+                <IconMail className="h-auto w-[var(--size-icon-18)]" />
               </span>
-              <span>
-                <span className={`${typography.footerTitle} block`}>L'équipe</span>
-                <a
-                  href="https://www.oc-cultura.eu/oc/descobrir/lequipa/"
-                  className={typography.footerLinkQuiet}
-                >
-                  www.oc-cultura.eu/oc/descobrir/lequipa/
-                </a>
+              <span className={`${typography.footerTitle} underline-offset-[var(--underline-offset)] group-hover:underline`}>
+                Question / Réponse
               </span>
-            </div>
+            </a>
           </div>
           <div className="footer-social flex flex-col gap-3 py-4">
             <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Suivez-nous</p>
             <div className="flex gap-4">
-              <span aria-label="Facebook" className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconFacebook className="h-5 w-auto text-[rgb(var(--color-action-hover))]" />
-              </span>
-              <span aria-label="Courriel" className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconMail className="h-auto w-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
-              </span>
-              <span aria-label="LinkedIn" className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconLinkedin className="h-[var(--size-icon-18)] w-auto text-[rgb(var(--color-action-hover))]" />
-              </span>
-              <span aria-label="Instagram" className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconInstagram className="size-[var(--size-icon-18)] text-[rgb(var(--color-action-hover))]" />
-              </span>
-              <span aria-label="YouTube" className="grid size-9 place-items-center rounded-pill bg-text">
-                <IconYoutube className="h-auto w-5 text-[rgb(var(--color-action-hover))]" />
-              </span>
+              <a href="https://www.facebook.com/Occitanica/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, nouvel onglet" className="footer-disc focus-ring-warm grid size-9 place-items-center rounded-pill">
+                <IconFacebook className="h-5 w-auto" />
+              </a>
+              <a href="https://www.linkedin.com/company/cirdoc–institut-occitan-de-cultura/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, nouvel onglet" className="footer-disc focus-ring-warm grid size-9 place-items-center rounded-pill">
+                <IconLinkedin className="h-[var(--size-icon-18)] w-auto" />
+              </a>
+              <a href="https://www.instagram.com/cirdoc_institut/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, nouvel onglet" className="footer-disc focus-ring-warm grid size-9 place-items-center rounded-pill">
+                <IconInstagram className="size-[var(--size-icon-18)]" />
+              </a>
+              <a href={CIRDOC_YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="YouTube, nouvel onglet" className="footer-disc focus-ring-warm grid size-9 place-items-center rounded-pill">
+                <IconYoutube className="h-auto w-5" />
+              </a>
             </div>
           </div>
           <div className="footer-places flex flex-col gap-4 py-4">
