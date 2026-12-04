@@ -753,7 +753,7 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
             </a>
           </div>
           <div className="footer-social flex flex-col gap-3 py-4">
-            <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Suivez-nous</p>
+            <p className={`${typography.footerKicker} text-[rgb(var(--color-accent-sand))]`}>Nous suivre</p>
             <div className="flex gap-4">
               <a href="https://www.facebook.com/Occitanica/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, nouvel onglet" className="footer-disc focus-ring-warm grid size-9 place-items-center rounded-pill">
                 <IconFacebook className="h-5 w-auto" />
