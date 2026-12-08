@@ -230,15 +230,16 @@ function uneFrame(pageW: number) {
   }
 }
 
-/* Home B : la slide active prend la grille moins deux débords étroits.
-   L'image contribuée est en 16/9. Le cadre reste en 16/9 jusqu'à 640 px de haut,
-   puis s'aplatit sans dépasser 2/1 : au pire 11 % de la hauteur rognée. */
+/* Home B : l'image contribuée est en 16/9, le cadre aussi, sans rognage.
+   La hauteur plafonne à UNE_LIGHT_MAX_H pour que le début des Espaces reste visible
+   sur un écran 1920 × 1080. La largeur restante va aux slides voisines (UNE_PEEK au moins). */
 const UNE_PEEK = 56
-const UNE_LIGHT_MIN_H = 640
+const UNE_LIGHT_MAX_H = 560
 
 function uneFrameLight(windowW: number) {
-  const activeW = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
-  const activeH = Math.round(Math.min((activeW * 9) / 16, Math.max(UNE_LIGHT_MIN_H, activeW / 2)))
+  const room = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
+  const activeW = Math.round(Math.min(room, (UNE_LIGHT_MAX_H * 16) / 9))
+  const activeH = Math.round((activeW * 9) / 16)
   return { activeW, sideW: activeW, activeH, sideH: activeH - 24, stageH: activeH }
 }
 
@@ -249,6 +250,7 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   const trackRef = useRef<HTMLDivElement>(null)
   const animating = useRef(false)
   const swiped = useRef(false)
+  const tapped = useRef(false)
   const [windowW, setWindowW] = useState(358)
   const [pageW, setPageW] = useState(390)
   const [pos, setPos] = useState(count)
@@ -333,7 +335,23 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           delete event.currentTarget.dataset.dragX
           if (!Number.isFinite(start)) return
           const delta = event.clientX - start
-          if (Math.abs(delta) <= 48) return
+          if (Math.abs(delta) <= 48) {
+            /* La capture du pointeur détourne le clic des slides. Home B en desktop :
+               on retrouve la slide sous le pointeur et on agit ici. */
+            if (!lightDesk) return
+            const hit = document
+              .elementFromPoint(event.clientX, event.clientY)
+              ?.closest<HTMLElement>('[data-une-index]')
+            if (!hit) return
+            tapped.current = true
+            window.setTimeout(() => {
+              tapped.current = false
+            }, 0)
+            const index = Number(hit.dataset.uneIndex)
+            if (index === pos) onDiscover()
+            else shift(index < pos ? -1 : 1)
+            return
+          }
           swiped.current = true
           window.setTimeout(() => {
             swiped.current = false
@@ -362,11 +380,17 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
             return (
               <button
                 key={`${slide.image}-${index}`}
+                data-une-index={index}
                 type="button"
                 tabIndex={isActive ? 0 : -1}
                 aria-hidden={isActive ? undefined : true}
                 onClick={() => {
-                  if (swiped.current) return
+                  if (swiped.current || tapped.current) return
+                  /* Home B en desktop : une voisine cliquée devient la une. */
+                  if (lightDesk && !isActive) {
+                    shift(index < pos ? -1 : 1)
+                    return
+                  }
                   onDiscover()
                 }}
                 className="hit relative shrink-0 overflow-hidden text-left focus-ring-inset"
