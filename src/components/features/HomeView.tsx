@@ -50,8 +50,6 @@ const HEADER_ESPACES: Array<{ label: string; key: EspaceKey }> = [
 ]
 
 const UNE_TITLE = 'Lorem ipsum dolor sit amet, consectetur adipiscing'
-/* Home B : la catégorie de l'article à la une, en pastille sur l'image. */
-const UNE_CATEGORY = 'Musiques'
 
 const UNE_SLIDES = [
   { image: uneActive },
@@ -244,12 +242,18 @@ function uneFrame(pageW: number) {
    sur un écran 1920 × 1080. La largeur restante va aux slides voisines (UNE_PEEK au moins). */
 const UNE_PEEK = 56
 const UNE_LIGHT_MAX_H = 560
+/* Home B : le cartouche du titre déborde de l'image de cette hauteur, sur la page. */
+const UNE_CARD_OVERLAP = 48
+const UNE_CARD_INSET = 32
 
 function uneFrameLight(windowW: number) {
   const room = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
   const activeW = Math.round(Math.min(room, (UNE_LIGHT_MAX_H * 16) / 9))
   const activeH = Math.round((activeW * 9) / 16)
-  return { activeW, sideW: activeW, activeH, sideH: activeH - 24, stageH: activeH }
+  /* Les voisines restent aussi en 16/9 : un peu plus basses, donc un peu plus étroites. */
+  const sideH = activeH - 24
+  const sideW = Math.round((sideH * 16) / 9)
+  return { activeW, sideW, activeH, sideH, stageH: activeH }
 }
 
 function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; light?: boolean }) {
@@ -326,6 +330,21 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
     shift(delta)
   }
 
+  const dots = (
+    <div className="une-dots flex items-center justify-center">
+      {UNE_SLIDES.map((slide, index) => (
+        <button
+          key={slide.image}
+          type="button"
+          aria-label={`Afficher l'article ${index + 1} sur ${count}`}
+          aria-current={index === logical ? 'true' : undefined}
+          onClick={() => goTo(index)}
+          className={`une-dot ${index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}`}
+        />
+      ))}
+    </div>
+  )
+
   return (
     <section
       className="home-une home-gutter flex flex-col gap-6 py-6"
@@ -344,6 +363,7 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           />
         </div>
       </div>
+      <div className="relative" style={lightDesk ? { paddingBottom: UNE_CARD_OVERLAP } : undefined}>
       <div
         ref={windowRef}
         data-h-scroller="true"
@@ -405,8 +425,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                 key={`${slide.image}-${index}`}
                 data-une-index={index}
                 type="button"
-                tabIndex={isActive ? 0 : -1}
-                aria-hidden={isActive ? undefined : true}
+                tabIndex={isActive && !lightDesk ? 0 : -1}
+                aria-hidden={isActive && !lightDesk ? undefined : true}
                 onClick={() => {
                   if (swiped.current || tapped.current) return
                   /* Une voisine cliquée passe à la une. */
@@ -434,59 +454,61 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                     transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
+                {/* Home B en desktop : aucun voile, la différence de taille suffit. */}
+                {lightDesk ? null : (
                 <div
                   className="absolute inset-0"
                   style={{
-                    backgroundColor: lightDesk ? 'rgb(0 0 0 / 0.15)' : 'rgb(var(--color-text) / 0.5)',
+                    backgroundColor: 'rgb(var(--color-text) / 0.5)',
                     opacity: isActive ? 0 : 1,
                     transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
+                )}
+                {lightDesk ? null : (
                 <div
-                  className={
-                    lightDesk
-                      ? 'une-caption une-light-caption absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-8 text-left'
-                      : 'une-caption absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6'
-                  }
+                  className="une-caption absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6"
                   style={{
                     opacity: isActive ? 1 : 0,
                     transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 >
-                  {lightDesk ? (
-                    <>
-                      <span className={`${typography.uiCategory} bg-action px-2 py-1 text-[rgb(var(--color-action-content))]`}>
-                        {UNE_CATEGORY}
-                      </span>
-                      <p className="une-light-title text-[rgb(var(--color-text-inverse))]">{UNE_TITLE}</p>
-                    </>
-                  ) : (
-                    <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
-                  )}
+                  <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
                   <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
                     Découvrir
                   </span>
                 </div>
+                )}
               </button>
             )
           })}
         </div>
       </div>
+      {lightDesk ? (
+        /* Home B : le titre sort de l'image dans un cartouche couleur de page.
+           L'image n'est ni voilée ni recadrée, l'encre sur le crème tient 14,9:1. */
+        <button
+          type="button"
+          onClick={onDiscover}
+          className="une-card hit focus-ring absolute bottom-0 flex flex-col items-start gap-4 text-left"
+          style={{ left: (windowW - frame.activeW) / 2 + UNE_CARD_INSET }}
+        >
+          <span className="une-light-title hit-title">{UNE_TITLE}</span>
+          <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
+            Découvrir
+          </span>
+        </button>
+      ) : null}
+      {lightDesk ? (
+        <div className="absolute" style={{ right: (windowW - frame.activeW) / 2, top: frame.stageH + 12 }}>
+          {dots}
+        </div>
+      ) : null}
+      </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {`Article ${logical + 1} sur ${count}`}
       </p>
-      <div className="une-dots flex items-center justify-center">
-        {UNE_SLIDES.map((slide, index) => (
-          <button
-            key={slide.image}
-            type="button"
-            aria-label={`Afficher l'article ${index + 1} sur ${count}`}
-            aria-current={index === logical ? 'true' : undefined}
-            onClick={() => goTo(index)}
-            className={`une-dot ${index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}`}
-          />
-        ))}
-      </div>
+      {lightDesk ? null : dots}
     </section>
   )
 }
