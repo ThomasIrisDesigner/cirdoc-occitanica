@@ -2045,10 +2045,19 @@ summary,
     padding-top: var(--space-8);
   }
 
-  /* Passage Une → Espaces : 40 px de plus, soit environ 80 entre « Lire l'article » et le titre,
-     trois fois l'écart titre → tuiles (24). Le titre s'accroche à ses tuiles, pas à la Une. */
+  /* Rythme vertical de la home B, mesuré de texte à texte :
+     24 entre un titre et son contenu, partout ;
+     48 entre Espaces et Territoires, les deux blocs de navigation, qui vont ensemble ;
+     64 quand on passe à une autre nature de contenu (Une → Espaces, Qué de nòu ? → Collections) ;
+     80 avant Qué de nòu ?, l'entrée dans l'éditorial, sous son grand titre. */
   .home-b .home-espaces-section {
-    padding-top: var(--space-10);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+
+  .home-b .home-territoires-section {
+    gap: var(--space-5);
+    padding-bottom: var(--space-10);
   }
 
   /* Titres de navigation (Espaces, Territoires) : 28 px, au-dessus des noms d'Espaces (22),
