@@ -60,7 +60,8 @@
   --color-placeholder: 34 33 32; /* placeholder/strong */
   --color-placeholder-soft: 232 220 196; /* placeholder/soft */
   --color-media: 34 33 32; /* media/fallback */
-  --color-pagination: 232 220 196; /* pagination/inactive */
+  /* pagination/inactive : le contrôle doit tenir 3:1 sur le crème (3,7:1). L'ancien sable #e8dcc4 tombait à 1,2:1. */
+  --color-pagination: 138 121 101;
   --color-footer: 120 39 25; /* footer/background #782719 */
   --color-collections: 34 33 32; /* neutral/950 #222120 */
   --color-collections-deep: 22 21 20; /* cadre posé sur le fond collections */
@@ -1955,3 +1956,41 @@ summary,
   }
 }
 
+
+/* ── Accessibilité de la home ─────────────────────────────────────────────── */
+
+/* Une : le voile suit la légende. Sous le texte, jamais moins de 60 % de noir :
+   le blanc garde 5,7:1 même sur une image toute blanche, quelle que soit la longueur du titre. */
+.une-caption {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.6));
+}
+
+.une-caption::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 120px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+  pointer-events: none;
+}
+
+/* Pagination de la une : point de 8 px, cible de 24 px, centres espacés de 24 px. */
+.une-dots {
+  gap: var(--space-4);
+}
+
+.une-dot {
+  position: relative;
+}
+
+.une-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+/* Légende des tuiles Espaces sur le sable : 5,1:1 au lieu de 4,35:1. */
+.chip-card .type-ui-caption {
+  color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
+}

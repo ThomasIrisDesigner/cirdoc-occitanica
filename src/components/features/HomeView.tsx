@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { useMediaQuery } from '@/lib/useMediaQuery'
+
 import col1 from '@/assets/home/col-1.png'
 import col2 from '@/assets/home/col-2.png'
 import col3 from '@/assets/home/col-3.png'
@@ -181,19 +183,24 @@ export function ActionButton({
 
 export function SliderArrows({
   label,
+  prevLabel,
+  nextLabel,
   onPrev,
   onNext,
 }: {
   label: string
+  /** Noms complets, quand « {label} précédents / suivants » se lit mal. */
+  prevLabel?: string
+  nextLabel?: string
   onPrev: () => void
   onNext: () => void
 }) {
   return (
     <div className="-mr-2 flex shrink-0 items-center">
-      <button type="button" aria-label={`${label} précédents`} onClick={onPrev} className="grid size-11 place-items-center">
+      <button type="button" aria-label={prevLabel ?? `${label} précédents`} onClick={onPrev} className="grid size-11 place-items-center">
         <IconChevron direction="left" className="size-6" />
       </button>
-      <button type="button" aria-label={`${label} suivants`} onClick={onNext} className="grid size-11 place-items-center">
+      <button type="button" aria-label={nextLabel ?? `${label} suivants`} onClick={onNext} className="grid size-11 place-items-center">
         <IconChevron direction="right" className="size-6" />
       </button>
     </div>
@@ -237,10 +244,14 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const animating = useRef(false)
   const swiped = useRef(false)
+  const tapped = useRef(false)
   const [windowW, setWindowW] = useState(358)
   const [pageW, setPageW] = useState(390)
   const [pos, setPos] = useState(count)
   const [motion, setMotion] = useState(true)
+  /* « Réduire les animations » du système : la une change sans glisser. */
+  const still = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const anim = motion && !still
 
   useEffect(() => {
     const el = windowRef.current
@@ -280,6 +291,12 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   function shift(delta: number) {
     if (delta === 0 || animating.current) return
     animating.current = true
+    if (still) {
+      const next = pos + delta
+      setPos(next)
+      requestAnimationFrame(() => settle(next))
+      return
+    }
     setMotion(true)
     setPos((current) => current + delta)
   }
@@ -292,12 +309,18 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
   }
 
   return (
-    <section className="home-une home-gutter flex flex-col gap-6 py-6">
+    <section
+      className="home-une home-gutter flex flex-col gap-6 py-6"
+      aria-roledescription="carrousel"
+      aria-labelledby="une-title"
+    >
       <div className="flex items-center justify-between">
-        <h1 className={`${typography.display} home-une-title`}>À la Une</h1>
+        <h1 id="une-title" className={`${typography.display} home-une-title`}>À la Une</h1>
         <div className="home-une-nav">
           <SliderArrows
             label="À la une"
+            prevLabel="Article précédent"
+            nextLabel="Article suivant"
             onPrev={() => shift(-1)}
             onNext={() => shift(1)}
           />
@@ -318,7 +341,22 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
           delete event.currentTarget.dataset.dragX
           if (!Number.isFinite(start)) return
           const delta = event.clientX - start
-          if (Math.abs(delta) <= 48) return
+          if (Math.abs(delta) <= 48) {
+            /* La capture du pointeur détourne le clic des slides : on retrouve la slide
+               sous le pointeur et on agit ici. Une voisine passe à la une, l'active s'ouvre. */
+            const hit = document
+              .elementFromPoint(event.clientX, event.clientY)
+              ?.closest<HTMLElement>('[data-une-index]')
+            if (!hit) return
+            tapped.current = true
+            window.setTimeout(() => {
+              tapped.current = false
+            }, 0)
+            const index = Number(hit.dataset.uneIndex)
+            if (index === pos) onDiscover()
+            else shift(index < pos ? -1 : 1)
+            return
+          }
           swiped.current = true
           window.setTimeout(() => {
             swiped.current = false
@@ -335,7 +373,7 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
           style={{
             gap: UNE_GAP,
             transform: `translate3d(${translate}px, 0, 0)`,
-            transition: motion ? `transform ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+            transition: anim ? `transform ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
           }}
           onTransitionEnd={(event) => {
             if (event.target !== trackRef.current || event.propertyName !== 'transform') return
@@ -347,37 +385,45 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
             return (
               <button
                 key={`${slide.image}-${index}`}
+                data-une-index={index}
                 type="button"
                 tabIndex={isActive ? 0 : -1}
                 aria-hidden={isActive ? undefined : true}
                 onClick={() => {
-                  if (swiped.current) return
+                  if (swiped.current || tapped.current) return
                   onDiscover()
                 }}
                 className="hit relative shrink-0 overflow-hidden text-left focus-ring-inset"
                 style={{
                   width: isActive ? frame.activeW : frame.sideW,
                   height: isActive ? frame.activeH : frame.sideH,
-                  transition: motion
+                  transition: anim
                     ? `width ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), height ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
                     : 'none',
                 }}
               >
                 <img src={slide.image} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]" />
+                {/* Les voisines gardent leur dégradé. L'active prend le voile de .une-caption. */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]"
+                  style={{
+                    opacity: isActive ? 0 : 1,
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                  }}
+                />
                 <div
                   className="absolute inset-0"
                   style={{
                     backgroundColor: 'rgb(var(--color-text) / 0.5)',
                     opacity: isActive ? 0 : 1,
-                    transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6"
+                  className="une-caption absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6"
                   style={{
                     opacity: isActive ? 1 : 0,
-                    transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 >
                   <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
@@ -390,15 +436,18 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
           })}
         </div>
       </div>
-      <div className="flex items-center justify-center gap-2">
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {`Article ${logical + 1} sur ${count}`}
+      </p>
+      <div className="une-dots flex items-center justify-center">
         {UNE_SLIDES.map((slide, index) => (
           <button
             key={slide.image}
             type="button"
-            aria-label={`Aller à la slide ${index + 1}`}
+            aria-label={`Afficher l'article ${index + 1} sur ${count}`}
             aria-current={index === logical ? 'true' : undefined}
             onClick={() => goTo(index)}
-            className={index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}
+            className={`une-dot ${index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}`}
           />
         ))}
       </div>
@@ -916,7 +965,7 @@ export function HomeView({
       </section>
 
       <section className="home-viva home-gutter flex flex-col gap-6 pt-10 pb-16">
-        <h2 className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
+        <h2 lang="oc" className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
         <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">
           <img src={vivaHero} alt="" className="home-viva-photo w-full object-cover" />
