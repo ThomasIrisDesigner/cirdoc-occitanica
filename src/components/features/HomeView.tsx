@@ -185,19 +185,24 @@ export function ActionButton({
 
 export function SliderArrows({
   label,
+  prevLabel,
+  nextLabel,
   onPrev,
   onNext,
 }: {
   label: string
+  /** Noms complets, quand « {label} précédents / suivants » se lit mal. */
+  prevLabel?: string
+  nextLabel?: string
   onPrev: () => void
   onNext: () => void
 }) {
   return (
     <div className="-mr-2 flex shrink-0 items-center">
-      <button type="button" aria-label={`${label} précédents`} onClick={onPrev} className="grid size-11 place-items-center">
+      <button type="button" aria-label={prevLabel ?? `${label} précédents`} onClick={onPrev} className="grid size-11 place-items-center">
         <IconChevron direction="left" className="size-6" />
       </button>
-      <button type="button" aria-label={`${label} suivants`} onClick={onNext} className="grid size-11 place-items-center">
+      <button type="button" aria-label={nextLabel ?? `${label} suivants`} onClick={onNext} className="grid size-11 place-items-center">
         <IconChevron direction="right" className="size-6" />
       </button>
     </div>
@@ -239,7 +244,6 @@ function uneFrame(pageW: number) {
    sur un écran 1920 × 1080. La largeur restante va aux slides voisines (UNE_PEEK au moins). */
 const UNE_PEEK = 56
 const UNE_LIGHT_MAX_H = 560
-const UNE_SCRIM_SAFE = 220
 
 function uneFrameLight(windowW: number) {
   const room = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
@@ -260,9 +264,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   const [pageW, setPageW] = useState(390)
   const [pos, setPos] = useState(count)
   const [motion, setMotion] = useState(true)
-  /* Home B : « réduire les animations » du système coupe les glissements. */
-  const prefersReduced = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const still = light && prefersReduced
+  /* « Réduire les animations » du système : la une change sans glisser. */
+  const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   const anim = motion && !still
 
   useEffect(() => {
@@ -326,14 +329,16 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   return (
     <section
       className="home-une home-gutter flex flex-col gap-6 py-6"
-      aria-roledescription={light ? 'carrousel' : undefined}
-      aria-labelledby={light ? 'une-title' : undefined}
+      aria-roledescription="carrousel"
+      aria-labelledby="une-title"
     >
       <div className="flex items-center justify-between">
-        <h1 id={light ? 'une-title' : undefined} className={`${typography.display} home-une-title`}>À la Une</h1>
+        <h1 id="une-title" className={`${typography.display} home-une-title`}>À la Une</h1>
         <div className="home-une-nav">
           <SliderArrows
             label="À la une"
+            prevLabel="Article précédent"
+            nextLabel="Article suivant"
             onPrev={() => shift(-1)}
             onNext={() => shift(1)}
           />
@@ -355,9 +360,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           if (!Number.isFinite(start)) return
           const delta = event.clientX - start
           if (Math.abs(delta) <= 48) {
-            /* La capture du pointeur détourne le clic des slides. Home B en desktop :
-               on retrouve la slide sous le pointeur et on agit ici. */
-            if (!lightDesk) return
+            /* La capture du pointeur détourne le clic des slides : on retrouve la slide
+               sous le pointeur et on agit ici. Une voisine passe à la une, l'active s'ouvre. */
             const hit = document
               .elementFromPoint(event.clientX, event.clientY)
               ?.closest<HTMLElement>('[data-une-index]')
@@ -405,8 +409,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                 aria-hidden={isActive ? undefined : true}
                 onClick={() => {
                   if (swiped.current || tapped.current) return
-                  /* Home B en desktop : une voisine cliquée devient la une. */
-                  if (lightDesk && !isActive) {
+                  /* Une voisine cliquée passe à la une. */
+                  if (!isActive) {
                     shift(index < pos ? -1 : 1)
                     return
                   }
@@ -422,21 +426,14 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                 }}
               >
                 <img src={slide.image} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
-                {lightDesk ? (
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        /* Accessibilité : jusqu'à UNE_SCRIM_SAFE px du bas, le voile dépasse 60 % de noir.
-                           Le blanc y garde 5,7:1 même sur une image toute blanche. Le texte n'en sort pas. */
-                        `linear-gradient(to top, rgb(0 0 0 / 0.85) 0px, rgb(0 0 0 / 0.6) ${UNE_SCRIM_SAFE}px, transparent ${UNE_SCRIM_SAFE + 180}px)`,
-                      opacity: isActive ? 1 : 0,
-                      transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
-                    }}
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]" />
-                )}
+                {/* Les voisines gardent leur dégradé (sauf home B en desktop). L'active prend le voile de .une-caption. */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]"
+                  style={{
+                    opacity: isActive || lightDesk ? 0 : 1,
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                  }}
+                />
                 <div
                   className="absolute inset-0"
                   style={{
@@ -448,8 +445,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                 <div
                   className={
                     lightDesk
-                      ? 'une-light-caption absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-8 text-left'
-                      : 'absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6'
+                      ? 'une-caption une-light-caption absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-8 text-left'
+                      : 'une-caption absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6'
                   }
                   style={{
                     opacity: isActive ? 1 : 0,
@@ -475,17 +472,15 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           })}
         </div>
       </div>
-      {light ? (
-        <p className="sr-only" aria-live="polite" aria-atomic="true">
-          {`Article ${logical + 1} sur ${count}`}
-        </p>
-      ) : null}
-      <div className="une-dots flex items-center justify-center gap-2">
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {`Article ${logical + 1} sur ${count}`}
+      </p>
+      <div className="une-dots flex items-center justify-center">
         {UNE_SLIDES.map((slide, index) => (
           <button
             key={slide.image}
             type="button"
-            aria-label={`Aller à la slide ${index + 1}`}
+            aria-label={`Afficher l'article ${index + 1} sur ${count}`}
             aria-current={index === logical ? 'true' : undefined}
             onClick={() => goTo(index)}
             className={`une-dot ${index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}`}
@@ -1009,7 +1004,7 @@ export function HomeView({
       </section>
 
       <section className="home-viva home-gutter flex flex-col gap-6 pt-10 pb-16">
-        <h2 className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
+        <h2 lang="oc" className={`${typography.title} home-block-title`}>Qué de nòu ?</h2>
         <div className="home-viva-layout flex flex-col gap-6">
         <button type="button" onClick={() => onOpenGabarit('fetes')} className="hit block w-full text-left">
           <img src={vivaHero} alt="" className="home-viva-photo w-full object-cover" />
