@@ -190,10 +190,13 @@ export function SliderArrows({
   label,
   prevLabel,
   nextLabel,
+  between,
   onPrev,
   onNext,
 }: {
   label: string
+  /** Contenu posé entre les deux flèches (compteur de la une sur la home B). */
+  between?: React.ReactNode
   /** Noms complets, quand « {label} précédents / suivants » se lit mal. */
   prevLabel?: string
   nextLabel?: string
@@ -205,6 +208,7 @@ export function SliderArrows({
       <button type="button" aria-label={prevLabel ?? `${label} précédents`} onClick={onPrev} className="grid size-11 place-items-center">
         <IconChevron direction="left" className="size-6" />
       </button>
+      {between}
       <button type="button" aria-label={nextLabel ?? `${label} suivants`} onClick={onNext} className="grid size-11 place-items-center">
         <IconChevron direction="right" className="size-6" />
       </button>
@@ -247,8 +251,9 @@ function uneFrame(pageW: number) {
    sur un écran 1920 × 1080. La largeur restante va aux slides voisines (UNE_PEEK au moins). */
 const UNE_PEEK = 56
 const UNE_LIGHT_MAX_H = 560
-/* Home B : le cartouche du titre déborde de l'image de cette hauteur, sur la page. */
-const UNE_CARD_OVERLAP = 48
+/* Home B : le cartouche du titre déborde de l'image de cette hauteur, sur la page.
+   Le bord de l'image passe entre le titre et « Lire l'article » : seul le lien dépasse. */
+const UNE_CARD_OVERLAP = 40
 const UNE_CARD_INSET = 32
 /* Fondu du titre au changement de slide : il s'efface, change, revient quand l'image se pose. */
 const UNE_CARD_FADE_MS = 200
@@ -389,6 +394,14 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
             label="À la une"
             prevLabel="Article précédent"
             nextLabel="Article suivant"
+            between={
+              lightDesk ? (
+                /* Home B : la position remplace les points. La zone live l'annonce déjà. */
+                <span aria-hidden className={`${typography.uiLabel} une-counter`}>
+                  {logical + 1} / {count}
+                </span>
+              ) : undefined
+            }
             onPrev={() => shift(-1)}
             onNext={() => shift(1)}
           />
@@ -537,11 +550,6 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
             </span>
           </span>
         </button>
-      ) : null}
-      {lightDesk ? (
-        <div className="absolute" style={{ right: (windowW - frame.activeW) / 2, top: frame.stageH + 12 }}>
-          {dots}
-        </div>
       ) : null}
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
