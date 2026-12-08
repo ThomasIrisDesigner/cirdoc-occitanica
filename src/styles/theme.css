@@ -2014,6 +2014,50 @@ summary,
     background: rgb(var(--color-border));
   }
 
+  /* À la Une : le titre de section passe au gabarit des autres sections, la ligne se resserre. */
+  .home-b .home-une {
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+  }
+
+  .home-b .home-une-title {
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--font-leading-heading);
+  }
+
+  /* Titre sur l'image : grand texte (32 px), deux lignes au plus, dans la zone de voile sûre. */
+  .home-b .une-light-title {
+    display: -webkit-box;
+    max-width: 30ch;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Pagination : cible de 24 px autour du point de 8, centres à 24 px. Inactifs à 3,9:1. */
+  .home-b .une-dots {
+    gap: var(--space-4);
+  }
+
+  .home-b .une-dot {
+    position: relative;
+  }
+
+  .home-b .une-dot::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .home-b .une-dot:not([aria-current]) {
+    background-color: rgb(var(--color-border-strong));
+  }
+
   /* Qué de nòu ? : la grande photo prend plus de place, les vignettes grandissent. */
   .home-b .home-viva-layout {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

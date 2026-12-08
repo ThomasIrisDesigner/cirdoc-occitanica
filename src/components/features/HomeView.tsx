@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { useMediaQuery } from '@/lib/useMediaQuery'
+
 import col1 from '@/assets/home/col-1.png'
 import col2 from '@/assets/home/col-2.png'
 import col3 from '@/assets/home/col-3.png'
@@ -48,6 +50,8 @@ const HEADER_ESPACES: Array<{ label: string; key: EspaceKey }> = [
 ]
 
 const UNE_TITLE = 'Lorem ipsum dolor sit amet, consectetur adipiscing'
+/* Home B : la catégorie de l'article à la une, en pastille sur l'image. */
+const UNE_CATEGORY = 'Musiques'
 
 const UNE_SLIDES = [
   { image: uneActive },
@@ -235,6 +239,7 @@ function uneFrame(pageW: number) {
    sur un écran 1920 × 1080. La largeur restante va aux slides voisines (UNE_PEEK au moins). */
 const UNE_PEEK = 56
 const UNE_LIGHT_MAX_H = 560
+const UNE_SCRIM_SAFE = 220
 
 function uneFrameLight(windowW: number) {
   const room = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
@@ -255,6 +260,10 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   const [pageW, setPageW] = useState(390)
   const [pos, setPos] = useState(count)
   const [motion, setMotion] = useState(true)
+  /* Home B : « réduire les animations » du système coupe les glissements. */
+  const prefersReduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const still = light && prefersReduced
+  const anim = motion && !still
 
   useEffect(() => {
     const el = windowRef.current
@@ -297,6 +306,12 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   function shift(delta: number) {
     if (delta === 0 || animating.current) return
     animating.current = true
+    if (still) {
+      const next = pos + delta
+      setPos(next)
+      requestAnimationFrame(() => settle(next))
+      return
+    }
     setMotion(true)
     setPos((current) => current + delta)
   }
@@ -309,9 +324,13 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   }
 
   return (
-    <section className="home-une home-gutter flex flex-col gap-6 py-6">
+    <section
+      className="home-une home-gutter flex flex-col gap-6 py-6"
+      aria-roledescription={light ? 'carrousel' : undefined}
+      aria-labelledby={light ? 'une-title' : undefined}
+    >
       <div className="flex items-center justify-between">
-        <h1 className={`${typography.display} home-une-title`}>À la Une</h1>
+        <h1 id={light ? 'une-title' : undefined} className={`${typography.display} home-une-title`}>À la Une</h1>
         <div className="home-une-nav">
           <SliderArrows
             label="À la une"
@@ -368,7 +387,7 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           style={{
             gap: UNE_GAP,
             transform: `translate3d(${translate}px, 0, 0)`,
-            transition: motion ? `transform ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+            transition: anim ? `transform ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
           }}
           onTransitionEnd={(event) => {
             if (event.target !== trackRef.current || event.propertyName !== 'transform') return
@@ -397,7 +416,7 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                 style={{
                   width: isActive ? frame.activeW : frame.sideW,
                   height: isActive ? frame.activeH : frame.sideH,
-                  transition: motion
+                  transition: anim
                     ? `width ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), height ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
                     : 'none',
                 }}
@@ -408,9 +427,11 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                     className="absolute inset-0"
                     style={{
                       background:
-                        'linear-gradient(to top, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.6) 28%, transparent 48%)',
+                        /* Accessibilité : jusqu'à UNE_SCRIM_SAFE px du bas, le voile dépasse 60 % de noir.
+                           Le blanc y garde 5,7:1 même sur une image toute blanche. Le texte n'en sort pas. */
+                        `linear-gradient(to top, rgb(0 0 0 / 0.85) 0px, rgb(0 0 0 / 0.6) ${UNE_SCRIM_SAFE}px, transparent ${UNE_SCRIM_SAFE + 180}px)`,
                       opacity: isActive ? 1 : 0,
-                      transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                      transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                     }}
                   />
                 ) : (
@@ -421,17 +442,30 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
                   style={{
                     backgroundColor: lightDesk ? 'rgb(0 0 0 / 0.15)' : 'rgb(var(--color-text) / 0.5)',
                     opacity: isActive ? 0 : 1,
-                    transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6"
+                  className={
+                    lightDesk
+                      ? 'une-light-caption absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-8 text-left'
+                      : 'absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-4 pb-6'
+                  }
                   style={{
                     opacity: isActive ? 1 : 0,
-                    transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                    transition: anim ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
                 >
-                  <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
+                  {lightDesk ? (
+                    <>
+                      <span className={`${typography.uiCategory} bg-action px-2 py-1 text-[rgb(var(--color-action-content))]`}>
+                        {UNE_CATEGORY}
+                      </span>
+                      <p className="une-light-title text-[rgb(var(--color-text-inverse))]">{UNE_TITLE}</p>
+                    </>
+                  ) : (
+                    <p className={`${typography.cardTitle} text-center text-[rgb(var(--color-text-inverse))]`}>{UNE_TITLE}</p>
+                  )}
                   <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
                     Découvrir
                   </span>
@@ -441,7 +475,12 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
           })}
         </div>
       </div>
-      <div className="flex items-center justify-center gap-2">
+      {light ? (
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {`Article ${logical + 1} sur ${count}`}
+        </p>
+      ) : null}
+      <div className="une-dots flex items-center justify-center gap-2">
         {UNE_SLIDES.map((slide, index) => (
           <button
             key={slide.image}
@@ -449,7 +488,7 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
             aria-label={`Aller à la slide ${index + 1}`}
             aria-current={index === logical ? 'true' : undefined}
             onClick={() => goTo(index)}
-            className={index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}
+            className={`une-dot ${index === logical ? 'size-2 rounded-pill bg-action' : 'size-2 rounded-pill bg-pagination'}`}
           />
         ))}
       </div>
