@@ -25,18 +25,20 @@ import markMusiquesHover from '@/assets/home/mark-musiques-hover.png'
 import markPartage from '@/assets/home/mark-litterature.png'
 import markPartageHover from '@/assets/home/mark-litterature-hover.png'
 /* Home B : le « O » porte en filigrane (20 %, mode luminosité) la suite de l'image qu'il découpe,
-   comme le bandeau des pages Espaces. Montés dans Photoshop en 400 × 496 (sources PNG : livrable/filigranes-espaces). */
-import filiCulture from '@/assets/home/filigrane/mark-culture.webp'
+   comme le bandeau des pages Espaces. Montés dans Photoshop en 400 × 496 (sources PNG : livrable/filigranes-espaces).
+   Essai en cours : au repos, le « O » en lin (filigrane/lin, simulation recolorée). Pour revenir au sable,
+   retirer « lin/ » des six imports ci-dessous. */
+import filiCulture from '@/assets/home/filigrane/lin/mark-culture.webp'
 import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.webp'
-import filiHistoires from '@/assets/home/filigrane/mark-histoires.webp'
+import filiHistoires from '@/assets/home/filigrane/lin/mark-histoires.webp'
 import filiHistoiresHover from '@/assets/home/filigrane/mark-histoires-hover.webp'
-import filiImages from '@/assets/home/filigrane/mark-images.webp'
+import filiImages from '@/assets/home/filigrane/lin/mark-images.webp'
 import filiImagesHover from '@/assets/home/filigrane/mark-images-hover.webp'
-import filiLitterature from '@/assets/home/filigrane/mark-litterature.webp'
+import filiLitterature from '@/assets/home/filigrane/lin/mark-litterature.webp'
 import filiLitteratureHover from '@/assets/home/filigrane/mark-litterature-hover.webp'
-import filiMusiques from '@/assets/home/filigrane/mark-musiques.webp'
+import filiMusiques from '@/assets/home/filigrane/lin/mark-musiques.webp'
 import filiMusiquesHover from '@/assets/home/filigrane/mark-musiques-hover.webp'
-import filiPartage from '@/assets/home/filigrane/mark-figures.webp'
+import filiPartage from '@/assets/home/filigrane/lin/mark-figures.webp'
 import filiPartageHover from '@/assets/home/filigrane/mark-figures-hover.webp'
 import uneActive from '@/assets/home/une-c.png'
 import uneNext from '@/assets/home/une-d.png'
@@ -1092,6 +1094,10 @@ export function HomeView({
               className={`${typography.uiLabel} chip shrink-0 rounded-pill bg-[rgb(var(--color-surface-emphasis))] px-4 py-2`}
             >
               {item.label}
+              {variant === 'b' ? (
+                /* Home B en desktop : la flèche dit « on va quelque part », pas « on filtre ». */
+                <span aria-hidden className="territoire-arrow">→</span>
+              ) : null}
             </button>
           ))}
         </div>
