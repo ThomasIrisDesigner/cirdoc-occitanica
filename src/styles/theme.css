@@ -1972,8 +1972,8 @@ summary,
     background-color: var(--home-b-ground);
   }
 
-  /* Espaces : six affiches sur une ligne. Le pictogramme est le héros, son « O » rouille
-     (déjà dessiné pour le survol) devient l'état normal. Ni aplat, ni cadre, ni filet. */
+  /* Espaces : six affiches sur une ligne. Le pictogramme est le héros : « O » sable au repos,
+     rouille au survol. Ni aplat, ni cadre, ni filet. */
   .home-b .home-espaces {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--space-2);
@@ -1995,10 +1995,6 @@ summary,
     text-wrap: balance;
   }
 
-  .home-b .home-espaces .space-mark-hover {
-    opacity: 1;
-  }
-
   .home-b .home-espaces .chip-card > span:first-child {
     transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2008,9 +2004,8 @@ summary,
     transform: translateY(-4px) scale(1.04);
   }
 
-  /* Le nom à l'encre : le rouille reste au « O ». Soulignement au survol, comme les titres d'articles. */
+  /* Le nom garde sa rouille (5,3:1 sur le crème clair). Soulignement au survol, comme les titres d'articles. */
   .home-b .home-espaces .type-tile-title {
-    color: rgb(var(--color-text));
     font-size: 18px;
     line-height: 24px;
     white-space: nowrap;
