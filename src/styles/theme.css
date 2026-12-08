@@ -2045,6 +2045,20 @@ summary,
     padding-top: var(--space-8);
   }
 
+  /* Passage Une → Espaces : 40 px de plus, soit environ 80 entre « Lire l'article » et le titre,
+     trois fois l'écart titre → tuiles (24). Le titre s'accroche à ses tuiles, pas à la Une. */
+  .home-b .home-espaces-section {
+    padding-top: var(--space-10);
+  }
+
+  /* Titres de navigation (Espaces, Territoires) : 28 px, au-dessus des noms d'Espaces (22),
+     sous les titres éditoriaux (À la Une 40, Qué de nòu ? 36). */
+  .home-b .home-espaces-section h2,
+  .home-b .home-territoires-section h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
   /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image. */
   .home-b .une-card {
     width: min(560px, 50%);

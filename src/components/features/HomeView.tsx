@@ -1067,7 +1067,7 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="home-gutter flex flex-col gap-4 pb-6 pt-4">
+      <section className="home-territoires-section home-gutter flex flex-col gap-4 pb-6 pt-4">
         <div className="flex items-center justify-between">
           <h2 className={typography.heading}>Nos territoires</h2>
           <div className="home-rail-nav">
