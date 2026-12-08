@@ -2010,7 +2010,7 @@ summary,
 
   .home-b .home-espaces .chip-card:hover > span:first-child,
   .home-b .home-espaces .chip-card:focus-visible > span:first-child {
-    transform: translateY(-4px) scale(1.04);
+    transform: translateY(-4px);
   }
 
   /* Le nom garde sa rouille (5,3:1 sur le crème clair). Soulignement au survol, comme les titres d'articles. */
