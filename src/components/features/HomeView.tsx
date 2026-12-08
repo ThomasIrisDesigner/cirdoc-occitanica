@@ -51,10 +51,15 @@ const HEADER_ESPACES: Array<{ label: string; key: EspaceKey }> = [
 
 const UNE_TITLE = 'Lorem ipsum dolor sit amet, consectetur adipiscing'
 
+/* `title` sert la home B en desktop. Trois longueurs pour éprouver le cartouche :
+   courte, moyenne, et une trop longue qui doit être coupée à deux lignes. */
 const UNE_SLIDES = [
-  { image: uneActive },
-  { image: uneNext },
-  { image: unePrev },
+  { image: uneActive, title: 'Les joutes de Thau, une fête qui se transmet' },
+  { image: uneNext, title: 'Archives sonores : les voix retrouvées des conteurs du Rouergue' },
+  {
+    image: unePrev,
+    title: 'Au bal occitan, on danse en rond jusqu’au bout de la nuit, et les plus jeunes mènent désormais la ronde',
+  },
 ]
 
 const ESPACES: Array<{
@@ -245,6 +250,8 @@ const UNE_LIGHT_MAX_H = 560
 /* Home B : le cartouche du titre déborde de l'image de cette hauteur, sur la page. */
 const UNE_CARD_OVERLAP = 48
 const UNE_CARD_INSET = 32
+/* Fondu du titre au changement de slide : il s'efface, change, revient quand l'image se pose. */
+const UNE_CARD_FADE_MS = 200
 
 function uneFrameLight(windowW: number) {
   const room = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
@@ -271,6 +278,8 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   /* « Réduire les animations » du système : la une change sans glisser. */
   const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   const anim = motion && !still
+  const [cardIndex, setCardIndex] = useState(0)
+  const [cardShown, setCardShown] = useState(true)
 
   useEffect(() => {
     const el = windowRef.current
@@ -288,6 +297,28 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   }, [])
 
   const logical = ((pos % count) + count) % count
+
+  /* Home B : le titre du cartouche suit la slide avec un fondu, sauf « réduire les animations ». */
+  const cardRef = useRef(0)
+  useEffect(() => {
+    if (logical === cardRef.current) return
+    cardRef.current = logical
+    if (still) {
+      setCardIndex(logical)
+      setCardShown(true)
+      return
+    }
+    setCardShown(false)
+    const swap = window.setTimeout(() => setCardIndex(logical), UNE_CARD_FADE_MS)
+    const back = window.setTimeout(() => setCardShown(true), UNE_SLIDE_MS)
+    return () => {
+      /* Clic rapide : la slide suivante reprend la main, le titre se pose tout de suite. */
+      window.clearTimeout(swap)
+      window.clearTimeout(back)
+      setCardIndex(cardRef.current)
+      setCardShown(true)
+    }
+  }, [logical, still])
   /* Essai home B, dès 1024 : la une tient dans la grille, les voisines ne débordent que de UNE_PEEK.
      Pas de voile brun sur les côtés, dégradé resserré sur le texte de l'active. */
   const lightDesk = light && pageW >= 1024
@@ -490,12 +521,20 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
         <button
           type="button"
           onClick={onDiscover}
-          className="une-card hit focus-ring absolute bottom-0 flex flex-col items-start gap-4 text-left"
+          className="une-card hit focus-ring absolute bottom-0 text-left"
           style={{ left: (windowW - frame.activeW) / 2 + UNE_CARD_INSET }}
         >
-          <span className="une-light-title hit-title">{UNE_TITLE}</span>
-          <span className={`${typography.uiAction} hit-action inline-flex h-11 items-center bg-action px-4 text-[rgb(var(--color-action-content))]`}>
-            Découvrir
+          <span
+            className="flex flex-col items-start gap-2"
+            style={{
+              opacity: cardShown ? 1 : 0,
+              transition: still ? 'none' : `opacity ${UNE_CARD_FADE_MS}ms ease`,
+            }}
+          >
+            <span className="une-light-title hit-title">{UNE_SLIDES[cardIndex].title}</span>
+            <span className={`${typography.uiAction} text-[rgb(var(--color-text-brand))]`}>
+              Lire l’article <span aria-hidden>→</span>
+            </span>
           </span>
         </button>
       ) : null}
@@ -506,7 +545,9 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
       ) : null}
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {`Article ${logical + 1} sur ${count}`}
+        {lightDesk
+          ? `Article ${logical + 1} sur ${count} : ${UNE_SLIDES[logical].title}`
+          : `Article ${logical + 1} sur ${count}`}
       </p>
       {lightDesk ? null : dots}
     </section>

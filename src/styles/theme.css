@@ -2030,19 +2030,19 @@ summary,
   /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image. */
   .home-b .une-card {
     width: min(560px, 50%);
-    padding: var(--space-6) var(--space-8);
+    padding: var(--space-5) var(--space-7);
     background-color: var(--home-b-ground);
     color: rgb(var(--color-text));
   }
 
-  /* Titre : 32 px, deux lignes au plus (consigne de longueur pour les contributeurs). */
+  /* Titre : 28 px, au niveau des noms d'Espaces. Deux lignes au plus, soit environ 65 signes. */
   .home-b .une-light-title {
     display: -webkit-box;
     overflow: hidden;
     font-family: var(--font-ui);
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 600;
-    line-height: 40px;
+    line-height: 36px;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
