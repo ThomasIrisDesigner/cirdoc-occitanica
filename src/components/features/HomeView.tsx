@@ -230,6 +230,15 @@ function uneFrame(pageW: number) {
   }
 }
 
+/* Home B : la slide active prend la grille moins deux débords étroits. */
+const UNE_PEEK = 56
+
+function uneFrameLight(windowW: number) {
+  const activeW = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
+  const activeH = Math.round(Math.min(600, Math.max(440, activeW * 0.4)))
+  return { activeW, sideW: activeW, activeH, sideH: activeH - 24, stageH: activeH }
+}
+
 function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; light?: boolean }) {
   const count = UNE_SLIDES.length
   const loop = [...UNE_SLIDES, ...UNE_SLIDES, ...UNE_SLIDES]
@@ -258,9 +267,10 @@ function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; li
   }, [])
 
   const logical = ((pos % count) + count) % count
-  const frame = uneFrame(pageW)
-  /* Essai home B, dès 1024 : pas de voile brun sur les côtés, dégradé resserré sur le texte de l'active. */
+  /* Essai home B, dès 1024 : la une tient dans la grille, les voisines ne débordent que de UNE_PEEK.
+     Pas de voile brun sur les côtés, dégradé resserré sur le texte de l'active. */
   const lightDesk = light && pageW >= 1024
+  const frame = lightDesk ? uneFrameLight(windowW) : uneFrame(pageW)
   const translate = windowW / 2 - (pos * (frame.sideW + UNE_GAP) + frame.activeW / 2)
 
   function settle(next: number) {

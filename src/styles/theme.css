@@ -1959,22 +1959,53 @@ summary,
 /* ── Essai home B « lumière » (/home-b), desktop seulement ──────────────────
    Même palette que la home A. Sous 1024, rien ne change. */
 @container page (min-width: 1024px) {
-  /* La une sort de la grille : les slides voisines remplissent les marges. */
-  .home-b .une-window {
-    margin-inline: calc(50% - 50cqi);
+  /* Le fond s'éclaircit d'un cran de la charte. L'en-tête garde son crème. */
+  .home-b {
+    --home-b-ground: rgb(var(--color-surface-subtle));
+    background-color: var(--home-b-ground);
   }
 
-  /* Espaces sans aplat : un filet, le sable revient au survol. */
+  /* Espaces : ni aplat ni cadre. Les filets de « Nos autres ressources » séparent les tuiles. */
+  .home-b .home-espaces {
+    column-gap: 0;
+    row-gap: var(--space-8);
+  }
+
   .home-b .home-espaces .chip-card {
+    --tile-pl: var(--space-6);
+    --tile-pr: var(--space-6);
+    position: relative;
     background-color: transparent;
-    box-shadow: inset 0 0 0 1px rgb(var(--color-border-strong) / 0.4);
-    transition: background-color var(--motion-hover) ease, box-shadow var(--motion-hover) ease;
+    padding: 0 var(--tile-pr) 0 var(--tile-pl);
   }
 
-  .home-b .home-espaces .chip-card:hover,
-  .home-b .home-espaces .chip-card:focus-visible {
-    background-color: rgb(var(--color-surface-emphasis));
-    box-shadow: inset 0 0 0 1px transparent;
+  .home-b .home-espaces .chip-card:nth-child(3n + 1) {
+    --tile-pl: 0px;
+  }
+
+  .home-b .home-espaces .chip-card:nth-child(3n) {
+    --tile-pr: 0px;
+  }
+
+  .home-b .home-espaces .chip-card:not(:nth-child(3n + 1))::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: rgb(var(--color-border));
+  }
+
+  /* Filet de rangée : la largeur du contenu de la tuile, à mi-chemin entre les deux rangées. */
+  .home-b .home-espaces .chip-card:nth-child(n + 4)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-8) / -2);
+    left: var(--tile-pl);
+    right: var(--tile-pr);
+    height: 1px;
+    background: rgb(var(--color-border));
   }
 
   /* Qué de nòu ? : la grande photo prend plus de place, les vignettes grandissent. */
@@ -1984,5 +2015,13 @@ summary,
 
   .home-b .home-viva-thumb {
     width: 160px;
+  }
+}
+
+/* Home B : la grille s'élargit jusqu'à 1600 au lieu de 1280. Marges de 80 dès 1440, puis centrée.
+   L'en-tête suit, il est dans la même grille. */
+@container page (min-width: 1440px) {
+  .home-b .home-gutter {
+    padding-inline: max(80px, calc((100cqi - 1600px) / 2));
   }
 }
