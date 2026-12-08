@@ -24,6 +24,20 @@ import markMusiques from '@/assets/home/mark-musiques.png'
 import markMusiquesHover from '@/assets/home/mark-musiques-hover.png'
 import markPartage from '@/assets/home/mark-litterature.png'
 import markPartageHover from '@/assets/home/mark-litterature-hover.png'
+/* Home B : le « O » porte en filigrane (20 %, mode luminosité) la suite de l'image qu'il découpe,
+   comme le bandeau des pages Espaces. Générés depuis les pictogrammes et les visuels d'origine. */
+import filiCulture from '@/assets/home/filigrane/mark-culture.png'
+import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.png'
+import filiHistoires from '@/assets/home/filigrane/mark-histoires.png'
+import filiHistoiresHover from '@/assets/home/filigrane/mark-histoires-hover.png'
+import filiImages from '@/assets/home/filigrane/mark-images.png'
+import filiImagesHover from '@/assets/home/filigrane/mark-images-hover.png'
+import filiLitterature from '@/assets/home/filigrane/mark-litterature-lecteur.png'
+import filiLitteratureHover from '@/assets/home/filigrane/mark-litterature-lecteur-hover.png'
+import filiMusiques from '@/assets/home/filigrane/mark-musiques.png'
+import filiMusiquesHover from '@/assets/home/filigrane/mark-musiques-hover.png'
+import filiPartage from '@/assets/home/filigrane/mark-litterature.png'
+import filiPartageHover from '@/assets/home/filigrane/mark-litterature-hover.png'
 import uneActive from '@/assets/home/une-c.png'
 import uneNext from '@/assets/home/une-d.png'
 import unePrev from '@/assets/home/une-b.png'
@@ -67,14 +81,17 @@ const ESPACES: Array<{
   line: string
   image: string
   hover: string
+  /** Home B en desktop : le même pictogramme, « O » en filigrane. */
+  fili: string
+  filiHover: string
   espace?: EspaceKey
 }> = [
-  { label: 'Culture vivante', line: 'Des pratiques qui rassemblent', image: markCulture, hover: markCultureHover, espace: 'fetes' },
-  { label: 'Littérature', line: 'Textes et regards critiques', image: markLitterature, hover: markLitteratureHover, espace: 'langue' },
-  { label: "Figures d'oc", line: 'Parcours, portraits, engagements', image: markPartage, hover: markPartageHover, espace: 'portraits' },
-  { label: 'Musiques', line: 'Du son sous toutes ses formes', image: markMusiques, hover: markMusiquesHover, espace: 'musique' },
-  { label: 'Histoires de…', line: 'Événements, luttes, idées', image: markHistoires, hover: markHistoiresHover, espace: 'histoires' },
-  { label: 'Plein cadre', line: 'Des images en perspective', image: markImages, hover: markImagesHover, espace: 'cadre' },
+  { label: 'Culture vivante', line: 'Des pratiques qui rassemblent', image: markCulture, hover: markCultureHover, fili: filiCulture, filiHover: filiCultureHover, espace: 'fetes' },
+  { label: 'Littérature', line: 'Textes et regards critiques', image: markLitterature, hover: markLitteratureHover, fili: filiLitterature, filiHover: filiLitteratureHover, espace: 'langue' },
+  { label: "Figures d'oc", line: 'Parcours, portraits, engagements', image: markPartage, hover: markPartageHover, fili: filiPartage, filiHover: filiPartageHover, espace: 'portraits' },
+  { label: 'Musiques', line: 'Du son sous toutes ses formes', image: markMusiques, hover: markMusiquesHover, fili: filiMusiques, filiHover: filiMusiquesHover, espace: 'musique' },
+  { label: 'Histoires de…', line: 'Événements, luttes, idées', image: markHistoires, hover: markHistoiresHover, fili: filiHistoires, filiHover: filiHistoiresHover, espace: 'histoires' },
+  { label: 'Plein cadre', line: 'Des images en perspective', image: markImages, hover: markImagesHover, fili: filiImages, filiHover: filiImagesHover, espace: 'cadre' },
 ]
 
 const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
@@ -1030,8 +1047,14 @@ export function HomeView({
               className="chip chip-card flex h-28 w-72 shrink-0 items-center gap-4 bg-[rgb(var(--color-surface-emphasis))] px-3 py-4 text-left"
             >
               <span className="relative block h-[var(--size-mark-h)] w-[var(--size-mark-w)] shrink-0">
-                <img src={item.image} alt="" className="absolute inset-0 h-full w-full" />
-                <img src={item.hover} alt="" className="space-mark-hover absolute inset-0 h-full w-full" />
+                <img src={item.image} alt="" className="space-mark-a absolute inset-0 h-full w-full" />
+                <img src={item.hover} alt="" className="space-mark-a space-mark-hover absolute inset-0 h-full w-full" />
+                {variant === 'b' ? (
+                  <>
+                    <img src={item.fili} alt="" className="space-mark-b absolute inset-0 h-full w-full" />
+                    <img src={item.filiHover} alt="" className="space-mark-b space-mark-hover absolute inset-0 h-full w-full" />
+                  </>
+                ) : null}
               </span>
               <span className="min-w-0">
                 <span className={`${typography.tileTitle} block text-[rgb(var(--color-text-brand))]`}>{item.label}</span>

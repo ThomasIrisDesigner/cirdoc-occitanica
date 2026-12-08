@@ -1995,6 +1995,15 @@ summary,
     text-wrap: balance;
   }
 
+  /* Pictogrammes en filigrane : ils remplacent les pictogrammes plats en desktop. */
+  .home-b .home-espaces .space-mark-a {
+    display: none;
+  }
+
+  .home-b .home-espaces .space-mark-b {
+    display: block;
+  }
+
   .home-b .home-espaces .chip-card > span:first-child {
     transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2085,6 +2094,11 @@ summary,
   .home-b .home-gutter {
     padding-inline: max(80px, calc((100cqi - 1600px) / 2));
   }
+}
+
+/* Home B : les pictogrammes en filigrane n'apparaissent qu'en desktop (voir plus haut). */
+.space-mark-b {
+  display: none;
 }
 
 /* ── Accessibilité de la home ─────────────────────────────────────────────── */
