@@ -26,18 +26,19 @@ import markPartage from '@/assets/home/mark-litterature.png'
 import markPartageHover from '@/assets/home/mark-litterature-hover.png'
 /* Home B : le « O » porte en filigrane (20 %, mode luminosité) la suite de l'image qu'il découpe,
    comme le bandeau des pages Espaces. Montés dans Photoshop en 400 × 496 (sources PNG : livrable/filigranes-espaces).
-   Au repos, le « O » est en lin soutenu #EBE2D2 ; au survol, en rouille. */
-import filiCulture from '@/assets/home/filigrane/mark-culture.webp'
+   Au repos, le « O » est en lin soutenu #EBE2D2 ; au survol, en rouille.
+   Essai : O chaud #F7E9CF (simulation dans filigrane/chaud). Pour revenir au lin, retirer « chaud/ » des six imports. */
+import filiCulture from '@/assets/home/filigrane/chaud/mark-culture.webp'
 import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.webp'
-import filiHistoires from '@/assets/home/filigrane/mark-histoires.webp'
+import filiHistoires from '@/assets/home/filigrane/chaud/mark-histoires.webp'
 import filiHistoiresHover from '@/assets/home/filigrane/mark-histoires-hover.webp'
-import filiImages from '@/assets/home/filigrane/mark-images.webp'
+import filiImages from '@/assets/home/filigrane/chaud/mark-images.webp'
 import filiImagesHover from '@/assets/home/filigrane/mark-images-hover.webp'
-import filiLitterature from '@/assets/home/filigrane/mark-litterature.webp'
+import filiLitterature from '@/assets/home/filigrane/chaud/mark-litterature.webp'
 import filiLitteratureHover from '@/assets/home/filigrane/mark-litterature-hover.webp'
-import filiMusiques from '@/assets/home/filigrane/mark-musiques.webp'
+import filiMusiques from '@/assets/home/filigrane/chaud/mark-musiques.webp'
 import filiMusiquesHover from '@/assets/home/filigrane/mark-musiques-hover.webp'
-import filiPartage from '@/assets/home/filigrane/mark-figures.webp'
+import filiPartage from '@/assets/home/filigrane/chaud/mark-figures.webp'
 import filiPartageHover from '@/assets/home/filigrane/mark-figures-hover.webp'
 import uneActive from '@/assets/home/une-c.png'
 import uneNext from '@/assets/home/une-d.png'
