@@ -2004,15 +2004,6 @@ summary,
     display: block;
   }
 
-  .home-b .home-espaces .chip-card > span:first-child {
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .home-b .home-espaces .chip-card:hover > span:first-child,
-  .home-b .home-espaces .chip-card:focus-visible > span:first-child {
-    transform: translateY(-4px);
-  }
-
   /* Le nom garde sa rouille (5,3:1 sur le crème clair). Soulignement au survol, comme les titres d'articles. */
   .home-b .home-espaces .type-tile-title {
     font-size: 18px;
@@ -2137,10 +2128,4 @@ summary,
 /* Légende des tuiles Espaces sur le sable : 5,1:1 au lieu de 4,35:1. */
 .chip-card .type-ui-caption {
   color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-b .home-espaces .chip-card > span:first-child {
-    transition: none;
-  }
 }
