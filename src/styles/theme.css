@@ -1972,47 +1972,57 @@ summary,
     background-color: var(--home-b-ground);
   }
 
-  /* Espaces : ni aplat ni cadre. Les filets de « Nos autres ressources » séparent les tuiles. */
+  /* Espaces : six affiches sur une ligne. Le pictogramme est le héros, son « O » rouille
+     (déjà dessiné pour le survol) devient l'état normal. Ni aplat, ni cadre, ni filet. */
   .home-b .home-espaces {
-    column-gap: 0;
-    row-gap: var(--space-8);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--space-2);
+    row-gap: 0;
   }
 
   .home-b .home-espaces .chip-card {
-    --tile-pl: var(--space-6);
-    --tile-pr: var(--space-6);
-    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0;
     background-color: transparent;
-    padding: 0 var(--tile-pr) 0 var(--tile-pl);
+    text-align: center;
+    --size-mark-h: 160px;
+    --size-mark-w: calc(160px * 200 / 248);
   }
 
-  .home-b .home-espaces .chip-card:nth-child(3n + 1) {
-    --tile-pl: 0px;
+  .home-b .home-espaces .type-ui-caption {
+    text-wrap: balance;
   }
 
-  .home-b .home-espaces .chip-card:nth-child(3n) {
-    --tile-pr: 0px;
+  .home-b .home-espaces .space-mark-hover {
+    opacity: 1;
   }
 
-  .home-b .home-espaces .chip-card:not(:nth-child(3n + 1))::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 1px;
-    background: rgb(var(--color-border));
+  .home-b .home-espaces .chip-card > span:first-child {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Filet de rangée : la largeur du contenu de la tuile, à mi-chemin entre les deux rangées. */
-  .home-b .home-espaces .chip-card:nth-child(n + 4)::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--space-8) / -2);
-    left: var(--tile-pl);
-    right: var(--tile-pr);
-    height: 1px;
-    background: rgb(var(--color-border));
+  .home-b .home-espaces .chip-card:hover > span:first-child,
+  .home-b .home-espaces .chip-card:focus-visible > span:first-child {
+    transform: translateY(-4px) scale(1.04);
+  }
+
+  /* Le nom à l'encre : le rouille reste au « O ». Soulignement au survol, comme les titres d'articles. */
+  .home-b .home-espaces .type-tile-title {
+    color: rgb(var(--color-text));
+    font-size: 18px;
+    line-height: 24px;
+    white-space: nowrap;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+    transition: text-decoration-color var(--motion-hover) ease;
+  }
+
+  .home-b .home-espaces .chip-card:hover .type-tile-title {
+    text-decoration-color: currentColor;
   }
 
   /* À la Une : le titre de section passe au gabarit des autres sections, la ligne se resserre. */
@@ -2064,6 +2074,22 @@ summary,
   }
 }
 
+@container page (min-width: 1280px) {
+  .home-b .home-espaces {
+    column-gap: var(--space-4);
+  }
+
+  .home-b .home-espaces .chip-card {
+    --size-mark-h: 184px;
+    --size-mark-w: calc(184px * 200 / 248);
+  }
+
+  .home-b .home-espaces .type-tile-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
 /* Home B : la grille s'élargit jusqu'à 1600 au lieu de 1280. Marges de 80 dès 1440, puis centrée.
    L'en-tête suit, il est dans la même grille. */
 @container page (min-width: 1440px) {
@@ -2108,4 +2134,10 @@ summary,
 /* Légende des tuiles Espaces sur le sable : 5,1:1 au lieu de 4,35:1. */
 .chip-card .type-ui-caption {
   color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-b .home-espaces .chip-card > span:first-child {
+    transition: none;
+  }
 }
