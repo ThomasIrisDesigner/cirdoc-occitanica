@@ -1965,6 +1965,12 @@ summary,
     background-color: var(--home-b-ground);
   }
 
+  /* L'en-tête et ses bandeaux prennent le même fond que la page. */
+  .home-b .header-bar-light,
+  .home-b .header-spaces.header-bar-light {
+    background-color: var(--home-b-ground);
+  }
+
   /* Espaces : ni aplat ni cadre. Les filets de « Nos autres ressources » séparent les tuiles. */
   .home-b .home-espaces {
     column-gap: 0;

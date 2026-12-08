@@ -230,12 +230,15 @@ function uneFrame(pageW: number) {
   }
 }
 
-/* Home B : la slide active prend la grille moins deux débords étroits. */
+/* Home B : la slide active prend la grille moins deux débords étroits.
+   L'image contribuée est en 16/9. Le cadre reste en 16/9 jusqu'à 640 px de haut,
+   puis s'aplatit sans dépasser 2/1 : au pire 11 % de la hauteur rognée. */
 const UNE_PEEK = 56
+const UNE_LIGHT_MIN_H = 640
 
 function uneFrameLight(windowW: number) {
   const activeW = Math.max(0, windowW - 2 * (UNE_PEEK + UNE_GAP))
-  const activeH = Math.round(Math.min(600, Math.max(440, activeW * 0.4)))
+  const activeH = Math.round(Math.min((activeW * 9) / 16, Math.max(UNE_LIGHT_MIN_H, activeW / 2)))
   return { activeW, sideW: activeW, activeH, sideH: activeH - 24, stageH: activeH }
 }
 
