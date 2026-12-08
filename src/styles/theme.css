@@ -2079,6 +2079,11 @@ summary,
   /* Territoires : plus d'aplat sable. Un contour et une flèche, pour qu'on lise un lien
      vers une page et non un filtre (le contour seul est le style des filtres des pages Espaces).
      Le sable revient au survol. Contour à 3,9:1 sur le crème clair. */
+  /* Les pastilles s'écartent un peu : 12 au lieu de 8, chacune se lit comme un bouton distinct. */
+  .home-b .home-territoires {
+    gap: var(--space-3);
+  }
+
   .home-b .home-territoires .chip {
     --chip-rest: transparent;
     display: inline-flex;
