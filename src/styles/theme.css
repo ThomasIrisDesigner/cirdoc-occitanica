@@ -2020,16 +2020,10 @@ summary,
     text-decoration-color: currentColor;
   }
 
-  /* À la Une : le titre de section passe au gabarit des autres sections, la ligne se resserre. */
+  /* À la Une : le grand titre comme sur mobile, la ligne se resserre un peu. */
   .home-b .home-une {
     gap: var(--space-4);
     padding-top: var(--space-4);
-  }
-
-  .home-b .home-une-title {
-    font-size: var(--font-size-heading);
-    font-weight: var(--font-weight-heading);
-    line-height: var(--font-leading-heading);
   }
 
   /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image. */
