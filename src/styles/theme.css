@@ -1960,35 +1960,48 @@ summary,
 /* ── Essai home B « lumière » (/home-b), desktop seulement ──────────────────
    Même palette que la home A. Sous 1024, rien ne change. */
 @container page (min-width: 1024px) {
-  /* Le fond s'éclaircit d'un cran de la charte. L'en-tête garde son crème. */
+  /* Essai B sur tout le parcours (home B, /espaces/…-b, /territoires/…-b) :
+     le fond s'éclaircit d'un cran de la charte (#faf6ee au lieu de #f4efe6), l'en-tête clair suit. */
+  .site-b {
+    --color-background-warm: var(--color-surface-subtle);
+    --site-b-intro: 247 233 207; /* crème chaud #f7e9cf, celui des « O » de la home B */
+  }
+
   .home-b {
     --home-b-ground: rgb(var(--color-surface-subtle));
     background-color: var(--home-b-ground);
   }
 
-  /* L'en-tête et ses bandeaux prennent le même fond que la page. */
-  .home-b .header-bar-light,
-  .home-b .header-spaces.header-bar-light {
-    background-color: var(--home-b-ground);
+  /* Pages Espaces et Territoires : l'en-tête et le bandeau passent du sable #e8dcc4 au crème chaud,
+     la matière des « O ». Le filigrane reste. Contrastes du bandeau : texte 13,4:1, rouille 4,8:1,
+     gris secondaire 4,9:1 (le sable donnait 4,2 et 4,4). */
+  .site-b .header-bar-sand,
+  .site-b .page-intro-ground {
+    background-color: rgb(var(--site-b-intro));
   }
 
   /* L'en-tête respire : 112 au lieu de 88, le logo passe de 48 à 56 (le nom suit, à la moitié du signe).
      Le menu reste calé sur la base du nom. La barre compacte du retour de scroll ne change pas. */
-  .home-b {
+  .site-b {
     --size-header: 112px;
   }
 
-  .home-b .logo:not(.logo-compact) {
+  .site-b .logo:not(.logo-compact) {
     height: 56px;
   }
 
-  .home-b .logo:not(.logo-compact) .logo-mark {
+  .site-b .logo:not(.logo-compact) .logo-mark {
     width: calc(var(--size-logo-w) * 56 / 48);
     height: 56px;
   }
 
-  .home-b .logo:not(.logo-compact) .logo-word {
+  .site-b .logo:not(.logo-compact) .logo-word {
     height: 28px;
+  }
+
+  /* Le bandeau rend 16 des 24 px gagnés par l'en-tête : il ne grandit que de 8. */
+  .site-b .page-intro {
+    padding-top: var(--space-12);
   }
 
   /* Espaces : six affiches sur une ligne. Le pictogramme est le héros : « O » sable au repos,
@@ -2134,7 +2147,7 @@ summary,
 
 @container page (min-width: 1280px) {
   /* Plus d'écart entre le logo et le menu : le logo se lit seul avant la navigation. */
-  .home-b .header-brand {
+  .site-b .header-brand {
     column-gap: var(--space-12);
   }
 
@@ -2156,7 +2169,7 @@ summary,
 /* Home B : la grille s'élargit jusqu'à 1600 au lieu de 1280. Marges de 80 dès 1440, puis centrée.
    L'en-tête suit, il est dans la même grille. */
 @container page (min-width: 1440px) {
-  .home-b .home-gutter {
+  .site-b .home-gutter {
     padding-inline: max(80px, calc((100cqi - 1600px) / 2));
   }
 }

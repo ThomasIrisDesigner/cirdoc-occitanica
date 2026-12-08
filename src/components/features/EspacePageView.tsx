@@ -327,7 +327,7 @@ export function EspacePageView({
       <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
       <section className="page-intro relative overflow-hidden pb-6 pt-8">
-        <div className="absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
+        <div className="page-intro-ground absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
         <div
           className="absolute inset-0 overflow-hidden mix-blend-luminosity"
           style={{ opacity: page.introOpacity }}

@@ -44,7 +44,7 @@ export function TerritoirePageView({
       <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
       <section className="page-intro relative overflow-hidden pb-8 pt-8">
-        <div className="absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
+        <div className="page-intro-ground absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
         <div className="absolute inset-0 overflow-hidden mix-blend-luminosity" style={{ opacity: 0.08 }}>
           <img src={bandeauLitterature} alt="" className="page-intro-short absolute inset-0 size-full object-cover" />
           <img src={bandeauLitteratureLarge} alt="" className="page-intro-wide absolute inset-0 size-full object-cover" />

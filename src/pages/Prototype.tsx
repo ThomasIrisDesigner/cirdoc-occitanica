@@ -24,6 +24,8 @@ import {
   articleFromPath,
   collectionFromPath,
   isInstitutionSlug,
+  isEspaceKey,
+  isTerritoireKey,
   pathForScreen,
   screenFromPath,
   type EspaceKey,
@@ -1204,16 +1206,25 @@ export function Prototype() {
     : undefined
   const collectionSlug = collectionFromPath(pathname)
   const collection = collectionSlug ? getCollection(collectionSlug) : undefined
-  const screen = screenFromPath(pathname)
   const isPresentation = pathname === PRESENTATION_ARTICLE_PATH
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
   const isHomeB = pathname === '/home-b'
+  /* Essai « lumière » : /espaces/:espace-b et /territoires/:territoire-b, même page que l'originale,
+     avec l'en-tête, le bandeau et le fond de la home B. */
+  const bScreen = bScreenFromPath(pathname)
+  const screen = screenFromPath(pathname) ?? bScreen
+  const inB = isHomeB || bScreen !== null
   const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
   const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
+  /* Dans l'essai B, l'accueil, les Espaces et les Territoires restent en version B. */
   function go(next: Screen) {
+    if (inB && next === 'home') return navigate('/home-b')
+    if (inB && (next.startsWith('espace-') || next.startsWith('territoire-'))) {
+      return navigate(`${pathForScreen(next)}-b`)
+    }
     navigate(pathForScreen(next))
   }
 
@@ -1340,8 +1351,16 @@ export function Prototype() {
   }
 
   return (
-    <main className="min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]">
+    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${inB ? ' site-b' : ''}`}>
       {content}
     </main>
   )
+}
+
+function bScreenFromPath(pathname: string): Screen | null {
+  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-b$/)
+  if (!match) return null
+  if (match[1] === 'espaces' && isEspaceKey(match[2])) return `espace-${match[2]}`
+  if (match[1] === 'territoires' && isTerritoireKey(match[2])) return `territoire-${match[2]}`
+  return null
 }

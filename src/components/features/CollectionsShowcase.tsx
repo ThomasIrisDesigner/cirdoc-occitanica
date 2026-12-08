@@ -73,6 +73,7 @@ export function CollectionsShowcase({
             <button
               type="button"
               onClick={onOpen}
+              aria-label="Voir les collections"
               className="hit block w-full text-left text-[rgb(var(--color-background-warm))]"
             >
               <span className="relative block aspect-square w-full overflow-hidden">

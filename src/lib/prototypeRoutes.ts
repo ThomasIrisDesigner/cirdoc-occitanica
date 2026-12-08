@@ -28,11 +28,11 @@ export function isInstitutionSlug(value: string): value is InstitutionSlug {
   return (INSTITUTION_SLUGS as readonly string[]).includes(value)
 }
 
-function isEspaceKey(value: string): value is EspaceKey {
+export function isEspaceKey(value: string): value is EspaceKey {
   return (ESPACE_KEYS as readonly string[]).includes(value)
 }
 
-function isTerritoireKey(value: string): value is TerritoireKey {
+export function isTerritoireKey(value: string): value is TerritoireKey {
   return (TERRITOIRE_KEYS as readonly string[]).includes(value)
 }
 
