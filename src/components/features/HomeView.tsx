@@ -230,7 +230,7 @@ function uneFrame(pageW: number) {
   }
 }
 
-function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
+function UneCarousel({ onDiscover, light = false }: { onDiscover: () => void; light?: boolean }) {
   const count = UNE_SLIDES.length
   const loop = [...UNE_SLIDES, ...UNE_SLIDES, ...UNE_SLIDES]
   const windowRef = useRef<HTMLDivElement>(null)
@@ -259,6 +259,8 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
 
   const logical = ((pos % count) + count) % count
   const frame = uneFrame(pageW)
+  /* Essai home B, dès 1024 : pas de voile brun sur les côtés, dégradé resserré sur le texte de l'active. */
+  const lightDesk = light && pageW >= 1024
   const translate = windowW / 2 - (pos * (frame.sideW + UNE_GAP) + frame.activeW / 2)
 
   function settle(next: number) {
@@ -306,7 +308,7 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
       <div
         ref={windowRef}
         data-h-scroller="true"
-        className="touch-pan-y overflow-hidden"
+        className="une-window touch-pan-y overflow-hidden"
         style={{ height: frame.stageH }}
         onPointerDown={(event) => {
           if (event.button !== 0) return
@@ -364,11 +366,23 @@ function UneCarousel({ onDiscover }: { onDiscover: () => void }) {
                 }}
               >
                 <img src={slide.image} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]" />
+                {lightDesk ? (
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.6) 28%, transparent 48%)',
+                      opacity: isActive ? 1 : 0,
+                      transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
+                    }}
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-t from-black from-0% to-transparent to-[62%]" />
+                )}
                 <div
                   className="absolute inset-0"
                   style={{
-                    backgroundColor: 'rgb(var(--color-text) / 0.5)',
+                    backgroundColor: lightDesk ? 'rgb(0 0 0 / 0.15)' : 'rgb(var(--color-text) / 0.5)',
                     opacity: isActive ? 0 : 1,
                     transition: motion ? `opacity ${UNE_SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                   }}
@@ -830,19 +844,22 @@ export function HomeView({
   go,
   onOpenGabarit,
   onPath,
+  variant = 'a',
 }: {
   go: (screen: Screen) => void
   onOpenGabarit: (espace: EspaceKey) => void
   onPath: (path: string) => void
+  /** 'b' : essai « lumière » en desktop. Le téléphone reste identique. */
+  variant?: 'a' | 'b'
 }) {
   const espacesRef = useRef<HTMLDivElement>(null)
   const territoiresRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="bg-[rgb(var(--color-background-warm))] text-text">
+    <div className={`bg-[rgb(var(--color-background-warm))] text-text${variant === 'b' ? ' home-b' : ''}`}>
       <SiteHeader go={go} />
 
-      <UneCarousel onDiscover={() => onOpenGabarit('musique')} />
+      <UneCarousel onDiscover={() => onOpenGabarit('musique')} light={variant === 'b'} />
 
       <section className="home-espaces-section home-gutter flex flex-col gap-6 pb-8 pt-6">
         <div className="flex items-center justify-between">

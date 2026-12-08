@@ -1209,6 +1209,7 @@ export function Prototype() {
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
+  const isHomeB = pathname === '/home-b'
   const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
   const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
@@ -1232,13 +1233,17 @@ export function Prototype() {
     return <Navigate to="/" replace />
   }
 
-  if (!article && !collection && !screen && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
+  if (!article && !collection && !screen && !isHomeB && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
     return <Navigate to="/" replace />
   }
 
   let content: React.ReactNode
 
-  if (dossier) {
+  if (isHomeB) {
+    content = (
+      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" />
+    )
+  } else if (dossier) {
     content = (
       <DossierPage
         key={pathname}
