@@ -1972,6 +1972,25 @@ summary,
     background-color: var(--home-b-ground);
   }
 
+  /* L'en-tête respire : 112 au lieu de 88, le logo passe de 48 à 56 (le nom suit, à la moitié du signe).
+     Le menu reste calé sur la base du nom. La barre compacte du retour de scroll ne change pas. */
+  .home-b {
+    --size-header: 112px;
+  }
+
+  .home-b .logo:not(.logo-compact) {
+    height: 56px;
+  }
+
+  .home-b .logo:not(.logo-compact) .logo-mark {
+    width: calc(var(--size-logo-w) * 56 / 48);
+    height: 56px;
+  }
+
+  .home-b .logo:not(.logo-compact) .logo-word {
+    height: 28px;
+  }
+
   /* Espaces : six affiches sur une ligne. Le pictogramme est le héros : « O » sable au repos,
      rouille au survol. Ni aplat, ni cadre, ni filet. */
   .home-b .home-espaces {
@@ -2023,7 +2042,7 @@ summary,
   /* À la Une : le grand titre comme sur mobile, la ligne se resserre un peu. */
   .home-b .home-une {
     gap: var(--space-4);
-    padding-top: var(--space-4);
+    padding-top: var(--space-8);
   }
 
   /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image. */
@@ -2086,6 +2105,11 @@ summary,
 }
 
 @container page (min-width: 1280px) {
+  /* Plus d'écart entre le logo et le menu : le logo se lit seul avant la navigation. */
+  .home-b .header-brand {
+    column-gap: var(--space-12);
+  }
+
   .home-b .home-espaces {
     column-gap: var(--space-4);
   }
