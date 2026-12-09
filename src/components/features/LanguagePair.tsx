@@ -51,7 +51,7 @@ export function LanguagePair({ tone = 'light' }: { tone?: 'light' | 'dark' | 'sa
           key={code}
           type="button"
           lang={code}
-          aria-label={code === 'fr' ? 'Français' : 'Occitan'}
+          aria-label={code === 'fr' ? 'FR, Français' : 'OC, Occitan'}
           onClick={() => choose(code)}
           className="lang-option inline-flex items-center rounded-pill px-2"
           aria-pressed={lang === code}

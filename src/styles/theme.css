@@ -2235,3 +2235,31 @@ summary,
     background-color: rgb(var(--site-b-intro));
   }
 }
+
+/* ── Essai D (/home-d, /espaces/…-d, /territoires/…-d) : presque blanc, le sable en matière ──────
+   Le fond s'efface (#fdfbf7, blanc à peine chaud) et le sable de la charte #e8dcc4 revient en blocs
+   francs : « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
+   Sur le sable, le rouille passe au rouille foncé de la charte #96301f (5,65:1 au lieu de 4,21)
+   et le gris secondaire s'assombrit de 15 % (5,1:1 au lieu de 4,4). Desktop seulement. */
+@container page (min-width: 1024px) {
+  .site-d {
+    --color-background-warm: 253 251 247;
+    --site-b-intro: var(--color-surface-emphasis);
+  }
+
+  .site-d .home-b {
+    --home-b-ground: rgb(253 251 247);
+  }
+
+  .site-d .une-card {
+    background-color: rgb(var(--color-surface-emphasis));
+  }
+
+  .site-d .une-card,
+  .site-d .page-intro,
+  .site-d .header-bar-sand {
+    --color-text-brand: var(--color-action-hover);
+    --color-action: var(--color-action-hover);
+    --color-text-secondary: 99 88 80;
+  }
+}
