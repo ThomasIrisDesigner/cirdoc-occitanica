@@ -2244,7 +2244,13 @@ summary,
 @container page (min-width: 1024px) {
   .site-d {
     --color-background-warm: 253 251 247;
-    --site-b-intro: var(--color-surface-emphasis);
+    --site-d-sable: var(--color-surface-emphasis);
+    --site-b-intro: var(--site-d-sable);
+  }
+
+  /* Essai E : la D avec un sable intermédiaire #f0e3c9, plus lumineux (78 % au lieu de 72). */
+  .site-e {
+    --site-d-sable: 240 227 201;
   }
 
   .site-d .home-b {
@@ -2252,7 +2258,7 @@ summary,
   }
 
   .site-d .une-card {
-    background-color: rgb(var(--color-surface-emphasis));
+    background-color: rgb(var(--site-d-sable));
   }
 
   .site-d .une-card,
