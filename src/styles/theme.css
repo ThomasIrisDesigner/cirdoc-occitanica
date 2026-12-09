@@ -2220,7 +2220,7 @@ summary,
 
 /* ── Essai C (/home-c, /espaces/…-c, /territoires/…-c) : la version B sur fond blanc ─────────
    Demande du client. Seul le sol passe au blanc ; le crème chaud #f7e9cf devient un accent :
-   « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
+   « O » des Espaces, en-tête et bandeau des pages internes. Le cartouche de la Une prend le fond de page.
    Desktop seulement : le mobile garde son crème. */
 @container page (min-width: 1024px) {
   .site-c {
@@ -2230,15 +2230,11 @@ summary,
   .site-c .home-b {
     --home-b-ground: rgb(255 255 255);
   }
-
-  .site-c .une-card {
-    background-color: rgb(var(--site-b-intro));
-  }
 }
 
 /* ── Essai D (/home-d, /espaces/…-d, /territoires/…-d) : presque blanc, le sable en matière ──────
    Le fond s'efface (#fdfbf7, blanc à peine chaud) et un sable #f0e3c9 revient en blocs francs :
-   « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
+   « O » des Espaces, en-tête et bandeau des pages internes. Le cartouche de la Une prend le fond de page.
    Le rouille de la charte y passe tout juste (4,50:1) : à revérifier si ce sable s'assombrit.
    Le gris secondaire s'assombrit de 15 % sur le sable, par marge. Desktop seulement. */
 @container page (min-width: 1024px) {
@@ -2252,11 +2248,6 @@ summary,
     --home-b-ground: rgb(253 251 247);
   }
 
-  .site-d .une-card {
-    background-color: rgb(var(--site-d-sable));
-  }
-
-  .site-d .une-card,
   .site-d .page-intro,
   .site-d .header-bar-sand {
     --color-text-secondary: 99 88 80;
