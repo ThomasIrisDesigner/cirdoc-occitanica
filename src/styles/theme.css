@@ -2269,3 +2269,22 @@ summary,
     --color-text-secondary: 99 88 80;
   }
 }
+
+/* Essai E : sur le sable intermédiaire, le rouille de la charte passe (4,50:1) ; on le garde au lieu du
+   rouille foncé de la D. Marge nulle : à revérifier si le sable ou un filigrane de bandeau s'assombrit. */
+@container page (min-width: 1024px) {
+  .site-e .une-card,
+  .site-e .page-intro,
+  .site-e .header-bar-sand {
+    --color-text-brand: 184 58 38;
+    --color-action: 184 58 38;
+  }
+
+  /* Le filigrane du bandeau s'efface sous le texte (surtitre, titre, sous-titre) et revient en fondu
+     vers la droite : le surtitre rouille garde ses 4,50:1 sur le sable seul. */
+  .site-e .page-intro > .mix-blend-luminosity {
+    --intro-text-end: calc(max(80px, (100cqi - 1600px) / 2) + 240px);
+    -webkit-mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));
+    mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));
+  }
+}
