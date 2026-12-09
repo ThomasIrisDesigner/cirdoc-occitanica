@@ -2237,20 +2237,15 @@ summary,
 }
 
 /* ── Essai D (/home-d, /espaces/…-d, /territoires/…-d) : presque blanc, le sable en matière ──────
-   Le fond s'efface (#fdfbf7, blanc à peine chaud) et le sable de la charte #e8dcc4 revient en blocs
-   francs : « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
-   Sur le sable, le rouille passe au rouille foncé de la charte #96301f (5,65:1 au lieu de 4,21)
-   et le gris secondaire s'assombrit de 15 % (5,1:1 au lieu de 4,4). Desktop seulement. */
+   Le fond s'efface (#fdfbf7, blanc à peine chaud) et un sable #f0e3c9 revient en blocs francs :
+   « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
+   Le rouille de la charte y passe tout juste (4,50:1) : à revérifier si ce sable s'assombrit.
+   Le gris secondaire s'assombrit de 15 % sur le sable, par marge. Desktop seulement. */
 @container page (min-width: 1024px) {
   .site-d {
     --color-background-warm: 253 251 247;
-    --site-d-sable: var(--color-surface-emphasis);
-    --site-b-intro: var(--site-d-sable);
-  }
-
-  /* Essai E : la D avec un sable intermédiaire #f0e3c9, plus lumineux (78 % au lieu de 72). */
-  .site-e {
     --site-d-sable: 240 227 201;
+    --site-b-intro: var(--site-d-sable);
   }
 
   .site-d .home-b {
@@ -2264,25 +2259,12 @@ summary,
   .site-d .une-card,
   .site-d .page-intro,
   .site-d .header-bar-sand {
-    --color-text-brand: var(--color-action-hover);
-    --color-action: var(--color-action-hover);
     --color-text-secondary: 99 88 80;
-  }
-}
-
-/* Essai E : sur le sable intermédiaire, le rouille de la charte passe (4,50:1) ; on le garde au lieu du
-   rouille foncé de la D. Marge nulle : à revérifier si le sable ou un filigrane de bandeau s'assombrit. */
-@container page (min-width: 1024px) {
-  .site-e .une-card,
-  .site-e .page-intro,
-  .site-e .header-bar-sand {
-    --color-text-brand: 184 58 38;
-    --color-action: 184 58 38;
   }
 
   /* Le filigrane du bandeau s'efface sous le texte (surtitre, titre, sous-titre) et revient en fondu
-     vers la droite : le surtitre rouille garde ses 4,50:1 sur le sable seul. */
-  .site-e .page-intro > .mix-blend-luminosity {
+     vers la droite : le surtitre rouille garde ses 4,50:1 sur le sable seul (3,8 sur le filigrane). */
+  .site-d .page-intro > .mix-blend-luminosity {
     --intro-text-end: calc(max(80px, (100cqi - 1600px) / 2) + 240px);
     -webkit-mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));
     mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));

@@ -1211,10 +1211,9 @@ export function Prototype() {
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
   /* Essais « lumière » : B (fond crème clair), C (fond blanc), D (presque blanc, sable en accents),
-     E (comme D, sable intermédiaire), même mise en page.
-     /home-b, /espaces/:espace-b, /territoires/:territoire-b, et leurs équivalents en -c, -d, -e. */
-  const homeVariant = (['/home-b', '/home-c', '/home-d', '/home-e'] as const).includes(pathname as '/home-b')
-    ? (pathname.slice(-1) as 'b' | 'c' | 'd' | 'e')
+     même mise en page. /home-b, /espaces/:espace-b, /territoires/:territoire-b, et leurs équivalents en -c, -d. */
+  const homeVariant = (['/home-b', '/home-c', '/home-d'] as const).includes(pathname as '/home-b')
+    ? (pathname.slice(-1) as 'b' | 'c' | 'd')
     : null
   const isHomeB = homeVariant !== null
   /* Essai « lumière » : /espaces/:espace-b et /territoires/:territoire-b, même page que l'originale,
@@ -1258,7 +1257,7 @@ export function Prototype() {
 
   if (isHomeB) {
     content = (
-      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" marks={variant === 'd' ? 'sable' : variant === 'e' ? 'sable-clair' : 'chaud'} />
+      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" marks={variant === 'd' ? 'sable' : 'chaud'} />
     )
   } else if (dossier) {
     content = (
@@ -1357,16 +1356,16 @@ export function Prototype() {
   }
 
   return (
-    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${variant ? ' site-b' : ''}${variant === 'c' ? ' site-c' : ''}${variant === 'd' || variant === 'e' ? ' site-d' : ''}${variant === 'e' ? ' site-e' : ''}`}>
+    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${variant ? ' site-b' : ''}${variant === 'c' ? ' site-c' : ''}${variant === 'd' ? ' site-d' : ''}`}>
       {content}
     </main>
   )
 }
 
-function variantScreenFromPath(pathname: string): { screen: Screen; variant: 'b' | 'c' | 'd' | 'e' } | null {
-  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-(b|c|d|e)$/)
+function variantScreenFromPath(pathname: string): { screen: Screen; variant: 'b' | 'c' | 'd' } | null {
+  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-(b|c|d)$/)
   if (!match) return null
-  const variant = match[3] as 'b' | 'c' | 'd' | 'e'
+  const variant = match[3] as 'b' | 'c' | 'd'
   if (match[1] === 'espaces' && isEspaceKey(match[2])) return { screen: `espace-${match[2]}`, variant }
   if (match[1] === 'territoires' && isTerritoireKey(match[2])) return { screen: `territoire-${match[2]}`, variant }
   return null
