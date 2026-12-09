@@ -1210,20 +1210,23 @@ export function Prototype() {
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
-  const isHomeB = pathname === '/home-b'
+  /* Essais « lumière » : B (fond crème clair) et C (fond blanc), même mise en page.
+     /home-b, /espaces/:espace-b, /territoires/:territoire-b, et leurs équivalents en -c. */
+  const homeVariant = pathname === '/home-b' ? 'b' : pathname === '/home-c' ? 'c' : null
+  const isHomeB = homeVariant !== null
   /* Essai « lumière » : /espaces/:espace-b et /territoires/:territoire-b, même page que l'originale,
      avec l'en-tête, le bandeau et le fond de la home B. */
-  const bScreen = bScreenFromPath(pathname)
-  const screen = screenFromPath(pathname) ?? bScreen
-  const inB = isHomeB || bScreen !== null
+  const variantPage = variantScreenFromPath(pathname)
+  const screen = screenFromPath(pathname) ?? variantPage?.screen ?? null
+  const variant = homeVariant ?? variantPage?.variant ?? null
   const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
   const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
-  /* Dans l'essai B, l'accueil, les Espaces et les Territoires restent en version B. */
+  /* Dans un essai, l'accueil, les Espaces et les Territoires restent dans la même version. */
   function go(next: Screen) {
-    if (inB && next === 'home') return navigate('/home-b')
-    if (inB && (next.startsWith('espace-') || next.startsWith('territoire-'))) {
-      return navigate(`${pathForScreen(next)}-b`)
+    if (variant && next === 'home') return navigate(`/home-${variant}`)
+    if (variant && (next.startsWith('espace-') || next.startsWith('territoire-'))) {
+      return navigate(`${pathForScreen(next)}-${variant}`)
     }
     navigate(pathForScreen(next))
   }
@@ -1351,16 +1354,17 @@ export function Prototype() {
   }
 
   return (
-    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${inB ? ' site-b' : ''}`}>
+    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${variant ? ' site-b' : ''}${variant === 'c' ? ' site-c' : ''}`}>
       {content}
     </main>
   )
 }
 
-function bScreenFromPath(pathname: string): Screen | null {
-  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-b$/)
+function variantScreenFromPath(pathname: string): { screen: Screen; variant: 'b' | 'c' } | null {
+  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-(b|c)$/)
   if (!match) return null
-  if (match[1] === 'espaces' && isEspaceKey(match[2])) return `espace-${match[2]}`
-  if (match[1] === 'territoires' && isTerritoireKey(match[2])) return `territoire-${match[2]}`
+  const variant = match[3] as 'b' | 'c'
+  if (match[1] === 'espaces' && isEspaceKey(match[2])) return { screen: `espace-${match[2]}`, variant }
+  if (match[1] === 'territoires' && isTerritoireKey(match[2])) return { screen: `territoire-${match[2]}`, variant }
   return null
 }

@@ -2217,3 +2217,21 @@ summary,
 .chip-card .type-ui-caption {
   color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
 }
+
+/* ── Essai C (/home-c, /espaces/…-c, /territoires/…-c) : la version B sur fond blanc ─────────
+   Demande du client. Seul le sol passe au blanc ; le crème chaud #f7e9cf devient un accent :
+   « O » des Espaces, cartouche de la Une, en-tête et bandeau des pages internes.
+   Desktop seulement : le mobile garde son crème. */
+@container page (min-width: 1024px) {
+  .site-c {
+    --color-background-warm: 255 255 255;
+  }
+
+  .site-c .home-b {
+    --home-b-ground: rgb(255 255 255);
+  }
+
+  .site-c .une-card {
+    background-color: rgb(var(--site-b-intro));
+  }
+}
