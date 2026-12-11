@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occitanica — revue responsive</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  [hidden] { display: none !important; }
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #e8e2d6;
+    color: #222120;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: inherit; }
+  .chrome {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 32px;
+    padding: 0 16px;
+    background: #161514;
+    color: rgb(244 239 230 / 0.75);
+    font-size: 12px;
+  }
+  .chrome a { text-decoration: none; }
+  .chrome a:hover { color: #f4efe6; }
+  .chrome nav { display: flex; gap: 16px; }
+  .shell {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 360px;
+  }
+  body.notes-closed .shell { grid-template-columns: 200px minmax(0, 1fr); }
+  body.notes-closed aside { display: none; }
+  #pages {
+    overflow: auto;
+    padding: 16px 12px 24px;
+    background: #222120;
+    color: #f4efe6;
+  }
+  #pages p { margin: 16px 0 8px; color: #e2c295; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  #pages p:first-child { margin-top: 0; }
+  #pages button {
+    display: block;
+    width: 100%;
+    margin: 0 0 2px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  #pages button:hover { background: rgb(244 239 230 / 0.08); }
+  #pages button[aria-current="page"] { background: #b83a26; }
+  main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .toolbar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    background: #faf6ee;
+    border-bottom: 1px solid #e8dcc4;
+  }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .toolbar button {
+    padding: 4px 10px;
+    border: 1px solid #e8dcc4;
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .toolbar button[aria-pressed="true"] { background: #222120; border-color: #222120; color: #faf6ee; }
+  .toolbar .spacer { flex: 1; }
+  .zoom { display: flex; align-items: center; gap: 4px; }
+  .zoom input { width: 44px; padding: 2px 4px; border: 1px solid #e8dcc4; border-radius: 4px; font: inherit; text-align: right; }
+  .hint { color: #6e6258; font-size: 12px; }
+  .stage { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 16px; padding: 12px; }
+  .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .pane-label { flex: none; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+  .pane-label label { margin-left: auto; font-weight: 500; color: #6e6258; cursor: pointer; }
+  .pane-label label:hover { color: #222120; }
+  .pane-label input { display: none; }
+  .col { flex: 1; min-height: 0; overflow: auto; background: #d8cfbf; }
+  .shot { position: relative; width: max-content; }
+  .shot img { display: block; }
+  .layer { position: absolute; inset: 0; pointer-events: none; display: none; }
+  body.show-margins #margins, body.show-gaps #gaps { display: block; }
+  .layer span { position: absolute; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; }
+  #margins span { background: rgb(184 58 38 / 0.22); outline: 1px solid rgb(184 58 38 / 0.5); }
+  #gaps span { background: rgb(26 120 160 / 0.25); outline: 1px solid rgb(26 120 160 / 0.6); }
+  .layer b { padding: 0 2px; background: #fff; color: #222120; font: 700 10px/1.2 system-ui, sans-serif; white-space: nowrap; }
+  #dev-empty { display: grid; place-items: center; min-height: 240px; padding: 24px; color: #6e6258; text-align: center; }
+  aside { overflow: auto; padding: 16px 20px 32px; background: #faf6ee; border-left: 1px solid #e8dcc4; font-size: 13px; }
+  aside h1 { margin: 0 0 4px; font-size: 18px; }
+  aside h2 { margin: 20px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #a8341f; }
+  aside ul { margin: 0; padding-left: 18px; }
+  aside li { margin: 2px 0; }
+  aside table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  aside th, aside td { padding: 3px 4px; border-bottom: 1px solid #e8dcc4; text-align: left; vertical-align: top; }
+  aside th { color: #6e6258; font-weight: 600; }
+  aside code { font-size: 11px; }
+  .muted { color: #6e6258; }
+  button:focus-visible, a:focus-visible, label:focus-within { outline: 2px solid #b83a26; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="chrome">
+  <span>Occitanica — revue responsive du prototype</span>
+  <nav>
+    <a href="/">Prototype</a>
+    <a href="/integration">Intégration</a>
+    <a href="/integration/occitanica.css">Feuille CSS</a>
+    <a href="/design-system">Design system</a>
+  </nav>
+</header>
+<div class="shell">
+  <nav id="pages" aria-label="Pages"></nav>
+  <main>
+    <div class="toolbar">
+      <div class="group" id="widths" role="group" aria-label="Largeur"></div>
+      <button type="button" id="margins-toggle" aria-pressed="false">Marges</button>
+      <button type="button" id="gaps-toggle" aria-pressed="false">Écarts</button>
+      <button type="button" id="dev-toggle" aria-pressed="false">Comparer</button>
+      <span class="spacer"></span>
+      <div class="zoom">
+        <button type="button" id="zoom-out" aria-label="Réduire le zoom">−</button>
+        <input id="zoom-input" type="number" min="10" max="200" step="5" aria-label="Zoom en pourcentage"> %
+        <button type="button" id="zoom-in" aria-label="Augmenter le zoom">+</button>
+        <button type="button" id="zoom-fit">Ajuster</button>
+      </div>
+      <button type="button" id="notes-toggle" aria-expanded="true">Notes</button>
+    </div>
+    <div class="stage">
+      <div class="pane">
+        <div class="pane-label" id="label-proto">Prototype</div>
+        <div class="col" id="scroll-proto" tabindex="0" aria-label="Capture du prototype">
+          <div class="shot"><img id="img-proto" alt=""><div class="layer" id="margins"></div><div class="layer" id="gaps"></div></div>
+        </div>
+      </div>
+      <div class="pane" id="pane-dev" hidden>
+        <div class="pane-label"><span id="label-dev">Intégration</span>
+          <label>Déposer une capture<input id="dev-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+        <div class="col" id="scroll-dev" tabindex="0" aria-label="Capture de l’intégration"><img id="img-dev" alt="" hidden><div id="dev-empty">Capture pleine page de l’intégration, à la même largeur.<br>Elle reste sur cet ordinateur : rien n’est envoyé.</div></div>
+      </div>
+    </div>
+  </main>
+  <aside id="note" aria-label="Notes" tabindex="0"></aside>
+</div>
+<script>
+const WIDTHS = ["390", "768", "1024", "1280", "1440", "1920"]
+const GROUPS = [
+  ["Accueil", [["home", "Accueil"]]],
+  ["Espaces", [["espace-musique", "Musiques"], ["espace-fetes", "Culture vivante"], ["espace-langue", "Littérature"], ["espace-portraits", "Figures d’oc"], ["espace-histoires", "Histoires de…"], ["espace-cadre", "Plein cadre"]]],
+  ["Territoires", [["territoire-gascogne", "Territoire 1"], ["territoire-languedoc", "Territoire 2"], ["territoire-pyrenees", "Territoire 3"], ["territoire-provence", "Territoire 4"]]],
+  ["Articles", [["article-boha", "Article (Boha)"], ["article-specimen", "Gabarit article"], ["dossier-larzac", "Dossier"], ["collection-larzac", "Collection éditoriale"], ["article-presentation", "Présentation des collections"]]],
+  ["Collections", [["collections", "Collections"]]],
+  ["Recherche", [["recherche", "Résultats"], ["derniers-articles", "Derniers articles"]]],
+  ["Pied de page", [["mentions-legales", "Mentions légales"], ["partenaires", "Partenaires"]]],
+]
+const LABEL = Object.fromEntries(GROUPS.flatMap(([, list]) => list))
+
+/* Comportements que les mesures ne disent pas. Les chiffres viennent du prototype. */
+const NOTES = {
+  home: `<ul>
+    <li>Paliers : 768, 1024, 1280, 1440. À 768 pile, l’état tablette est déjà actif.</li>
+    <li>À la Une : carrousel. Sous 1024, légende sur l’image (voile noir 60 à 85 %, le blanc garde 5,7:1) et bouton Découvrir. Dès 1024, cartouche couleur de page à cheval sur le bas de l’image, largeur min(560 px, 50 %), titre 28 / 36 sur deux lignes au plus.</li>
+    <li>Les espaces : rail défilant sous 1024 (tuile 288 × 112 sur mobile, 304 de large à 768). Dès 1024 : six colonnes, pictogramme en filigrane de 160 px de haut (184 dès 1280), le nom souligné au survol.</li>
+    <li>Nos territoires : pastilles. Dès 1024, contour 1 px #8a7965 et flèche rouille, fond sable au survol.</li>
+    <li>Qué de nòu ? : une colonne sous 1024, puis grille 3 fr / 2 fr. Vignettes de liste 80 × 88 sur mobile, 16/9 dès 768 (128 px, 160 dès 1024).</li>
+    <li>Rythme vertical desktop, mesuré de texte à texte : 24 entre un titre et son contenu, 48 entre Espaces et Territoires, 64 au changement de nature de contenu, 80 avant Qué de nòu ?. Les paddings de 20 et 28 px compensent l’interligne : les reproduire tels quels.</li>
+  </ul>`,
+  "article-boha": `<ul>
+    <li>Titre et photo d’ouverture : colonne de 960 au plus. Chapô, texte et images du corps : 664 au plus. Les deux sont centrées.</li>
+    <li>Titre 34 px sur mobile, 52 px semi-gras dès 768. Chapô 20 / 30 semi-gras sur mobile, 24 / 34 regular dès 768.</li>
+    <li>Photo d’ouverture en 16/9. Derrière elle, la tête d’article (sable, crème dès 1024) couvre les deux tiers du haut.</li>
+    <li>Image fixée : fond crème, 16 px autour sur mobile, 24 dès 768, 480 px de haut au plus. Diaporama : 3/2, 320 px de haut au plus sur mobile.</li>
+    <li>Tuile À lire aussi / Collection : la moitié de la colonne dès 768.</li>
+  </ul>`,
+  collections: `<ul>
+    <li>Fond #222120, ruban du haut #161514. Gouttière de page.</li>
+    <li>Une : empilée sous 1024, deux colonnes dès 1024 (écart 32, 40 dès 1280).</li>
+    <li>Mosaïques : carrés de 248 px dès 768, fondu de 128 px vers le fond à droite.</li>
+    <li>Fonds : liste repliable sous 768, liste à plat dès 768.</li>
+  </ul>`,
+  recherche: `<ul>
+    <li>Colonne de 664 centrée dès 768. Vignette 80 × 88 sur mobile, 192 × 108 (16/9) dès 768.</li>
+    <li>Liste courte : le bloc au-dessus du pied de page fait au moins la hauteur de la fenêtre. L’espace avant le pied s’étire, avec un plancher de 64 px.</li>
+  </ul>`,
+}
+NOTES["derniers-articles"] = NOTES.recherche
+for (const k of ["article-specimen", "collection-larzac", "article-presentation", "dossier-larzac", "mentions-legales", "partenaires"]) NOTES[k] = NOTES["article-boha"]
+for (const k of Object.keys(LABEL)) if (k.startsWith("espace-") || k.startsWith("territoire-")) NOTES[k] = `<ul>
+    <li>Bandeau : 3:1 sur le téléphone (image courte), image large dès 768. Photo en filigrane, mode luminosité.</li>
+    <li>Dès 1024, en-tête et bandeau passent du sable #e8dcc4 au crème #f7e9cf ; padding du bandeau 48 en haut, 64 en bas.</li>
+    <li>Une d’espace : 16/9 empilée, puis texte à droite sur fond #faf6ee dès 1024 (padding 24 × 32), titre de bloc 34 px.</li>
+    <li>Filtres : pastilles à contour, défilantes sous 768, sur plusieurs lignes dès 768.</li>
+    <li>Rails : cartes 16/9, flèches de défilement.</li>
+  </ul>`
+
+let data = null
+let page = "home"
+let width = "1440"
+let zoom = null
+const $ = (id) => document.getElementById(id)
+const imgProto = $("img-proto"), imgDev = $("img-dev")
+const devImages = {}
+
+$("pages").innerHTML = GROUPS.map(([g, list]) => `<p>${g}</p>` + list.map(([id, label]) => `<button type="button" data-page="${id}">${label}</button>`).join("")).join("")
+$("widths").innerHTML = WIDTHS.map((w) => `<button type="button" data-width="${w}" aria-pressed="false">${w}</button>`).join("")
+
+function readHash() {
+  const [w, ...rest] = location.hash.slice(1).split("-")
+  const p = rest.join("-")
+  if (WIDTHS.includes(w) && LABEL[p]) { width = w; page = p }
+}
+
+function scale() {
+  if (zoom != null) return zoom / 100
+  const stage = document.querySelector(".stage")
+  const panes = $("pane-dev").hidden ? 1 : 2
+  const avail = (stage.clientWidth - 24 - 16 * (panes - 1)) / panes - 12
+  return Math.min(1, avail / Number(width))
+}
+
+function fit() {
+  const k = scale()
+  const w = Math.round(Number(width) * k)
+  imgProto.style.width = w + "px"
+  if (!imgDev.hidden) imgDev.style.width = w + "px"
+  if (document.activeElement !== $("zoom-input")) $("zoom-input").value = Math.round(k * 100)
+}
+
+function regions(list, nw, nh) {
+  return list.map((r) => `<span style="left:${(r.x / nw) * 100}%;top:${(r.y / nh) * 100}%;width:${(r.w / nw) * 100}%;height:${(r.h / nh) * 100}%">${r.label >= 12 ? `<b>${r.label}</b>` : ""}</span>`).join("")
+}
+
+function renderLayers() {
+  const m = data && data[width] && data[width][page]
+  const nw = Number(width), nh = m ? m.height : 1
+  $("margins").innerHTML = m ? regions(m.margins, nw, nh) : ""
+  $("gaps").innerHTML = m ? regions(m.gaps, nw, nh) : ""
+}
+
+function uniq(list, key) { const seen = new Set(); return list.filter((x) => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true }) }
+
+function renderNotes() {
+  const m = data && data[width] && data[width][page]
+  let html = `<h1>${LABEL[page]} · ${width} px</h1>`
+  if (m && m.grid) html += `<p class="muted">Gouttière ${m.grid.gutter} px · colonne ${m.grid.column} px · en-tête ${m.grid.header} px</p>`
+  html += NOTES[page] ? `<h2>Comportements</h2>${NOTES[page]}` : ""
+  if (m) {
+    const blocks = uniq(m.blocks.filter((b) => b.pad.t || b.pad.r || b.pad.b || b.pad.l || b.rowGap || b.columnGap), (b) => b.label + JSON.stringify(b.pad) + b.rowGap + b.columnGap).slice(0, 40)
+    html += `<h2>Blocs</h2><table><tr><th>Bloc</th><th>Padding (h d b g)</th><th>Écart</th></tr>` +
+      blocks.map((b) => {
+        const gap = b.display.includes("flex") || b.display.includes("grid") ? (b.rowGap === b.columnGap ? `${b.rowGap}` : `${b.rowGap} / ${b.columnGap}`) : "—"
+        return `<tr><td><code>${b.label.replace(/</g, "&lt;")}</code>${b.cols && b.cols > 1 ? ` · ${b.cols} colonnes` : ""}</td><td>${b.pad.t} ${b.pad.r} ${b.pad.b} ${b.pad.l}</td><td>${gap}</td></tr>`
+      }).join("") + `</table>`
+    const types = [...m.type].sort((a, b) => b.size - a.size)
+    html += `<h2>Typographie</h2><table><tr><th>Rôle</th><th>Taille</th><th>Interligne</th><th>Graisse</th><th>Police</th></tr>` +
+      types.map((t) => `<tr><td><code>${t.role}</code>${t.upper ? " · CAPS" : ""}${t.italic ? " · ital." : ""}${t.tracking !== "normal" ? ` · approche ${t.tracking}` : ""}</td><td>${t.size} px<br><span class="muted">${t.rem} rem</span></td><td>${t.lineHeight}${t.lineHeight === "normal" ? "" : " px"}</td><td>${t.weight}</td><td>${t.family.replace("Bricolage Grotesque", "Bricolage").replace("Source Serif 4", "Source Serif")}</td></tr>`).join("") + `</table>`
+  }
+  html += `<p class="muted" style="margin-top:16px">Mesures relevées sur le prototype, à cette largeur. Calques : rouge = marges intérieures, bleu = écarts entre éléments.</p>`
+  $("note").innerHTML = html
+}
+
+function show() {
+  history.replaceState(null, "", `#${width}-${page}`)
+  for (const b of $("pages").querySelectorAll("button")) {
+    if (b.dataset.page === page) b.setAttribute("aria-current", "page")
+    else b.removeAttribute("aria-current")
+  }
+  for (const b of $("widths").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.width === width))
+  $("label-proto").textContent = `Prototype · ${width} px`
+  $("label-dev").textContent = `Intégration · ${width} px`
+  imgProto.onload = () => { fit(); renderLayers() }
+  imgProto.src = `proto/${width}/${page}.jpg?v=1`
+  imgProto.alt = `Prototype, ${LABEL[page]}, ${width} px`
+  const dev = devImages[`${width}/${page}`]
+  imgDev.hidden = !dev; $("dev-empty").hidden = !!dev
+  if (dev) { imgDev.src = dev; imgDev.alt = `Intégration, ${LABEL[page]}, ${width} px` }
+  $("scroll-proto").scrollTop = 0; $("scroll-dev").scrollTop = 0
+  renderNotes()
+}
+
+$("pages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; show() } })
+$("widths").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { width = b.dataset.width; show() } })
+function toggle(id, cls) { const on = document.body.classList.toggle(cls); $(id).setAttribute("aria-pressed", String(on)) }
+$("margins-toggle").addEventListener("click", () => toggle("margins-toggle", "show-margins"))
+$("gaps-toggle").addEventListener("click", () => toggle("gaps-toggle", "show-gaps"))
+$("dev-toggle").addEventListener("click", () => { const on = $("pane-dev").hidden; $("pane-dev").hidden = !on; $("dev-toggle").setAttribute("aria-pressed", String(on)); fit() })
+$("notes-toggle").addEventListener("click", () => { const closed = document.body.classList.toggle("notes-closed"); $("notes-toggle").setAttribute("aria-expanded", String(!closed)); fit() })
+$("zoom-in").addEventListener("click", () => { zoom = Math.min(200, Math.round(scale() * 100) + 5); fit() })
+$("zoom-out").addEventListener("click", () => { zoom = Math.max(10, Math.round(scale() * 100) - 5); fit() })
+$("zoom-fit").addEventListener("click", () => { zoom = null; fit() })
+$("zoom-input").addEventListener("change", (e) => { const v = Number(e.target.value); if (v) { zoom = Math.min(200, Math.max(10, v)); fit() } })
+$("dev-file").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0]; if (!file) return
+  devImages[`${width}/${page}`] = URL.createObjectURL(file); e.target.value = ""; show()
+})
+// Défilement synchronisé des deux volets.
+let syncing = false
+for (const [a, b] of [["scroll-proto", "scroll-dev"], ["scroll-dev", "scroll-proto"]]) $(a).addEventListener("scroll", () => { if (syncing) return; syncing = true; $(b).scrollTop = $(a).scrollTop; requestAnimationFrame(() => { syncing = false }) })
+addEventListener("resize", fit)
+addEventListener("hashchange", () => { readHash(); show() })
+
+readHash()
+fetch("mesures.json").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
+show()
+</script>
+</body>
+</html>

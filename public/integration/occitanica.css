@@ -1,97 +1,176 @@
-/* Occitanica — charte mobile pour le thème Gallica marque blanche.
-   Déposer ce fichier et le dossier fonts/ ensemble : les chemins sont relatifs.
-   Poser la classe sur le bloc. Ne pas reprendre les classes du prototype
-   (px-4, gap-6, bg-action) : elles n'existent pas dans Drupal.
-   Écrans encore en wireframe : hors de cette feuille.
-   Desktop : voir la fin du fichier. Ne rien y inventer. */
+/* ==========================================================================
+   OCCITANICA — charte d'intégration (thème Drupal, même famille que le site parent)
+   Version 2 · décembre 2026 · mobile validé + desktop « lumière »
+   --------------------------------------------------------------------------
+   Mode d'emploi
+   - Déposer ce fichier et le dossier fonts/ ensemble : les chemins sont relatifs.
+   - Poser les classes sur les blocs Twig. Les classes du prototype (px-4, gap-6,
+     bg-action, home-*, site-b…) sont internes : elles n'existent pas ici.
+   - Mobile d'abord. Les paliers sont des media queries sur la fenêtre :
+       768 px (tablette) · 1024 px (desktop) · 1280 px (colonne pleine)
+       1440 px (grille large) · rien de plus à 1920.
+     À 768 px pile, l'état tablette est déjà actif (min-width).
+   - Unités : espacements et dimensions en px ; tailles de texte en rem
+     (1 rem = 16 px, la valeur en px est en commentaire) ; interlignes en px,
+     ou sans unité quand le prototype dit 1.2.
+   - Les chiffres de chaque page, à chaque palier (marges, écarts, colonnes,
+     rôles typographiques), sont dans l'outil de revue : /revue/
+   - Écrans encore en wireframe (menu /menu, espace « Scène », page
+     /collections/:slug générique) : hors de cette feuille.
+   ========================================================================== */
 
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fonts/BricolageGrotesque.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-}
 
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/SourceSerif4.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* --------------------------------------------------------------------------
+   1. Polices — graisses fixes, une coupe par taille optique
+   Bricolage Grotesque 14pt : interface jusqu'à 22 px.
+   Bricolage Grotesque 36pt : titres de 24 px et plus.
+   Source Serif 4 13pt : textes de 13 et 14 px.
+   Source Serif 4 18pt : lecture (18 et 20 px), romain et italique.
+   Source Serif 4 24pt : chapô large (24 px).
+   Source Serif 4 30pt : citations (30 px) et guillemet (96 px).
+   Licence SIL Open Font License : fonts/OFL-*.txt
+   -------------------------------------------------------------------------- */
+
+@font-face { font-family: "Bricolage Grotesque 14pt"; src: url("fonts/BricolageGrotesque-14pt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 14pt"; src: url("fonts/BricolageGrotesque-14pt-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 14pt"; src: url("fonts/BricolageGrotesque-14pt-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 14pt"; src: url("fonts/BricolageGrotesque-14pt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 36pt"; src: url("fonts/BricolageGrotesque-36pt-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 36pt"; src: url("fonts/BricolageGrotesque-36pt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque 36pt"; src: url("fonts/BricolageGrotesque-36pt-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 13pt"; src: url("fonts/SourceSerif4-13pt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 18pt"; src: url("fonts/SourceSerif4-18pt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 18pt"; src: url("fonts/SourceSerif4-18pt-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Serif 4 18pt"; src: url("fonts/SourceSerif4-18pt-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 18pt"; src: url("fonts/SourceSerif4-18pt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 24pt"; src: url("fonts/SourceSerif4-24pt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 30pt"; src: url("fonts/SourceSerif4-30pt-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4 30pt"; src: url("fonts/SourceSerif4-30pt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+
+/* --------------------------------------------------------------------------
+   2. Jetons
+   -------------------------------------------------------------------------- */
 
 :root {
-  --font-ui: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-reading: "Source Serif 4", Georgia, serif;
+  /* Familles */
+  --font-ui: "Bricolage Grotesque 14pt", ui-sans-serif, system-ui, sans-serif;
+  --font-ui-display: "Bricolage Grotesque 36pt", ui-sans-serif, system-ui, sans-serif;
+  --font-reading-small: "Source Serif 4 13pt", Georgia, serif;
+  --font-reading: "Source Serif 4 18pt", Georgia, serif;
+  --font-reading-display: "Source Serif 4 24pt", Georgia, serif;
+  --font-reading-quote: "Source Serif 4 30pt", Georgia, serif;
 
-  --color-paper: #ffffff;
-  --color-paper-warm: #f4efe6;
-  --color-paper-subtle: #faf6ee;
-  --color-sand: #e8dcc4;
-  --color-sand-strong: #e2c295;
-  --color-clay: #d49b85;
+  /* Couleurs. Même teinte, rôles distincts : ne pas les fusionner. */
+  --color-paper: #ffffff;           /* corps d'article */
+  --color-paper-warm: #f4efe6;      /* fond de page, mobile et tablette */
+  --color-paper-subtle: #faf6ee;    /* fond de page dès 1024 */
+  --color-cream: #f7e9cf;           /* en-têtes et bandeaux dès 1024 (crème des « O ») */
+  --color-sand: #e8dcc4;            /* en-têtes et bandeaux sous 1024, filets */
+  --color-sand-strong: #e2c295;     /* accent sable, pastilles */
+  --color-clay: #d49b85;            /* accent argile, pictogrammes du pied de page */
   --color-selection: #f4e2d9;
-  --color-ink: #222120;
-  --color-ink-soft: #6e6258;
+  --color-ink: #222120;             /* texte, fond Collections */
+  --color-ink-soft: #6e6258;        /* texte secondaire */
+  --color-brand: #b83a26;           /* texte de marque (rouille) */
+  --color-brand-on-sand: #a8341f;   /* rouille posé sur le sable #e8dcc4 : 4,9:1 */
+  --color-ink-soft-on-sand: #635850;/* gris secondaire sur le sable : 5,1:1 */
   --color-action: #b83a26;
   --color-action-hover: #96301f;
   --color-action-pressed: #782719;
   --color-footer: #782719;
-  --color-border-strong: #8a7965;
+  --color-border-strong: #8a7965;   /* contour des contrôles, 3:1 au moins */
   --color-border-on-dark: #302e2b;
   --color-collections-deep: #161514;
+  --color-focus: #b83a26;
 
-  /* Même teinte, rôles distincts. Ne pas les fusionner dans le thème. */
-  --color-brand: var(--color-action);
-  --color-focus: var(--color-action);
-
+  /* Espacements : grille de 8, demi-pas de 4 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
+  --space-5: 20px;   /* seulement pour compenser un interligne (voir 7) */
   --space-6: 24px;
-  --space-7: 28px;
+  --space-7: 28px;   /* idem */
   --space-8: 32px;
-  --space-9: 36px;
   --space-10: 40px;
-  --space-11: 44px;
+  --space-11: 44px;  /* cible tactile */
   --space-12: 48px;
   --space-16: 64px;
+  --space-20: 80px;
 
-  --gutter-page: var(--space-4);
-  --gutter-prose: var(--space-6);
-  --size-touch: var(--space-11);
+  /* Grille */
+  --gutter-page: 16px;        /* 24 dès 768, 40 dès 1024, centrée dès 1280, 80 dès 1440 */
+  --gutter-prose: 24px;       /* textes longs sur mobile */
+  --column-max: 1280px;       /* jusqu'à 1439 */
+  --column-max-wide: 1600px;  /* dès 1440 */
+  --column-opener: 960px;     /* titre et photo d'article */
+  --column-measure: 664px;    /* texte d'article, résultats, recherche */
+
+  /* Mesures de pièces. Ne pas les réutiliser comme marges. */
+  --size-header: 88px;        /* 112 dès 1024 */
+  --size-header-compact: 64px;/* barre au retour du défilement */
+  --size-touch: 44px;
+  --size-control: 48px;       /* disques recherche et menu */
+  --size-footer-disc: 36px;
+  --size-logo-w: 66px;
+  --size-mark-w: 50.58px;     /* pictogramme d'espace, tuile mobile */
+  --size-mark-h: 62.72px;
+  --inset-legend: 17px;       /* légende : 1 px de filet + 17 */
+  --size-quote-mark-w: 50px;
+  --size-quote-mark-h: 39px;
+
+  --radius-control: 4px;
+  --radius-pill: 999px;
   --motion-hover: 200ms;
   --underline-offset: 3px;
   --underline-thickness: 1px;
   --underline-inline: 1.5px;
-
-  /* Mesures d'une pièce. Ne pas les réutiliser comme marges. */
-  --size-header: 88px;
-  --size-mark-w: 50.58px;
-  --size-mark-h: 62.72px;
-  --inset-legend: 17px;
-  --offset-collections-mark: 11px;
-  --size-filet: 14.833px;
-  --size-filet-line: 4px;
-  --size-logo-w: 66px;
-  --size-logo-compact-w: 50px;
-  --size-quote-mark-w: 50px;
-  --size-quote-mark-h: 39px;
-  --size-collections-mark: 28px;
-  --size-icon-search: 26px;
-  --size-icon-collections: 14px;
-
-  --font-size-display: 40px;
-  --font-size-title: 40px;
-  --font-size-article-title: 34px;
-  --font-size-result: 24px;
 }
 
-/* Marges. page = accueil, espace, territoire, collections.
-   prose = article, menu, recherche d'articles. Les deux coexistent. */
+@media (min-width: 768px) {
+  :root { --gutter-page: 24px; }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter-page: 40px;
+    --size-header: 112px;
+    --color-paper-warm: var(--color-paper-subtle); /* le fond s'éclaircit d'un cran */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root { --gutter-page: max(40px, calc((100vw - var(--column-max)) / 2)); }
+}
+
+@media (min-width: 1440px) {
+  :root { --gutter-page: max(80px, calc((100vw - var(--column-max-wide)) / 2)); }
+}
+/* Remarque : 100vw compte la barre de défilement. Si elle déborde,
+   remplacer par 100% sur un bloc pleine largeur. */
+
+
+/* --------------------------------------------------------------------------
+   3. Base
+   -------------------------------------------------------------------------- */
+
+.occ-site {
+  font-family: var(--font-ui);
+  font-synthesis: none; /* pas de faux gras ni de faux italique */
+  color: var(--color-ink);
+  background: var(--color-paper-warm);
+}
+
+.occ-site a[href],
+.occ-site button:not(:disabled),
+.occ-site summary,
+.occ-site [role="button"] {
+  cursor: pointer;
+}
+
+/* Marges de page. page = accueil, espace, territoire, collections, en-tête, pied.
+   prose = textes longs sur mobile. Les deux coexistent. */
 .occ-gutter-page {
   padding-left: var(--gutter-page);
   padding-right: var(--gutter-page);
@@ -102,436 +181,30 @@
   padding-right: var(--gutter-prose);
 }
 
-/* Typographie. La couleur se pose à part. */
-.type-display {
-  font-family: var(--font-ui);
-  font-size: var(--font-size-display);
-  font-weight: 800;
-  line-height: 1.2;
+@media (min-width: 768px) {
+  .occ-gutter-prose { padding-left: var(--gutter-page); padding-right: var(--gutter-page); }
 }
 
-.type-title {
-  font-family: var(--font-ui);
-  font-size: var(--font-size-title);
-  font-weight: 700;
-  line-height: 1.2;
+/* Colonnes d'article, centrées. */
+.occ-col-opener {
+  width: min(100%, var(--column-opener));
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.type-article-title {
-  font-family: var(--font-ui);
-  font-size: var(--font-size-article-title);
-  font-weight: 700;
-  line-height: 1.2;
+.occ-col-measure {
+  width: min(100%, var(--column-measure));
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.type-result {
-  font-family: var(--font-ui);
-  font-size: var(--font-size-result);
-  font-weight: 700;
-  line-height: 1.2;
-}
+/* Focus : 2 px rouille, décalé de 2 px. Variantes pour les fonds sombres. */
+.occ-focus:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.occ-focus-inset:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.occ-focus-sand:focus-visible { outline: 2px solid var(--color-sand-strong); outline-offset: 2px; }
+.occ-focus-warm:focus-visible { outline: 2px solid var(--color-paper-warm); outline-offset: 2px; }
 
-.type-heading {
-  font-family: var(--font-ui);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-.type-menu-item {
-  font-family: var(--font-ui);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 24px;
-}
-
-.type-menu-item-quiet {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-}
-
-.type-card-title {
-  font-family: var(--font-ui);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 28px;
-}
-
-.type-card-title-compact {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.type-tile-title {
-  font-family: var(--font-ui);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 1px;
-}
-
-.type-reading {
-  font-family: var(--font-reading);
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 30px;
-}
-
-.type-editorial-intro {
-  font-family: var(--font-reading);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 30px;
-}
-
-.type-pull-quote {
-  font-family: var(--font-reading);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 34px;
-  letter-spacing: -0.01em;
-}
-
-.type-editorial-quote-mark {
-  font-family: var(--font-reading);
-  font-size: 96px;
-  font-weight: 700;
-  line-height: 72px;
-}
-
-.type-editorial-lead {
-  font-family: var(--font-reading);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 22px;
-}
-
-.type-editorial-secondary {
-  font-family: var(--font-reading);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-}
-
-.type-ui-action {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.type-ui-label {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 18px;
-}
-
-.type-ui-category {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.type-ui-caption {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.type-ui-credit {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.type-ui-lang-active {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 18px;
-}
-
-.type-ui-lang-inactive {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-}
-
-.type-footer-kicker {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.type-footer-title {
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-}
-
-.type-footer-link {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-}
-
-.type-footer-link-quiet {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 20px;
-  text-decoration-line: underline;
-}
-
-.type-footer-credit {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 20px;
-}
-
-.type-field {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-}
-
-a[href],
-button:not(:disabled),
-summary,
-[role="button"] {
-  cursor: pointer;
-}
-
-.occ-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--size-header);
-  padding-left: var(--gutter-page);
-  padding-right: var(--gutter-page);
-  background: var(--color-paper-warm);
-  color: var(--color-ink);
-}
-
-.occ-button {
-  display: inline-flex;
-  align-items: center;
-  height: var(--size-touch);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: 0;
-  background: var(--color-action);
-  color: var(--color-paper);
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.occ-field {
-  display: flex;
-  align-items: center;
-  height: var(--space-12);
-  overflow: hidden;
-  border: 1px solid var(--color-sand);
-  border-radius: 999px;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.occ-field input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  padding-left: var(--space-4);
-  color: var(--color-ink);
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  outline: none;
-}
-
-.occ-field input::placeholder {
-  color: var(--color-ink-soft);
-}
-
-.occ-field button {
-  width: var(--space-12);
-  height: 100%;
-  border: 0;
-  background: transparent;
-}
-
-.occ-field:focus-within {
-  border-color: var(--color-focus);
-  color: var(--color-focus);
-}
-
-/* Pastille de filtre et tag d'article. */
-.occ-chip {
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  border-radius: 999px;
-  background: var(--color-sand-strong);
-  color: var(--color-ink);
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 18px;
-  cursor: pointer;
-}
-
-/* Territoires de l'accueil seulement. */
-.occ-chip-territoire {
-  padding: var(--space-2) var(--space-4);
-}
-
-.occ-chip[aria-pressed="true"] {
-  background: var(--color-action);
-  color: var(--color-paper);
-}
-
-.occ-chip-line {
-  border: 1px solid var(--color-sand);
-  background: transparent;
-}
-
-.occ-space-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  width: 288px;
-  height: 112px;
-  padding: var(--space-4) var(--space-3);
-  background: var(--color-sand);
-  text-align: left;
-}
-
-/* Deux images dans .occ-mark. La seconde (.occ-mark-hover) est le même visuel,
-   avec le O en terracotta. Elle apparaît en fondu. Le fond de la tuile ne change pas. */
-.occ-mark {
-  position: relative;
-  width: var(--size-mark-w);
-  height: var(--size-mark-h);
-  flex-shrink: 0;
-}
-
-.occ-mark img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.occ-mark-hover {
-  opacity: 0;
-  transition: opacity 400ms ease-in-out;
-}
-
-.occ-article-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--gutter-prose);
-  background: var(--color-sand);
-}
-
-.occ-search-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--gutter-prose);
-  background: var(--color-sand);
-}
-
-.occ-article-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-  padding: var(--space-10) var(--gutter-prose);
-}
-
-.occ-chapter {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.occ-legend {
-  padding-left: var(--inset-legend);
-}
-
-.occ-result {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
-}
-
-.occ-result img {
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
-  object-fit: cover;
-}
-
-.occ-documents {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--size-touch);
-  color: var(--color-ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  text-decoration: none;
-}
-
-.occ-documents-mark {
-  display: grid;
-  place-items: center;
-  width: var(--size-collections-mark);
-  height: var(--size-collections-mark);
-  background: var(--color-action);
-  color: var(--color-paper-warm);
-}
-
-.occ-footer {
-  padding: var(--space-6) var(--gutter-page) 0;
-  background: var(--color-footer);
-  color: var(--color-paper-warm);
-}
-
-/* À la Une : toute la carte est le lien. Le titre ne se souligne pas.
-   Seul le libellé Découvrir prend .occ-button et s'assombrit. */
-
+/* Liens. Titre de carte : le trait est là, invisible, et prend la couleur au survol. */
 .hit-title {
   text-decoration-line: underline;
   text-decoration-thickness: var(--underline-thickness);
@@ -544,58 +217,505 @@ summary,
   text-underline-offset: var(--underline-offset);
 }
 
-.occ-button,
-.occ-chip {
+@media (hover: hover) {
+  .hit .hit-title { transition: text-decoration-color var(--motion-hover) ease; }
+  .hit:hover .hit-title { text-decoration-color: currentColor; }
+}
+
+/* Texte sur le sable #e8dcc4 (bandeaux, en-têtes, tuiles sous 1024) :
+   rouille et gris un cran plus profonds. Le rouille de la charte n'y fait que 4,2:1. */
+.occ-on-sand {
+  --color-brand: var(--color-brand-on-sand);
+  --color-ink-soft: var(--color-ink-soft-on-sand);
+}
+
+/* Dès 1024, en-têtes et bandeaux passent au crème : le rouille de la charte revient. */
+@media (min-width: 1024px) {
+  .occ-header-sand.occ-on-sand,
+  .occ-intro.occ-on-sand {
+    --color-brand: #b83a26;
+    --color-ink-soft: #6e6258;
+  }
+}
+
+.occ-text-brand { color: var(--color-brand); }
+.occ-text-soft { color: var(--color-ink-soft); }
+
+
+/* --------------------------------------------------------------------------
+   4. Rôles typographiques. La couleur se pose à part.
+   Mêmes noms que dans le prototype (inspecter un texte : sa classe type-*).
+   -------------------------------------------------------------------------- */
+
+.type-display        { font-family: var(--font-ui-display); font-size: 2.5rem;    /* 40 */ font-weight: 800; line-height: 1.2; }
+.type-title          { font-family: var(--font-ui-display); font-size: 2.5rem;    /* 40 */ font-weight: 700; line-height: 1.2; }
+.type-article-title  { font-family: var(--font-ui-display); font-size: 2.125rem;  /* 34 */ font-weight: 700; line-height: 1.2; }
+.type-result         { font-family: var(--font-ui-display); font-size: 1.5rem;    /* 24 */ font-weight: 700; line-height: 1.2; }
+.type-heading        { font-family: var(--font-ui);         font-size: 1.25rem;   /* 20 */ font-weight: 700; line-height: 24px; }
+.type-menu-item      { font-family: var(--font-ui);         font-size: 1.25rem;   /* 20 */ font-weight: 500; line-height: 24px; }
+.type-menu-item-quiet{ font-family: var(--font-ui);         font-size: 1rem;      /* 16 */ font-weight: 400; line-height: 24px; }
+.type-card-title     { font-family: var(--font-ui);         font-size: 1.125rem;  /* 18 */ font-weight: 700; line-height: 28px; }
+.type-card-title-compact { font-family: var(--font-ui);     font-size: 1rem;      /* 16 */ font-weight: 600; line-height: 24px; }
+.type-tile-title     { font-family: var(--font-ui);         font-size: 1.375rem;  /* 22 */ font-weight: 700; line-height: 1; letter-spacing: 1px; }
+.type-reading        { font-family: var(--font-reading);    font-size: 1.125rem;  /* 18 */ font-weight: 400; line-height: 30px; }
+.type-editorial-intro{ font-family: var(--font-reading);    font-size: 1.25rem;   /* 20 */ font-weight: 600; line-height: 30px; }
+.type-pull-quote     { font-family: var(--font-reading-quote); font-size: 1.875rem; /* 30 */ font-weight: 600; line-height: 34px; letter-spacing: -0.01em; }
+.type-editorial-quote-mark { font-family: var(--font-reading-quote); font-size: 6rem; /* 96 */ font-weight: 700; line-height: 72px; }
+.type-editorial-lead { font-family: var(--font-reading-small); font-size: 0.875rem; /* 14 */ font-weight: 400; line-height: 22px; }
+.type-editorial-secondary { font-family: var(--font-reading-small); font-size: 0.8125rem; /* 13 */ font-weight: 400; line-height: 20px; }
+.type-ui-action      { font-family: var(--font-ui); font-size: 0.8125rem; /* 13 */ font-weight: 700; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.type-ui-action-secondary { font-family: var(--font-ui); font-size: 1rem; /* 16 */ font-weight: 700; line-height: 18px; }
+.type-ui-label       { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 600; line-height: 18px; }
+.type-ui-category    { font-family: var(--font-ui); font-size: 0.6875rem; /* 11 */ font-weight: 600; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.type-ui-caption     { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 400; line-height: 16px; }
+.type-ui-credit      { font-family: var(--font-ui); font-size: 0.625rem;  /* 10 */ font-weight: 400; line-height: 16px; }
+.type-ui-lang-active { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 700; line-height: 18px; }
+.type-ui-lang-inactive { font-family: var(--font-ui); font-size: 0.75rem; /* 12 */ font-weight: 500; line-height: 18px; }
+.type-footer-kicker  { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 700; line-height: 18px; letter-spacing: 1.5px; text-transform: uppercase; }
+.type-footer-title   { font-family: var(--font-ui); font-size: 0.875rem;  /* 14 */ font-weight: 600; line-height: 20px; }
+.type-footer-link    { font-family: var(--font-ui); font-size: 0.8125rem; /* 13 */ font-weight: 400; line-height: 20px; }
+.type-footer-link-quiet { font-family: var(--font-ui); font-size: 0.75rem; /* 12 */ font-weight: 400; line-height: 20px; text-decoration-line: underline; }
+.type-footer-credit  { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 400; line-height: 20px; }
+.type-field          { font-family: var(--font-ui); font-size: 1rem;      /* 16 */ font-weight: 400; line-height: 24px; }
+
+/* Vers : Source Serif italique, bloc centré, filets de la largeur du texte. */
+.type-verse { font-family: var(--font-reading); font-size: 1.125rem; /* 18 */ font-style: italic; font-weight: 400; line-height: 30px; }
+
+/* Titres de navigation de l'accueil et titre de Une (desktop). */
+.occ-nav-title { /* hérite de type-heading sous 1024 */ }
+.occ-une-title { font-family: var(--font-ui-display); font-size: 1.75rem; /* 28 */ font-weight: 600; line-height: 36px; }
+
+@media (min-width: 768px) {
+  /* Titres de bloc de l'accueil (Qué de nòu ?, Collections !) : 36. À la Une reste à 40. */
+  .occ-home-block-title { font-size: 2.25rem; /* 36 */ }
+  /* Titre d'article : 52 semi-gras. Le téléphone garde 34 gras. */
+  .type-article-title { font-size: 3.25rem; /* 52 */ font-weight: 600; }
+  /* Chapô : 24 / 34 regular, coupe 24pt. Le téléphone garde 20 / 30 semi-gras. */
+  .type-editorial-intro { font-family: var(--font-reading-display); font-size: 1.5rem; /* 24 */ font-weight: 400; line-height: 34px; }
+}
+
+@media (min-width: 1024px) {
+  /* Titre « À la une » d'un espace et de Collections. */
+  .occ-block-title-lg { font-family: var(--font-ui-display); font-size: 2.125rem; /* 34 */ line-height: 1.2; }
+  /* Les espaces, Nos territoires (accueil). */
+  .occ-nav-title { font-family: var(--font-ui-display); font-size: 1.75rem; /* 28 */ line-height: 36px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. En-tête
+   -------------------------------------------------------------------------- */
+
+.occ-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-header);
+  padding: 12px var(--gutter-page);
+  background: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
+.occ-header-sand { background: var(--color-sand); }       /* espace, territoire, article, dossier */
+.occ-header-dark { background: var(--color-collections-deep); color: var(--color-sand-strong); } /* Collections */
+
+/* Barre compacte, au retour du défilement vers le haut : 64 px, filet en bas, menus centrés. */
+.occ-header-compact {
+  height: var(--size-header-compact);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-sand);
+}
+
+.occ-header-brand { display: flex; align-items: flex-end; gap: 32px; min-width: 0; }
+
+/* Logo : signe et nom empilés sur mobile (66 × 64). */
+.occ-logo { position: relative; display: block; width: var(--size-logo-w); height: 64px; }
+.occ-logo-mark { position: absolute; top: 0; left: 0; width: 100%; height: 48px; object-fit: contain; }
+.occ-logo-word { position: absolute; bottom: 0; left: 2%; width: 95%; height: auto; }
+
+/* Navigation : cachée sur mobile (bouton menu). */
+.occ-header-nav { display: none; align-items: center; gap: 24px; }
+.occ-header-nav-link {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 1rem; /* 16 */
+  font-weight: 500;
+  line-height: 16px; /* posé sur la ligne de base du nom du logo */
+  transform: translateY(3px);
+}
+.occ-header-nav-link[aria-current="page"],
+.occ-header-nav-link[aria-current="true"],
+.occ-header-nav-link[aria-expanded="true"] .occ-chevron { color: var(--color-brand); }
+.occ-header-dark .occ-header-nav-link[aria-current] { color: var(--color-paper-warm); }
+
+/* Chevron : carré de 8 px, filet 2 px, tourné. */
+.occ-chevron { box-sizing: border-box; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2.5px) rotate(45deg); margin-bottom: 4px; }
+.occ-chevron.is-open { transform: translateY(2.5px) rotate(225deg); }
+
+/* Bandeau Espaces / Territoires sous l'en-tête : filets 1 px, liens à 24 px d'écart. */
+.occ-header-band { border-top: 1px solid var(--color-sand); border-bottom: 1px solid var(--color-sand); padding: 16px var(--gutter-page); }
+.occ-header-band ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.occ-header-sand .occ-header-band { border-color: var(--color-border-strong); }
+
+/* Contrôles ronds : recherche, menu. 48 px, contour 1 px. */
+.occ-header-tools { display: flex; align-items: center; gap: 8px; }
+.occ-control {
+  display: grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
   transition: background-color var(--motion-hover) ease;
 }
-
+.occ-header-sand .occ-control { border-color: var(--color-border-strong); }
+.occ-header-dark .occ-control { border-color: var(--color-sand-strong); }
 @media (hover: hover) {
-  .hit:hover .hit-title {
-    text-decoration-color: currentColor;
-    transition: text-decoration-color var(--motion-hover) ease;
-  }
-
-  .occ-button:hover,
-  .hit:hover .occ-button,
-  .occ-chip[aria-pressed="true"]:hover {
-    background: var(--color-action-hover);
-  }
-
-  .occ-chip:hover {
-    background: color-mix(in srgb, var(--color-ink) 14%, var(--color-sand-strong));
-  }
-
-  .occ-space-card:hover .occ-mark-hover,
-  .occ-space-card:focus-visible .occ-mark-hover {
-    opacity: 1;
-  }
-
-  .occ-chip-line:hover {
-    background: var(--color-sand-strong);
-  }
+  .occ-control:hover { background: var(--color-sand); }
+  .occ-header-sand .occ-control:hover { background: color-mix(in srgb, #8a7965 17%, #e8dcc4); }
 }
 
-.occ-button:active,
-.hit:active .occ-button {
-  background: var(--color-action-pressed);
+@media (min-width: 768px) {
+  .occ-header-nav { display: flex; }
+  .occ-menu-button { display: none; }
+  /* Logo en ligne : signe 66 × 48, nom à droite calé sur sa base (un tiers du signe). */
+  .occ-logo { display: flex; align-items: flex-end; gap: 8px; width: auto; height: 48px; }
+  .occ-logo-mark, .occ-logo-word { position: static; }
+  .occ-logo-mark { width: var(--size-logo-w); height: 48px; }
+  .occ-logo-word { width: auto; height: 16px; }
 }
 
-.occ-focus:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+@media (min-width: 1024px) {
+  .occ-header-sand { background: var(--color-cream); }
+  /* Logo : signe de 56, nom à la moitié (28). */
+  .occ-logo { height: 56px; }
+  .occ-logo-mark { width: 77px; height: 56px; }
+  .occ-logo-word { height: 28px; }
 }
 
-.occ-focus-inset:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
+@media (min-width: 1280px) {
+  .occ-header-brand { gap: 48px; }
 }
 
-.occ-focus-sand:focus-visible {
-  outline: 2px solid var(--color-sand-strong);
-  outline-offset: 2px;
+
+/* --------------------------------------------------------------------------
+   6. Contrôles
+   -------------------------------------------------------------------------- */
+
+/* Bouton d'action : 44 px de haut, rouille, capitales. */
+.occ-button {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-touch);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-action);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem; /* 13 */
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color var(--motion-hover) ease;
+}
+@media (hover: hover) { .occ-button:hover, .hit:hover .occ-button { background: var(--color-action-hover); } }
+.occ-button:active, .hit:active .occ-button { background: var(--color-action-pressed); }
+
+/* Lien d'action texte (Lire l'article →, Voir les derniers articles →). */
+.occ-link-action { display: inline-flex; align-items: center; gap: 8px; min-height: var(--size-touch); color: var(--color-brand); }
+
+/* Champ de recherche : 48 px, pilule, contour sable ; au focus, contour et loupe rouille. */
+.occ-field {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.occ-field input { flex: 1; min-width: 0; border: 0; background: transparent; padding-left: 16px; color: var(--color-ink); font-family: var(--font-ui); font-size: 1rem; /* 16 */ font-weight: 400; line-height: 24px; outline: none; }
+.occ-field input::placeholder { color: var(--color-ink-soft); }
+.occ-field button { width: 48px; height: 100%; border: 0; background: transparent; color: inherit; }
+.occ-field:focus-within { border-color: var(--color-focus); color: var(--color-focus); }
+.occ-field-dark { background: var(--color-paper-warm); } /* page Collections */
+
+/* Pastilles.
+   - occ-chip : filtre d'espace ou de territoire, tag d'article. Contour 1 px sable, fond transparent.
+     Active : fond rouille, texte blanc.
+   - occ-chip-territoire : accueil. Fond sable sous 1024 ; dès 1024, contour 1 px #8a7965 + flèche. */
+.occ-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 0.75rem; /* 12 */
+  font-weight: 600;
+  line-height: 18px;
+  transition: background-color var(--motion-hover) ease;
+}
+.occ-chip[aria-pressed="true"] { border-color: transparent; background: var(--color-action); color: #ffffff; }
+@media (hover: hover) {
+  .occ-chip:not([aria-pressed="true"]):hover { background: var(--color-sand-strong); }
+  .occ-chip[aria-pressed="true"]:hover { background: var(--color-action-hover); }
 }
 
-/* Desktop.
-   Compléter ici quand la maquette desktop sera validée.
-   Ne pas réduire --font-size-title (40px) ni --font-size-article-title (34px).
-   Seuls --gutter-page et --font-size-display sont prévus pour changer. */
+.occ-chip-territoire { padding: 8px 16px; border-color: transparent; background: var(--color-sand); }
+.occ-chip-territoire .occ-arrow { display: none; }
+@media (hover: hover) { .occ-chip-territoire:hover { background: color-mix(in srgb, #8a7965 17%, #e8dcc4); } }
+
+/* Rang de pastilles : défilant sous 768, sur plusieurs lignes dès 768. */
+.occ-chip-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--gutter-page) * -1); }
+@media (min-width: 768px) { .occ-chip-row { flex-wrap: wrap; row-gap: 8px; overflow: visible; margin-right: 0; } }
+
+@media (min-width: 1024px) {
+  .occ-chip-territoire { display: inline-flex; gap: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .occ-chip-territoire .occ-arrow { display: inline; color: var(--color-brand); }
+  .occ-chip-territoire:hover { background: var(--color-sand); box-shadow: none; }
+  .occ-territoires { gap: 12px; }
+}
+
+/* Pagination de la Une : point de 8, cible de 24, centres à 24. */
+.occ-dots { display: flex; gap: 16px; }
+.occ-dot { position: relative; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
+.occ-dot[aria-current="true"] { background: var(--color-action); }
+.occ-dot::after { content: ""; position: absolute; inset: -8px; }
+
+
+/* --------------------------------------------------------------------------
+   7. Accueil
+   Rythme vertical desktop mesuré de texte à texte : 24 entre un titre et son contenu,
+   48 entre Espaces et Territoires, 64 au changement de contenu, 80 avant Qué de nòu ?
+   Les 20 et 28 px ci-dessous compensent l'interligne des titres : les garder tels quels.
+   -------------------------------------------------------------------------- */
+
+/* À la Une, mobile : légende sur l'image. Le voile suit la légende ; jamais moins de 60 % de noir. */
+.occ-une-caption { background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.6)); }
+.occ-une-caption::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px; background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent); pointer-events: none; }
+
+/* Tuile d'espace, mobile : 288 × 112, sable, pictogramme à gauche. 304 de large dès 768. */
+.occ-space-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 288px;
+  height: 112px;
+  flex-shrink: 0;
+  padding: 16px 12px;
+  background: var(--color-sand);
+  text-align: left;
+}
+.occ-space-card .type-ui-caption { color: var(--color-ink-soft-on-sand); }
+.occ-space-card .type-tile-title { color: var(--color-brand-on-sand); }
+/* Deux images dans .occ-mark : la seconde (même visuel, O terracotta) apparaît en fondu au survol. */
+.occ-mark { position: relative; width: var(--size-mark-w); height: var(--size-mark-h); flex-shrink: 0; }
+.occ-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.occ-mark-hover { opacity: 0; transition: opacity 400ms ease-in-out; }
+@media (hover: hover) { .occ-space-card:hover .occ-mark-hover, .occ-space-card:focus-visible .occ-mark-hover { opacity: 1; } }
+
+@media (min-width: 768px) {
+  .occ-space-card { width: 304px; --size-mark-w: 61.3px; --size-mark-h: 76px; }
+  .occ-home-une { padding-bottom: 16px; }
+  .occ-home-viva { padding-bottom: 64px; }
+}
+
+@media (min-width: 1024px) {
+  .occ-home { background: var(--color-paper-subtle); }
+
+  /* À la Une : cartouche couleur de page, à cheval sur le bas de l'image.
+     24 px de blanc optique : 20 en haut et en bas (+4 d'interligne), 24 sur les côtés. */
+  .occ-home-une { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; }
+  .occ-une-card { width: min(560px, 50%); padding: 20px 24px; background: var(--color-paper-subtle); color: var(--color-ink); }
+  .occ-une-card .occ-une-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .occ-une-counter { min-width: 3.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* Les espaces : six affiches sur une ligne, sans fond. Pictogramme en filigrane 160 px de haut. */
+  .occ-home-espaces-section { padding-top: 28px; padding-bottom: 28px; }
+  .occ-home-espaces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 8px; row-gap: 0; overflow: visible; }
+  .occ-space-card {
+    width: auto; height: auto;
+    flex-direction: column; align-items: center; gap: 16px;
+    padding: 0; background: transparent; text-align: center;
+    --size-mark-h: 160px; --size-mark-w: calc(160px * 200 / 248);
+  }
+  .occ-space-card .type-tile-title { color: var(--color-brand); font-size: 1.125rem; /* 18 */ line-height: 24px; white-space: nowrap; }
+  .occ-space-card .type-ui-caption { margin-top: 8px; text-wrap: balance; }
+  .occ-space-card:hover .type-tile-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
+
+  /* Nos territoires : titre → pastilles à 24 optiques (20 + interligne). */
+  .occ-home-territoires-section { gap: 20px; padding-bottom: 40px; }
+
+  /* Qué de nòu ? : grande photo à gauche, liste à droite, 3 fr / 2 fr. */
+  .occ-home-viva-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 32px; align-items: start; }
+  .occ-viva-thumb { width: 160px; height: auto; aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 1280px) {
+  .occ-home-espaces { column-gap: 16px; }
+  .occ-space-card { --size-mark-h: 184px; --size-mark-w: calc(184px * 200 / 248); }
+  .occ-space-card .type-tile-title { font-size: 1.375rem; /* 22 */ line-height: 28px; }
+  .occ-home-viva-layout { column-gap: 40px; }
+}
+
+/* Liste d'articles (Qué de nòu ?, résultats) : vignette 80 × 88 sur mobile, titre sur 3 lignes au plus. */
+.occ-viva-thumb { width: 80px; height: 88px; flex-shrink: 0; object-fit: cover; }
+.occ-list-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (min-width: 768px) {
+  .occ-viva-thumb { width: 128px; height: auto; aspect-ratio: 16 / 9; }
+  .occ-list-title { -webkit-line-clamp: 2; }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Espace et territoire
+   -------------------------------------------------------------------------- */
+
+/* Bandeau : sable sous 1024, crème dès 1024. Photo en filigrane (mode luminosité, 8 à 15 %). */
+.occ-intro { position: relative; overflow: hidden; padding: 32px 0 24px; background: var(--color-sand); }
+@media (min-width: 1024px) {
+  .occ-intro { display: flex; flex-direction: column; gap: 32px; padding-top: 48px; padding-bottom: 64px; background: var(--color-cream); }
+}
+
+/* Une d'espace : photo 16/9 empilée ; dès 1024, texte à droite sur le fond de page. */
+.occ-espace-une { display: flex; flex-direction: column; gap: 16px; }
+.occ-espace-une img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 1024px) {
+  .occ-espace-une { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .occ-espace-une-copy { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 24px 32px; background: var(--color-paper-subtle); }
+}
+
+/* Rail de cartes : cartes de 240, écart 16, photo 16/9. Défile, flèches à droite du titre. */
+.occ-rail { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--gutter-page) * -1); }
+.occ-rail-card { display: flex; flex-direction: column; gap: 12px; width: 240px; flex-shrink: 0; }
+.occ-rail-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 768px) { .occ-rail { margin-right: 0; } }
+
+
+/* --------------------------------------------------------------------------
+   9. Article, dossier, pages de texte du pied de page
+   Titre et photo : colonne de 960. Chapô, texte, images du corps : colonne de 664.
+   -------------------------------------------------------------------------- */
+
+.occ-article-header { background: var(--color-sand); padding: 24px var(--gutter-prose); }
+@media (min-width: 1024px) { .occ-article-header { background: var(--color-cream); } }
+
+/* Photo d'ouverture : 16/9 ; derrière, la tête d'article couvre les deux tiers du haut, blanc ensuite. */
+.occ-article-hero { background: linear-gradient(to bottom, var(--color-sand) calc(100% * 2 / 3), var(--color-paper) calc(100% * 2 / 3)); }
+@media (min-width: 1024px) { .occ-article-hero { background: linear-gradient(to bottom, var(--color-cream) calc(100% * 2 / 3), var(--color-paper) calc(100% * 2 / 3)); } }
+.occ-article-hero-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; margin: 0 auto; }
+
+.occ-article-body { display: flex; flex-direction: column; gap: 40px; padding: 40px var(--gutter-prose); background: var(--color-paper); }
+@media (min-width: 768px) { .occ-article-body { padding-left: var(--gutter-page); padding-right: var(--gutter-page); } }
+.occ-chapter { display: flex; flex-direction: column; gap: 24px; }
+
+/* Légende : filet 1 px à gauche, 17 px avant le texte. */
+.occ-legend { display: flex; flex-direction: column; gap: 4px; padding: 4px 16px 4px var(--inset-legend); border-left: 1px solid var(--color-sand); }
+
+/* Image fixée : fond crème, 16 px autour (24 dès 768), 480 de haut au plus, image entière. */
+.occ-figure-fixed { display: flex; justify-content: center; padding: 16px; background: var(--color-paper-warm); }
+.occ-figure-fixed img { width: auto; height: auto; max-width: 100%; max-height: 480px; object-fit: contain; }
+/* Diaporama : 3/2, 320 de haut au plus sur mobile. */
+.occ-carousel { padding: 16px 16px 0; background: var(--color-paper-warm); }
+.occ-carousel-frame { aspect-ratio: 3 / 2; max-height: 320px; }
+@media (min-width: 768px) {
+  .occ-figure-fixed { padding: 24px; }
+  .occ-carousel { padding: 24px 24px 0; }
+  .occ-carousel-frame { max-height: none; }
+  .occ-article-aside { max-width: 50%; } /* tuile À lire aussi / Collection */
+}
+
+/* Vers : bloc centré, filets de la largeur du texte (1 px dessus, 3 px dessous), 24 px autour. */
+.occ-verse { display: flex; justify-content: center; margin: 24px 0; }
+.occ-verse-fit { width: max-content; max-width: 100%; padding: 24px 0; border-top: 1px solid var(--color-sand); border-bottom: 3px solid var(--color-sand); }
+
+
+/* --------------------------------------------------------------------------
+   10. Recherche d'articles et derniers articles
+   -------------------------------------------------------------------------- */
+
+.occ-search-header { display: flex; flex-direction: column; gap: 24px; padding: 24px; background: var(--color-sand); }
+.occ-results { padding: 0 24px; margin: 0; list-style: none; }
+.occ-result { display: flex; align-items: flex-start; gap: 12px; padding: 24px 0; }
+/* Liste courte : le bloc au-dessus du pied fait au moins la hauteur de la fenêtre ;
+   l'espace avant le pied s'étire, plancher 64 px. */
+.occ-results-page { display: flex; flex-direction: column; min-height: 100dvh; }
+.occ-results-fill { flex: 1 0 auto; min-height: 64px; }
+@media (min-width: 768px) {
+  .occ-search-header, .occ-results { width: min(var(--column-measure), calc(100% - 48px)); margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+  .occ-search-header { padding-top: 32px; padding-bottom: 32px; }
+  .occ-result { align-items: center; }
+  .occ-result .occ-viva-thumb { width: 192px; }
+}
+@media (min-width: 1024px) { .occ-search-header { padding-top: 40px; padding-bottom: 40px; } }
+
+
+/* --------------------------------------------------------------------------
+   11. Collections (fond sombre)
+   -------------------------------------------------------------------------- */
+
+.occ-collections { background: var(--color-ink); color: var(--color-paper-warm); }
+.occ-collections-intro { padding: 32px var(--gutter-page) 24px; background: var(--color-collections-deep); }
+.occ-collections-une { display: flex; flex-direction: column; gap: 24px; margin-bottom: 24px; }
+.occ-documents-mark { display: grid; place-items: center; width: 28px; height: 28px; background: var(--color-action); color: var(--color-paper-warm); }
+@media (min-width: 768px) {
+  .occ-mosaic-cell { width: 248px; height: 248px; } /* carrés de 248, écart 16 */
+  .occ-mosaic-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 128px; background: linear-gradient(to right, transparent, var(--color-ink)); pointer-events: none; }
+}
+@media (min-width: 1024px) {
+  .occ-collections-intro { padding-top: 64px; padding-bottom: 64px; }
+  .occ-collections-une { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 24px; }
+}
+@media (min-width: 1280px) { .occ-collections-une { column-gap: 40px; } }
+
+
+/* --------------------------------------------------------------------------
+   12. Pied de page
+   -------------------------------------------------------------------------- */
+
+.occ-footer { padding: 24px var(--gutter-page) 0; background: var(--color-footer); color: var(--color-paper-warm); }
+.occ-footer-kicker { color: var(--color-sand-strong); }
+/* Disque des pictogrammes : 36 px, sombre, pictogramme argile (6,8:1).
+   Au survol : disque crème, pictogramme rouge du pied. */
+.occ-footer-disc { display: grid; place-items: center; width: var(--size-footer-disc); height: var(--size-footer-disc); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-clay); transition: background-color var(--motion-hover) ease, color var(--motion-hover) ease; }
+@media (hover: hover) { .occ-footer-disc:hover, a:hover > .occ-footer-disc { background: var(--color-paper-warm); color: var(--color-footer); } }
+.occ-footer-rule { height: 1px; background: var(--color-action-hover); }
+
+/* Partenaires : bande crème, logos de 32 de haut (40 dès 768). */
+.occ-partners { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; padding: 32px var(--gutter-page); background: var(--color-paper-warm); }
+.occ-partners img { height: 32px; width: auto; max-width: min(160px, calc((100% - 32px) / 2)); object-fit: contain; }
+
+@media (min-width: 768px) {
+  /* Contact et réseaux côte à côte, adresses dessous. */
+  .occ-footer-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .occ-footer-places { grid-column: 1 / -1; }
+  .occ-footer-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; }
+  .occ-partners { gap: 24px 40px; padding-top: 40px; padding-bottom: 40px; }
+  .occ-partners img { height: 40px; max-width: min(200px, calc((100% - 120px) / 4)); }
+}
+
+@media (min-width: 1024px) {
+  /* Les trois blocs à leur contenu ; l'espace libre se partage en deux écarts égaux. */
+  .occ-footer-columns { grid-template-columns: max-content max-content max-content; justify-content: space-between; }
+  .occ-footer-places { grid-column: auto; }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occitanica — spécimen de la feuille d'intégration</title>
+<link rel="stylesheet" href="occitanica.css">
+<style>
+  /* Mise en page du spécimen seulement : ne pas reprendre. */
+  body { margin: 0; }
+  .spec-section { padding-top: 40px; padding-bottom: 40px; border-top: 1px solid var(--color-sand); }
+  .spec-label { display: block; margin-bottom: 4px; color: var(--color-ink-soft); }
+  .spec-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--color-sand); }
+  .spec-flex { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .spec-swatch { width: 120px; }
+  .spec-swatch span { display: block; height: 56px; border: 1px solid rgb(0 0 0 / 0.08); }
+  @media (max-width: 767px) { .spec-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="occ-site">
+  <header class="occ-header occ-gutter-page">
+    <div class="occ-header-brand">
+      <a class="occ-focus" href="#"><strong class="type-heading">OCCITANICA</strong></a>
+      <nav class="occ-header-nav" aria-label="Sections">
+        <button class="occ-header-nav-link hit occ-focus" type="button" aria-expanded="false"><span class="hit-title">Espaces</span><span class="occ-chevron" aria-hidden="true"></span></button>
+        <a class="occ-header-nav-link hit occ-focus" href="#" aria-current="page"><span class="hit-title">Collections</span></a>
+        <button class="occ-header-nav-link hit occ-focus" type="button" aria-expanded="false"><span class="hit-title">Territoires</span><span class="occ-chevron" aria-hidden="true"></span></button>
+      </nav>
+    </div>
+    <div class="occ-header-tools">
+      <button class="occ-control occ-focus" type="button" aria-label="Rechercher">⌕</button>
+      <button class="occ-control occ-menu-button occ-focus" type="button" aria-label="Ouvrir le menu">≡</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="occ-intro occ-on-sand">
+      <div class="occ-gutter-page">
+        <p class="type-ui-category occ-text-brand">Les espaces</p>
+        <h1 class="type-title">Spécimen de la charte</h1>
+        <p class="type-editorial-lead occ-text-soft">Rendu de occitanica.css seule, avec ses polices.</p>
+      </div>
+    </section>
+
+    <section class="spec-section occ-gutter-page">
+      <h2 class="type-heading">Rôles typographiques</h2>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-display · 40</span><p class="type-display" style="margin:0">À la Une</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-title · 40</span><p class="type-title" style="margin:0">Cultura viva !</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-article-title · 34 → 52 dès 768</span><p class="type-article-title" style="margin:0">Boha, la cornemuse des Landes de Gascogne</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-result · 24</span><p class="type-result" style="margin:0">2 articles</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">occ-une-title · 28 (desktop)</span><p class="occ-une-title" style="margin:0">Les joutes de Thau, une fête qui se transmet</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-heading · 20</span><p class="type-heading" style="margin:0">Fêtes et célébrations</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-card-title · 18</span><p class="type-card-title" style="margin:0">Célébrer les cultures vivantes</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-card-title-compact · 16</span><p class="type-card-title-compact" style="margin:0">Les rondeaux gascons</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-tile-title · 22</span><p class="type-tile-title occ-text-brand" style="margin:0">Culture vivante</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-editorial-intro · 20 → 24 dès 768</span><p class="type-editorial-intro" style="margin:0">La cornemuse connue aujourd’hui sous le nom de cornemuse des Landes de Gascogne porte plusieurs noms en gascon.</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-reading · 18 / 30</span><p class="type-reading" style="margin:0">De toutes les cornemuses du domaine français, elle est la seule du type « clarinette ». <strong>Son tuyau mélodique</strong> a une perce cylindrique et une anche simple.</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-verse · 18 italique</span><p class="type-verse" style="margin:0">Al pè de ma fenèstra i a un aucelon</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-pull-quote · 30</span><p class="type-pull-quote occ-text-brand" style="margin:0">La boha s’en distingue par son type organologique.</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-editorial-lead · 14</span><p class="type-editorial-lead" style="margin:0">Des cultures et des histoires à découvrir.</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-editorial-secondary · 13</span><p class="type-editorial-secondary" style="margin:0">Une sélection issue des fonds patrimoniaux.</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-ui-action · 13</span><p class="type-ui-action occ-text-brand" style="margin:0">Lire l’article →</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-ui-label · 12</span><p class="type-ui-label" style="margin:0">Organologie / Lutherie</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-ui-category · 11</span><p class="type-ui-category occ-text-brand" style="margin:0">Culture vivante</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-ui-caption · 12</span><p class="type-ui-caption" style="margin:0">Joueur de boha · Occitanica</p></div>
+      <div class="spec-row"><span class="type-ui-caption spec-label">type-ui-credit · 10</span><p class="type-ui-credit" style="margin:0">CIRDOC — Institut occitan de cultura</p></div>
+    </section>
+
+    <section class="spec-section occ-gutter-page">
+      <h2 class="type-heading">Contrôles</h2>
+      <div class="spec-flex" style="margin-top:24px">
+        <a class="occ-button occ-focus" href="#">Découvrir</a>
+        <a class="occ-link-action hit occ-focus type-ui-action" href="#"><span class="hit-title">Lire l’article</span> →</a>
+      </div>
+      <div class="occ-chip-row" style="margin-top:24px">
+        <button class="occ-chip occ-focus" type="button" aria-pressed="true">Nova cançon</button>
+        <button class="occ-chip occ-focus" type="button" aria-pressed="false">Œuvres musicales</button>
+        <button class="occ-chip occ-focus" type="button" aria-pressed="false">Chansons actuelles</button>
+      </div>
+      <div class="spec-flex occ-territoires" style="margin-top:24px">
+        <a class="occ-chip occ-chip-territoire occ-focus" href="#">Territoire 1 <span class="occ-arrow" aria-hidden="true">→</span></a>
+        <a class="occ-chip occ-chip-territoire occ-focus" href="#">Territoire 2 <span class="occ-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <form class="occ-field" style="margin-top:24px; max-width: 664px" role="search" onsubmit="return false">
+        <input type="search" placeholder="Que recherchez-vous ?" aria-label="Rechercher un article">
+        <button type="submit" aria-label="Lancer la recherche">⌕</button>
+      </form>
+    </section>
+
+    <section class="spec-section occ-gutter-page">
+      <h2 class="type-heading">Couleurs</h2>
+      <div class="spec-flex" style="margin-top:24px">
+        <div class="spec-swatch"><span style="background:var(--color-paper-warm)"></span><p class="type-ui-caption">Fond de page<br>#f4efe6 · #faf6ee dès 1024</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-sand)"></span><p class="type-ui-caption">Sable #e8dcc4</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-cream)"></span><p class="type-ui-caption">Crème #f7e9cf</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-sand-strong)"></span><p class="type-ui-caption">Sable fort #e2c295</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-brand)"></span><p class="type-ui-caption">Rouille #b83a26</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-brand-on-sand)"></span><p class="type-ui-caption">Rouille sur sable #a8341f</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-action-hover)"></span><p class="type-ui-caption">Survol #96301f</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-footer)"></span><p class="type-ui-caption">Pied #782719</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-ink)"></span><p class="type-ui-caption">Encre #222120</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-ink-soft)"></span><p class="type-ui-caption">Gris #6e6258</p></div>
+        <div class="spec-swatch"><span style="background:var(--color-clay)"></span><p class="type-ui-caption">Argile #d49b85</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="occ-footer">
+    <div class="occ-footer-columns">
+      <div><p class="type-footer-kicker occ-footer-kicker">Nous suivre</p>
+        <div class="spec-flex"><a class="occ-footer-disc occ-focus-warm" href="#" aria-label="Facebook">f</a><a class="occ-footer-disc occ-focus-warm" href="#" aria-label="YouTube">▶</a></div></div>
+    </div>
+    <div class="occ-footer-rule" style="margin-top:24px"></div>
+    <p class="type-footer-credit" style="padding-bottom:24px">© CIRDOC – Institut occitan de cultura</p>
+  </footer>
+</body>
+</html>
