@@ -52,7 +52,7 @@ export function Integration() {
 
       <section className="mt-10">
         <h2 className="type-heading">Pages</h2>
-        <ul className="mt-4 divide-y divide-[rgb(var(--color-sand))] border-y border-[rgb(var(--color-sand))]">
+        <ul className="mt-4 divide-y divide-[rgb(var(--color-border))] border-y border-[rgb(var(--color-border))]">
           {screens.map(([screen, kind, use]) => (
             <li key={screen} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr]">
               <p className="type-footer-title">{screen}</p>

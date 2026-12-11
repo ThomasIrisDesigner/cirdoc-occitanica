@@ -2254,10 +2254,12 @@ summary,
     line-height: 36px;
   }
 
-  /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image. */
+  /* Une : le cartouche du titre, couleur de page, à cheval sur le bas de l'image.
+     24 px de blanc optique sur les quatre côtés : 20 en haut et en bas, où l'interligne
+     du titre (28 / 36) ajoute ses 4 px, 24 sur les côtés. */
   .home-b .une-card {
     width: min(560px, 50%);
-    padding: var(--space-5) var(--space-7);
+    padding: var(--space-5) var(--space-6);
     background-color: var(--home-b-ground);
     color: rgb(var(--color-text));
   }

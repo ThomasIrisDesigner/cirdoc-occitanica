@@ -35,6 +35,8 @@ const COLOR_GROUP: Record<string, ColorGroup> = {
   '--color-text-secondary': 'Textes',
   '--color-text-inverse': 'Textes',
   '--color-text-brand': 'Textes',
+  '--color-text-brand-on-sand': 'Textes',
+  '--color-text-secondary-on-sand': 'Textes',
   '--color-action': 'Actions',
   '--color-action-hover': 'Actions',
   '--color-action-pressed': 'Actions',
@@ -261,9 +263,10 @@ export function DesignSystem() {
 
           <Section id="typographie" title="TYPOGRAPHIE">
             <p className="mb-6 text-sm text-[rgb(var(--color-text-secondary))]">
-              Bricolage Grotesque pour l’interface, Source Serif 4 pour la lecture.
-              Les classes <code>type-*</code> lisent les variables <code>--font-size-*</code>.
-              Les titres de page restent à 40 px, les titres d’article à 34 px.
+              Bricolage Grotesque pour l’interface, Source Serif 4 pour la lecture. Polices à graisse fixe :
+              un fichier par graisse et par taille optique (14pt et 36pt pour Bricolage ; 13pt, 18pt, 24pt et 30pt
+              pour Source Serif). Les classes <code>type-*</code> lisent les variables <code>--font-size-*</code>.
+              Tailles en px et en rem (1 rem = 16 px). Les titres de page restent à 40 px, les titres d’article à 34 px.
             </p>
             <div className="grid gap-4">
               {typeScale.map((t) => (

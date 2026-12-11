@@ -289,7 +289,7 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
               value={query}
               aria-labelledby={titleId}
               onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 truncate bg-transparent pl-4 font-ui text-base font-normal leading-6 text-text outline-none placeholder:text-[rgb(var(--color-text-secondary))]"
+              className="min-w-0 flex-1 truncate bg-transparent pl-4 type-field text-text outline-none placeholder:text-[rgb(var(--color-text-secondary))]"
             />
             <button type="submit" aria-label="Rechercher dans Gallica" className="grid h-full w-12 shrink-0 place-items-center">
               <IconSearch className="size-[var(--size-icon-search)]" />
