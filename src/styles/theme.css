@@ -2344,7 +2344,12 @@ summary,
 /* Home B : la grille s'élargit jusqu'à 1600 au lieu de 1280. Marges de 80 dès 1440, puis centrée.
    L'en-tête suit, il est dans la même grille. */
 @container page (min-width: 1440px) {
-  .site-b .home-gutter {
+  /* Toute la largeur du site suit la même grille : en-tête, sections, page Collections,
+     rail « Autour de cet article ». Sans ça, à 1920 Collections partait à 320 px et le logo à 160. */
+  .site-b .home-gutter,
+  .site-b .collections-page,
+  .site-b .article-sheet {
+    --article-inline: max(80px, calc((100cqi - 1600px) / 2));
     padding-inline: max(80px, calc((100cqi - 1600px) / 2));
   }
 }
