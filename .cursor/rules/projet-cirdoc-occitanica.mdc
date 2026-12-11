@@ -8,7 +8,7 @@ alwaysApply: true
 - **Client / projet**: CIRDOC-Occitanica
 - **Type d’interface**: site grand public
 - **Responsive**: oui (mobile + desktop), **mobile-first**
-- **Phase en cours**: habillage mobile. La DA des maquettes (Home, espace, article) fait foi. Les écrans pas encore habillés gardent la palette wireframe `--occ-*`.
+- **Phase en cours**: mobile validé par le client (ne plus y toucher). Affinage desktop avec la version « lumière » (classe `site-b`, décembre 2026). La DA des maquettes (Home, espace, article) fait foi. Les écrans pas encore habillés gardent la palette wireframe `--occ-*`.
 
 # Stack & conventions
 
