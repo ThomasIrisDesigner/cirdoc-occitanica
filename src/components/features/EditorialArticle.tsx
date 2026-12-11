@@ -110,7 +110,9 @@ function Visuel({ fixed = false }: { fixed?: boolean }) {
           : 'flex h-full w-full items-center justify-center bg-[rgb(var(--color-text))]'
       }
     >
-      <span className={`${typography.uiCaption} text-[rgb(var(--color-text-secondary))]`}>Visuel</span>
+      {/* Emplacement d'image du prototype : texte sable sur le fond sombre (9,5:1).
+          Le mot est posé en CSS : il ne s'ajoute pas au nom du bouton vidéo qui l'entoure. */}
+      <span aria-hidden className={`${typography.uiCaption} media-placeholder-label text-[rgb(var(--color-accent-sand))]`} />
     </div>
   )
 }
@@ -870,7 +872,7 @@ export function EditorialArticle({
       <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} tone="sand" />
 
       <article>
-        <header className="page-intro-ground bg-[rgb(var(--color-surface-emphasis))]">
+        <header className="page-intro-ground on-sand bg-[rgb(var(--color-surface-emphasis))]">
           <div className="article-sheet py-6">
           <div className="article-opener flex flex-col gap-4">
           {crumbs.length > 0 ? (

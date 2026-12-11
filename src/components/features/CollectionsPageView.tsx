@@ -399,7 +399,7 @@ export function CollectionEditorialView({
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
       <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
-      <section className="bg-[rgb(var(--color-surface-emphasis))] px-4 pb-8 pt-8">
+      <section className="on-sand bg-[rgb(var(--color-surface-emphasis))] px-4 pb-8 pt-8">
         <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
           {item.article ? 'Article' : 'Collections'}
         </p>

@@ -163,6 +163,11 @@
   --color-text-secondary: 110 98 88; /* text/secondary #6e6258 */
   --color-text-inverse: 255 255 255; /* text/inverse */
   --color-text-brand: 184 58 38; /* text/brand #b83a26 */
+  /* Texte posé sur le sable #e8dcc4 (bandeaux, en-têtes, tuiles sous 1024).
+     Le rouille de la charte n'y fait que 4,2:1 et le gris secondaire 4,4:1.
+     Ces deux teintes, à peine plus profondes, passent : 4,9:1 et 5,1:1. */
+  --color-text-brand-on-sand: 168 52 31; /* #a8341f */
+  --color-text-secondary-on-sand: 99 88 80; /* #635850 */
   --color-action: 184 58 38; /* action/primary/default */
   --color-action-hover: 150 48 31; /* action/primary/hover #96301f */
   --color-action-pressed: 120 39 25; /* action/primary/pressed #782719 */
@@ -680,6 +685,10 @@ body {
   line-height: var(--font-leading-field);
 }
 
+.media-placeholder-label::after {
+  content: "Visuel";
+}
+
 .link-inline {
   text-decoration-thickness: var(--underline-inline);
   text-underline-offset: var(--underline-offset);
@@ -727,11 +736,13 @@ summary,
   transition: background-color var(--motion-hover) ease;
 }
 
+/* Pictogrammes du pied de page : argile sur le disque sombre, 6,8:1.
+   Le rouille foncé d'avant ne faisait que 2,1:1 (il faut 3:1 pour une icône). */
 .footer-disc {
   cursor: pointer;
   border: 0;
   background-color: rgb(var(--color-text));
-  color: rgb(var(--color-action-hover));
+  color: rgb(var(--color-accent-clay));
   transition:
     background-color var(--motion-hover) ease,
     color var(--motion-hover) ease;
@@ -1271,13 +1282,14 @@ summary,
   margin-bottom: 0;
 }
 
+/* Rubrique courante et menu ouvert : couleur de texte de marque (sur le sable, sa variante). */
 .header-nav-link[aria-current='true'],
 .header-nav-link[aria-current='page'] {
-  color: rgb(var(--color-action));
+  color: rgb(var(--color-text-brand));
 }
 
 .header-nav-link[aria-expanded='true'] .header-nav-chevron {
-  color: rgb(var(--color-action));
+  color: rgb(var(--color-text-brand));
 }
 
 .header-bar-dark .header-nav-link[aria-current='true'],
@@ -2122,6 +2134,13 @@ summary,
     background-color: rgb(var(--site-b-intro));
   }
 
+  .site-b .header-bar-sand,
+  .site-b .page-intro,
+  .site-b .page-intro-ground {
+    --color-text-brand: 184 58 38;
+    --color-text-secondary: 110 98 88;
+  }
+
   /* Articles : derrière la photo, les deux tiers du haut prolongent la tête d'article. */
   .site-b .article-hero {
     background: linear-gradient(
@@ -2164,6 +2183,7 @@ summary,
   }
 
   .home-b .home-espaces .chip-card {
+    --color-text-brand: 184 58 38;
     flex-direction: column;
     align-items: center;
     gap: var(--space-4);
@@ -2366,7 +2386,13 @@ summary,
   inset: -8px;
 }
 
-/* Légende des tuiles Espaces sur le sable : 5,1:1 au lieu de 4,35:1. */
+/* Texte sur le sable : rouille et gris un cran plus profonds (voir :root).
+   Sur le crème de la version lumière, dès 1024, le rouille de la charte revient. */
+.on-sand {
+  --color-text-brand: var(--color-text-brand-on-sand);
+  --color-text-secondary: var(--color-text-secondary-on-sand);
+}
+
 .chip-card .type-ui-caption {
-  color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
+  color: rgb(var(--color-text-secondary));
 }

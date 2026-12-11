@@ -37,7 +37,7 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
 
   return (
     <section aria-labelledby={headingId} className="home-gutter pt-8 pb-6">
-      <div className="flex flex-col gap-6 bg-[rgb(var(--color-surface-emphasis))] px-4 pb-4 pt-6">
+      <div className="on-sand flex flex-col gap-6 bg-[rgb(var(--color-surface-emphasis))] px-4 pb-4 pt-6">
         <div className="flex flex-col gap-3">
           <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Index</p>
           <div className="flex items-center justify-between">

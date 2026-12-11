@@ -683,7 +683,7 @@ export function SiteHeader({
   const ground = dark
     ? 'header-bar header-bar-dark bg-collections text-[rgb(var(--color-accent-sand))]'
     : sand
-      ? 'header-bar header-bar-sand bg-[rgb(var(--color-surface-emphasis))] text-text'
+      ? 'header-bar header-bar-sand on-sand bg-[rgb(var(--color-surface-emphasis))] text-text'
       : 'header-bar header-bar-light bg-[rgb(var(--color-background-warm))] text-text'
   const shell = [
     'relative transition-transform duration-200 ease-out motion-reduce:transition-none',
@@ -1047,7 +1047,7 @@ export function HomeView({
                     }
                   : undefined
               }
-              className="chip chip-card flex h-28 w-72 shrink-0 items-center gap-4 bg-[rgb(var(--color-surface-emphasis))] px-3 py-4 text-left"
+              className="chip chip-card on-sand flex h-28 w-72 shrink-0 items-center gap-4 bg-[rgb(var(--color-surface-emphasis))] px-3 py-4 text-left"
             >
               <span className="relative block h-[var(--size-mark-h)] w-[var(--size-mark-w)] shrink-0">
                 <img src={item.image} alt="" className="space-mark-a absolute inset-0 h-full w-full" />

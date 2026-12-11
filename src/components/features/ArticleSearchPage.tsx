@@ -35,7 +35,7 @@ export function ArticleSearchPage({
       <div className="article-results-body">
       <SiteHeader go={go} onLogo={() => go('home')} />
 
-      <header className="article-results-band bg-[rgb(var(--color-surface-emphasis))]">
+      <header className="article-results-band on-sand bg-[rgb(var(--color-surface-emphasis))]">
         <div className="article-results-sheet flex flex-col gap-6 py-6">
         <p id={titleId} className="sr-only">
           Recherche d’articles
