@@ -32,8 +32,8 @@ Les captures avant/après sont dans ce dossier : à gauche le site avant la revu
 
 1. **Pictogrammes du pied de page** (`01-pied-pictogrammes-390.png`)
    - Avant, ils étaient bordeaux #96301F sur leur disque sombre, à 2,1:1. C'était presque invisible et sous le seuil de 3:1 pour une icône.
-   - Ils sont maintenant argile #D49B85, une couleur de la charte, à 6,8:1. Le changement vaut à toutes les largeurs.
-   - Retour possible en une ligne (`.footer-disc` dans `theme.css`). Il faudrait alors trouver une autre couleur à 3:1 au moins.
+   - Ils sont maintenant sable fort #E2C295, comme les petits titres du pied de page, à 9,5:1. C'est ton choix du 12 décembre. Le changement vaut à toutes les largeurs.
+   - La capture `01` montre encore l'essai intermédiaire en argile.
 2. **Rouille et gris sur le sable #E8DCC4** (`02-bandeau-espace-390.png`, `03-tuiles-espaces-390.png`)
    - Le rouille de la charte n'y fait que 4,21:1. Il est passé à **#A8341F** (4,9:1) et le gris à **#635850** (5,1:1).
    - Cela ne concerne que les blocs sable : en-têtes, bandeaux, tuiles d'espace, bandeau de recherche, sous 1024.
@@ -88,8 +88,11 @@ Les captures avant/après sont dans ce dossier : à gauche le site avant la revu
 
 ## Proposé mais pas appliqué
 
-1. **Corps d'article en blanc pur #FFFFFF** (`bg-surface`). C'est la seule surface blanche du site. Faut-il la garder, ou passer à #FAF6EE comme le fond desktop ? Cela touche tous les articles : à toi de choisir.
-2. **Écrans orphelins :** `/menu` et `/espaces/scene` sont encore en wireframe, avec la police système. `/collections/presentation` n'a jamais été dessiné pour le desktop. Aucun lien n'y mène. Je les ai exclus du livrable sans les supprimer. On peut les retirer ?
+1. **Corps d'article en blanc pur #FFFFFF** (`bg-surface`, voir `07-article-blanc.png`). Ce blanc est le fond sous le texte des pages de texte et de la liste des résultats. C'est la seule surface blanche du site. Faut-il la garder, ou passer à #FAF6EE comme le fond desktop ? Cela touche tous les articles : à toi de choisir.
+2. **Écrans orphelins : supprimés à ta demande.**
+   - `/menu` et `/espaces/scene` étaient en wireframe ; `/collections/presentation` n'avait pas de version desktop.
+   - `/espaces/scene` était encore atteinte depuis le rail « La Scène » des Territoires 2 et 4. Ce rail est retiré.
+   - Les anciennes adresses renvoient vers l'accueil ou vers Collections.
 3. **« Afficher la barre »** dans le pied de page : c'est un outil du prototype. C'est noté pour l'intégrateur, mais le lien reste visible pour le client.
 4. **Logos partenaires :** ce sont encore des emplacements vides, il faut les vrais fichiers.
 5. **Crédit à 10 px** (`type-ui-credit`) : il est lisible et contrasté, mais petit. 12 px serait plus confortable.

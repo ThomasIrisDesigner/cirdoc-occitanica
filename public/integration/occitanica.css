@@ -68,7 +68,7 @@
   --color-cream: #f7e9cf;           /* en-têtes et bandeaux dès 1024 (crème des « O ») */
   --color-sand: #e8dcc4;            /* en-têtes et bandeaux sous 1024, filets */
   --color-sand-strong: #e2c295;     /* accent sable, pastilles */
-  --color-clay: #d49b85;            /* accent argile, pictogrammes du pied de page */
+  --color-clay: #d49b85;            /* accent argile */
   --color-selection: #f4e2d9;
   --color-ink: #222120;             /* texte, fond Collections */
   --color-ink-soft: #6e6258;        /* texte secondaire */
@@ -695,9 +695,9 @@
 
 .occ-footer { padding: 24px var(--gutter-page) 0; background: var(--color-footer); color: var(--color-paper-warm); }
 .occ-footer-kicker { color: var(--color-sand-strong); }
-/* Disque des pictogrammes : 36 px, sombre, pictogramme argile (6,8:1).
+/* Disque des pictogrammes : 36 px, sombre, pictogramme sable fort (9,5:1).
    Au survol : disque crème, pictogramme rouge du pied. */
-.occ-footer-disc { display: grid; place-items: center; width: var(--size-footer-disc); height: var(--size-footer-disc); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-clay); transition: background-color var(--motion-hover) ease, color var(--motion-hover) ease; }
+.occ-footer-disc { display: grid; place-items: center; width: var(--size-footer-disc); height: var(--size-footer-disc); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-sand-strong); transition: background-color var(--motion-hover) ease, color var(--motion-hover) ease; }
 @media (hover: hover) { .occ-footer-disc:hover, a:hover > .occ-footer-disc { background: var(--color-paper-warm); color: var(--color-footer); } }
 .occ-footer-rule { height: 1px; background: var(--color-action-hover); }
 

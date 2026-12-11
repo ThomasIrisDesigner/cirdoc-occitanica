@@ -388,7 +388,6 @@
   --occ-espace-musique: 108 52 131; /* #6c3483 */
   --occ-espace-fetes: 120 66 18; /* #784212 */
   --occ-espace-portraits: 30 132 73; /* #1e8449 */
-  --occ-espace-scene: 146 43 33; /* #922b21 */
   /* Pas encore de couleur DA : le gabarit article reprend le gris wireframe. */
   --occ-espace-histoires: 113 113 122;
   --occ-espace-cadre: 113 113 122;
@@ -736,13 +735,13 @@ summary,
   transition: background-color var(--motion-hover) ease;
 }
 
-/* Pictogrammes du pied de page : argile sur le disque sombre, 6,8:1.
+/* Pictogrammes du pied de page : sable fort sur le disque sombre, 9,5:1.
    Le rouille foncé d'avant ne faisait que 2,1:1 (il faut 3:1 pour une icône). */
 .footer-disc {
   cursor: pointer;
   border: 0;
   background-color: rgb(var(--color-text));
-  color: rgb(var(--color-accent-clay));
+  color: rgb(var(--color-accent-sand));
   transition:
     background-color var(--motion-hover) ease,
     color var(--motion-hover) ease;

@@ -14,7 +14,6 @@ import {
   FONDS_ARCHIVES,
   YOUTUBE_FRAMES,
   type CollectionCard,
-  type CollectionItem,
   type ImageCollection,
 } from '@/data/collections'
 import { PRESENTATION_ARTICLE, PRESENTATION_ARTICLE_PATH } from '@/data/editorialArticle'
@@ -22,20 +21,9 @@ import { GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
 import type { Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
-const LEAD =
-  'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.'
-
 function scrollRow(row: HTMLDivElement | null, direction: -1 | 1) {
   if (!row) return
   row.scrollBy({ left: direction * Math.round(row.clientWidth * 0.72), behavior: 'smooth' })
-}
-
-function ExternalMark() {
-  return (
-    <span aria-hidden className="text-[rgb(var(--color-text-brand))]">
-      ↗
-    </span>
-  )
 }
 
 const focusRing =
@@ -382,51 +370,6 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
       </section>
       </div>
       </div>
-
-      <SiteFooter go={go} />
-    </div>
-  )
-}
-
-export function CollectionEditorialView({
-  item,
-  go,
-}: {
-  item: CollectionItem
-  go: (screen: Screen) => void
-}) {
-  return (
-    <div className="bg-[rgb(var(--color-background-warm))] text-text">
-      <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
-
-      <section className="on-sand bg-[rgb(var(--color-surface-emphasis))] px-4 pb-8 pt-8">
-        <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
-          {item.article ? 'Article' : 'Collections'}
-        </p>
-        <h1 className={`${typography.title} mt-3`}>{item.title}</h1>
-        {item.article ? null : (
-          <p className={`${typography.editorialLead} mt-1 text-[rgb(var(--color-text-secondary))]`}>
-            {item.count} documents
-          </p>
-        )}
-      </section>
-
-      <section className="flex flex-col gap-6 px-4 py-6">
-        <img src={item.image} alt="" className="h-[200px] w-full object-cover" />
-        <p className={typography.reading}>{LEAD}</p>
-        {item.article ? null : (
-          <a
-            href={gallicaResultsUrl(item.query)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hit inline-flex min-h-11 items-center gap-2 self-start focus-ring"
-          >
-            <span className={`${typography.footerTitle} hit-title`}>Voir les documents</span>
-            <ExternalMark />
-            <span className="sr-only">, nouvel onglet</span>
-          </a>
-        )}
-      </section>
 
       <SiteFooter go={go} />
     </div>

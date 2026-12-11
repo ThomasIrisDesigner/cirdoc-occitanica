@@ -195,11 +195,6 @@ export const FONDS_ARCHIVES = [
   'Fonds [nom radio à compléter]',
 ]
 
-const COLLECTIONS_BY_SLUG = new Map([[COLLECTIONS_LEAD.slug, COLLECTIONS_LEAD]])
-
-export function getCollection(slug: string): CollectionItem | undefined {
-  return COLLECTIONS_BY_SLUG.get(slug)
-}
 
 /** Carte neutre du gabarit d'article. */
 const SPECIMEN_COLLECTION: CollectionCard = {

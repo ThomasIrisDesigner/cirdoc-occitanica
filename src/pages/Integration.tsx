@@ -160,7 +160,7 @@ export function Integration() {
       <section className="mt-10">
         <h2 className="type-heading">À laisser</h2>
         <p className="type-reading mt-4">
-          La barre noire du prototype et le lien « Afficher la barre » du pied de page. Les écrans encore en wireframe (/menu, l’espace Scène, /collections/presentation). La page <Link className="underline" to="/design-system">Design system</Link> sert à voir le rendu : les valeurs à intégrer sont dans le fichier CSS.
+          La barre noire du prototype et le lien « Afficher la barre » du pied de page. La page <Link className="underline" to="/design-system">Design system</Link> sert à voir le rendu : les valeurs à intégrer sont dans le fichier CSS.
         </p>
       </section>
     </div>

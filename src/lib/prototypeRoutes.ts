@@ -1,4 +1,4 @@
-export const ESPACE_KEYS = ['langue', 'musique', 'fetes', 'portraits', 'scene', 'histoires', 'cadre'] as const
+export const ESPACE_KEYS = ['langue', 'musique', 'fetes', 'portraits', 'histoires', 'cadre'] as const
 export type EspaceKey = (typeof ESPACE_KEYS)[number]
 
 export const TERRITOIRE_KEYS = ['gascogne', 'languedoc', 'pyrenees', 'provence'] as const
@@ -17,7 +17,6 @@ export type InstitutionSlug = (typeof INSTITUTION_SLUGS)[number]
 
 export type Screen =
   | 'home'
-  | 'menu'
   | 'collections'
   | 'article'
   | InstitutionSlug
@@ -38,7 +37,6 @@ export function isTerritoireKey(value: string): value is TerritoireKey {
 
 export function pathForScreen(screen: Screen): string {
   if (screen === 'home') return '/'
-  if (screen === 'menu') return '/menu'
   if (screen === 'collections') return '/collections'
   if (screen === 'article') return '/espaces/musique/boha'
   if (isInstitutionSlug(screen)) return `/${screen}`
@@ -48,7 +46,6 @@ export function pathForScreen(screen: Screen): string {
 
 export function screenFromPath(pathname: string): Screen | null {
   if (pathname === '/') return 'home'
-  if (pathname === '/menu') return 'menu'
   if (pathname === '/collections') return 'collections'
   if (pathname === '/article') return 'article'
 

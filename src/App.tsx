@@ -61,7 +61,6 @@ export function App() {
         <Route path="/home-b" element={<Prototype />} />
         <Route path="/home-c" element={<Prototype />} />
         <Route path="/home-d" element={<Prototype />} />
-        <Route path="/menu" element={<Prototype />} />
         <Route path="/collections" element={<Prototype />} />
         <Route path="/collections/:slug" element={<Prototype />} />
         <Route path="/articles/presentation-des-collections" element={<Prototype />} />

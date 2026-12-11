@@ -14,7 +14,6 @@ const SECTION_ESPACE: Record<string, EspaceKey> = {
   'Fêtes & Traditions': 'fetes',
   Personnalités: 'portraits',
   Langue: 'langue',
-  'La Scène': 'scene',
   Portraits: 'portraits',
 }
 

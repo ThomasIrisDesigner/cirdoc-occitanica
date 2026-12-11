@@ -54,7 +54,6 @@ export const TERRITOIRES_CONFIG: Record<
     sections: [
       { title: 'Langue', badge: 'Article' },
       { title: 'Fêtes & Traditions', badge: 'PCI' },
-      { title: 'La Scène', badge: 'Article' },
       { title: 'Personnalités', badge: 'Portrait' },
     ],
     hasAgenda: true,
@@ -80,7 +79,6 @@ export const TERRITOIRES_CONFIG: Record<
     sections: [
       { title: 'Langue', badge: 'Article' },
       { title: 'Portraits', badge: 'Portrait' },
-      { title: 'La Scène', badge: 'Article' },
       { title: 'Personnalités', badge: 'Portrait' },
     ],
     hasAgenda: true,

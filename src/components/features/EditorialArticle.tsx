@@ -60,7 +60,6 @@ const SPACE_NAME: Record<EspaceKey, string> = {
   langue: 'Littérature',
   portraits: "Figures d'oc",
   musique: 'Musiques',
-  scene: 'La Scène occitane',
   histoires: 'Histoires de…',
   cadre: 'Plein cadre',
 }
