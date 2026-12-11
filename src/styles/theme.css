@@ -1,6 +1,130 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* Polices à graisse fixe : un fichier par graisse et par taille optique.
+   Ce sont les fichiers livrés à l'intégrateur (public/integration/fonts/). */
+
+@font-face {
+  font-family: "Bricolage Grotesque 14pt";
+  src: url("/integration/fonts/BricolageGrotesque-14pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 14pt";
+  src: url("/integration/fonts/BricolageGrotesque-14pt-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 14pt";
+  src: url("/integration/fonts/BricolageGrotesque-14pt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 14pt";
+  src: url("/integration/fonts/BricolageGrotesque-14pt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 36pt";
+  src: url("/integration/fonts/BricolageGrotesque-36pt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 36pt";
+  src: url("/integration/fonts/BricolageGrotesque-36pt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque 36pt";
+  src: url("/integration/fonts/BricolageGrotesque-36pt-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 13pt";
+  src: url("/integration/fonts/SourceSerif4-13pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 18pt";
+  src: url("/integration/fonts/SourceSerif4-18pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 18pt";
+  src: url("/integration/fonts/SourceSerif4-18pt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 18pt";
+  src: url("/integration/fonts/SourceSerif4-18pt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 18pt";
+  src: url("/integration/fonts/SourceSerif4-18pt-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 24pt";
+  src: url("/integration/fonts/SourceSerif4-24pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 30pt";
+  src: url("/integration/fonts/SourceSerif4-30pt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 30pt";
+  src: url("/integration/fonts/SourceSerif4-30pt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 /* Les pas Tailwind (p-4, gap-6, h-11…) lisent ces variables.
    --space-* est défini plus bas, sur :root. */
 @theme {
@@ -114,9 +238,16 @@
   --size-quote-mark-w: 50px;
   --size-quote-mark-h: 39px;
 
-  /* Familles. */
-  --font-ui: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-reading: "Source Serif 4", Georgia, serif;
+  /* Familles. Chaque famille est une taille optique figée de la police :
+     14pt pour l'interface jusqu'à 22 px, 36pt pour les titres de 24 px et plus.
+     Source Serif : 13pt pour 13-14 px, 18pt pour la lecture (18-20 px), 24pt pour le chapô large,
+     30pt pour les citations et le guillemet. */
+  --font-ui: "Bricolage Grotesque 14pt", ui-sans-serif, system-ui, sans-serif;
+  --font-ui-display: "Bricolage Grotesque 36pt", ui-sans-serif, system-ui, sans-serif;
+  --font-reading-small: "Source Serif 4 13pt", Georgia, serif;
+  --font-reading: "Source Serif 4 18pt", Georgia, serif;
+  --font-reading-display: "Source Serif 4 24pt", Georgia, serif;
+  --font-reading-quote: "Source Serif 4 30pt", Georgia, serif;
 
   /* Rôles typographiques mobile. Une variable par rôle, pour qu'un
      écran desktop puisse en surcharger un sans toucher aux autres. */
@@ -280,6 +411,12 @@ body {
   background: rgb(var(--color-background));
 }
 
+/* Police par défaut du site. Le chrome du prototype garde la sienne. */
+.page-canvas {
+  font-family: var(--font-ui);
+  font-synthesis: none;
+}
+
 /* Interface : Bricolage Grotesque. Lecture : Source Serif 4. */
 .font-ui {
   font-family: var(--font-ui);
@@ -291,28 +428,28 @@ body {
 
 /* Rôles. Pas de couleur ici : elle se pose au composant. */
 .type-display {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui-display);
   font-size: var(--font-size-display);
   font-weight: var(--font-weight-display);
   line-height: var(--font-leading-display);
 }
 
 .type-title {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui-display);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
   line-height: var(--font-leading-title);
 }
 
 .type-article-title {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui-display);
   font-size: var(--font-size-article-title);
   font-weight: var(--font-weight-article-title);
   line-height: var(--font-leading-article-title);
 }
 
 .type-result {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui-display);
   font-size: var(--font-size-result);
   font-weight: var(--font-weight-result);
   line-height: var(--font-leading-result);
@@ -410,7 +547,7 @@ body {
 }
 
 .type-pull-quote {
-  font-family: var(--font-reading);
+  font-family: var(--font-reading-quote);
   font-size: var(--font-size-quote);
   font-weight: var(--font-weight-quote);
   line-height: var(--font-leading-quote);
@@ -418,21 +555,21 @@ body {
 }
 
 .type-editorial-quote-mark {
-  font-family: var(--font-reading);
+  font-family: var(--font-reading-quote);
   font-size: var(--font-size-quote-mark);
   font-weight: var(--font-weight-quote-mark);
   line-height: var(--font-leading-quote-mark);
 }
 
 .type-editorial-lead {
-  font-family: var(--font-reading);
+  font-family: var(--font-reading-small);
   font-size: var(--font-size-lead);
   font-weight: var(--font-weight-lead);
   line-height: var(--font-leading-lead);
 }
 
 .type-editorial-secondary {
-  font-family: var(--font-reading);
+  font-family: var(--font-reading-small);
   font-size: var(--font-size-secondary);
   font-weight: var(--font-weight-secondary);
   line-height: var(--font-leading-secondary);
@@ -1410,6 +1547,7 @@ summary,
 
   /* Chapô : plus grand dès la tablette, en regular. Le téléphone garde 20 / 30 / 600. */
   .type-editorial-intro {
+    font-family: var(--font-reading-display);
     font-size: 24px;
     font-weight: 400;
     line-height: 34px;
@@ -1811,6 +1949,7 @@ summary,
 
   .espace-une-heading,
   .collections-une-title {
+    font-family: var(--font-ui-display);
     font-size: 34px;
     line-height: 1.2;
   }
@@ -1867,6 +2006,7 @@ summary,
   }
 
   .home-espaces .type-tile-title {
+    font-family: var(--font-ui-display);
     font-size: 24px;
     line-height: 28px;
   }
@@ -2049,6 +2189,7 @@ summary,
 
   /* Le nom garde sa rouille (5,3:1 sur le crème clair). Soulignement au survol, comme les titres d'articles. */
   .home-b .home-espaces .type-tile-title {
+    font-family: var(--font-ui);
     font-size: 18px;
     line-height: 24px;
     white-space: nowrap;
@@ -2088,6 +2229,7 @@ summary,
      sous les titres éditoriaux (À la Une 40, Qué de nòu ? 36). */
   .home-b .home-espaces-section h2,
   .home-b .home-territoires-section h2 {
+    font-family: var(--font-ui-display);
     font-size: 28px;
     line-height: 36px;
   }
@@ -2138,7 +2280,7 @@ summary,
   .home-b .une-light-title {
     display: -webkit-box;
     overflow: hidden;
-    font-family: var(--font-ui);
+    font-family: var(--font-ui-display);
     font-size: 28px;
     font-weight: 600;
     line-height: 36px;
