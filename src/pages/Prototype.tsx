@@ -1210,31 +1210,25 @@ export function Prototype() {
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
-  /* Essais « lumière » : B (fond crème clair), C (fond blanc), D (presque blanc, sable en accents),
-     même mise en page. /home-b, /espaces/:espace-b, /territoires/:territoire-b, et leurs équivalents en -c, -d. */
-  const homeVariant = (['/home-b', '/home-c', '/home-d'] as const).includes(pathname as '/home-b')
-    ? (pathname.slice(-1) as 'b' | 'c' | 'd')
-    : null
-  const isHomeB = homeVariant !== null
-  /* Essai « lumière » : /espaces/:espace-b et /territoires/:territoire-b, même page que l'originale,
-     avec l'en-tête, le bandeau et le fond de la home B. */
-  const variantPage = variantScreenFromPath(pathname)
-  const screen = screenFromPath(pathname) ?? variantPage?.screen ?? null
-  const variant = homeVariant ?? variantPage?.variant ?? null
+  /* Version « lumière » (essai B de décembre 2026), principale en desktop : classe site-b sur tout le site.
+     L'ancienne home reste consultable sur /home-ancienne, sans site-b. Le téléphone est identique dans les deux cas. */
+  const isOldHome = pathname === OLD_HOME_PATH
+  /* Anciennes adresses d'essai (/home-b, /home-c, /home-d, /espaces/:espace-b…) : renvoyées vers les pages principales. */
+  const trialTarget = trialRedirect(pathname)
+  const screen = screenFromPath(pathname)
   const dossierMatch = pathname.match(/^\/dossiers\/([^/]+)$/)
   const dossier = dossierMatch ? getDossier(decodeURIComponent(dossierMatch[1])) : undefined
 
-  /* Dans un essai, l'accueil, les Espaces et les Territoires restent dans la même version. */
   function go(next: Screen) {
-    if (variant && next === 'home') return navigate(`/home-${variant}`)
-    if (variant && (next.startsWith('espace-') || next.startsWith('territoire-'))) {
-      return navigate(`${pathForScreen(next)}-${variant}`)
-    }
     navigate(pathForScreen(next))
   }
 
   function openGabarit(espace: EspaceKey, sousEspace?: string, fromTerritoire?: TerritoireKey) {
     navigate(gabaritPath(espace, sousEspace, fromTerritoire))
+  }
+
+  if (trialTarget) {
+    return <Navigate to={`${trialTarget}${search}`} replace />
   }
 
   if (articleRef && !article) {
@@ -1249,16 +1243,14 @@ export function Prototype() {
     return <Navigate to="/" replace />
   }
 
-  if (!article && !collection && !screen && !isHomeB && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
+  if (!article && !collection && !screen && !isOldHome && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
     return <Navigate to="/" replace />
   }
 
   let content: React.ReactNode
 
-  if (isHomeB) {
-    content = (
-      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" marks={variant === 'd' ? 'sable' : 'chaud'} />
-    )
+  if (isOldHome) {
+    content = <HomeScreen go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} />
   } else if (dossier) {
     content = (
       <DossierPage
@@ -1352,21 +1344,27 @@ export function Prototype() {
       />
     )
   } else {
-    content = <HomeScreen go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} />
+    content = (
+      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" />
+    )
   }
 
   return (
-    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${variant ? ' site-b' : ''}${variant === 'c' ? ' site-c' : ''}${variant === 'd' ? ' site-d' : ''}`}>
+    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${isOldHome ? '' : ' site-b'}`}>
       {content}
     </main>
   )
 }
 
-function variantScreenFromPath(pathname: string): { screen: Screen; variant: 'b' | 'c' | 'd' } | null {
-  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-(b|c|d)$/)
+/** L'ancienne home, gardée pour comparer : mise en page et couleurs d'avant la version « lumière ». */
+const OLD_HOME_PATH = '/home-ancienne'
+
+/** Adresses des essais B, C et D, envoyées au client : elles mènent aux pages principales. */
+function trialRedirect(pathname: string): string | null {
+  if (/^\/home-[bcd]$/.test(pathname)) return '/'
+  const match = pathname.match(/^\/(espaces|territoires)\/([^/]+)-[bcd]$/)
   if (!match) return null
-  const variant = match[3] as 'b' | 'c' | 'd'
-  if (match[1] === 'espaces' && isEspaceKey(match[2])) return { screen: `espace-${match[2]}`, variant }
-  if (match[1] === 'territoires' && isTerritoireKey(match[2])) return { screen: `territoire-${match[2]}`, variant }
+  if (match[1] === 'espaces' && isEspaceKey(match[2])) return `/espaces/${match[2]}`
+  if (match[1] === 'territoires' && isTerritoireKey(match[2])) return `/territoires/${match[2]}`
   return null
 }

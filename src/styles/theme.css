@@ -1957,14 +1957,15 @@ summary,
 }
 
 
-/* ── Essai home B « lumière » (/home-b), desktop seulement ──────────────────
-   Même palette que la home A. Sous 1024, rien ne change. */
+/* ── Version « lumière » (ex-essai B), principale en desktop ────────────────
+   Classe .site-b sur tout le site, .home-b sur la home. L'ancienne home (/home-ancienne) ne les porte pas.
+   Même palette que la charte. Sous 1024, rien ne change. */
 @container page (min-width: 1024px) {
-  /* Essai B sur tout le parcours (home B, /espaces/…-b, /territoires/…-b) :
-     le fond s'éclaircit d'un cran de la charte (#faf6ee au lieu de #f4efe6), l'en-tête clair suit. */
+  /* Sur tout le site : le fond s'éclaircit d'un cran de la charte (#faf6ee au lieu de #f4efe6),
+     l'en-tête clair suit. Les en-têtes et bandeaux sable passent au crème chaud des « O ». */
   .site-b {
     --color-background-warm: var(--color-surface-subtle);
-    --site-b-intro: 247 233 207; /* crème chaud #f7e9cf, celui des « O » de la home B */
+    --site-b-intro: 247 233 207; /* crème chaud #f7e9cf, celui des « O » de la home */
   }
 
   .home-b {
@@ -1972,12 +1973,22 @@ summary,
     background-color: var(--home-b-ground);
   }
 
-  /* Pages Espaces et Territoires : l'en-tête et le bandeau passent du sable #e8dcc4 au crème chaud,
+  /* Pages Espaces, Territoires, articles et dossiers : l'en-tête et le bandeau (ou la tête d'article)
+     passent ensemble du sable #e8dcc4 au crème chaud,
      la matière des « O ». Le filigrane reste. Contrastes du bandeau : texte 13,4:1, rouille 4,8:1,
      gris secondaire 4,9:1 (le sable donnait 4,2 et 4,4). */
   .site-b .header-bar-sand,
   .site-b .page-intro-ground {
     background-color: rgb(var(--site-b-intro));
+  }
+
+  /* Articles : derrière la photo, les deux tiers du haut prolongent la tête d'article. */
+  .site-b .article-hero {
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--site-b-intro)) calc(100% * 2 / 3),
+      rgb(var(--color-surface)) calc(100% * 2 / 3)
+    );
   }
 
   /* L'en-tête respire : 112 au lieu de 88, le logo passe de 48 à 56 (le nom suit, à la moitié du signe).
@@ -2216,48 +2227,4 @@ summary,
 /* Légende des tuiles Espaces sur le sable : 5,1:1 au lieu de 4,35:1. */
 .chip-card .type-ui-caption {
   color: color-mix(in srgb, rgb(var(--color-text)) 15%, rgb(var(--color-text-secondary)));
-}
-
-/* ── Essai C (/home-c, /espaces/…-c, /territoires/…-c) : la version B sur fond blanc ─────────
-   Demande du client. Seul le sol passe au blanc ; le crème chaud #f7e9cf devient un accent :
-   « O » des Espaces, en-tête et bandeau des pages internes. Le cartouche de la Une prend le fond de page.
-   Desktop seulement : le mobile garde son crème. */
-@container page (min-width: 1024px) {
-  .site-c {
-    --color-background-warm: 255 255 255;
-  }
-
-  .site-c .home-b {
-    --home-b-ground: rgb(255 255 255);
-  }
-}
-
-/* ── Essai D (/home-d, /espaces/…-d, /territoires/…-d) : presque blanc, le sable en matière ──────
-   Le fond s'efface (#fdfbf7, blanc à peine chaud) et un sable #f0e3c9 revient en blocs francs :
-   « O » des Espaces, en-tête et bandeau des pages internes. Le cartouche de la Une prend le fond de page.
-   Le rouille de la charte y passe tout juste (4,50:1) : à revérifier si ce sable s'assombrit.
-   Le gris secondaire s'assombrit de 15 % sur le sable, par marge. Desktop seulement. */
-@container page (min-width: 1024px) {
-  .site-d {
-    --color-background-warm: 253 251 247;
-    --site-d-sable: 240 227 201;
-    --site-b-intro: var(--site-d-sable);
-  }
-
-  .site-d .home-b {
-    --home-b-ground: rgb(253 251 247);
-  }
-
-  .site-d .page-intro,
-  .site-d .header-bar-sand {
-    --color-text-secondary: 99 88 80;
-  }
-
-  /* Le filigrane du bandeau s'efface sous le texte (surtitre, titre, sous-titre) et revient en fondu
-     vers la droite : le surtitre rouille garde ses 4,50:1 sur le sable seul (3,8 sur le filigrane). */
-  .site-d .page-intro > .mix-blend-luminosity {
-    --intro-text-end: calc(max(80px, (100cqi - 1600px) / 2) + 240px);
-    -webkit-mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));
-    mask-image: linear-gradient(to right, transparent var(--intro-text-end), #000 calc(var(--intro-text-end) + 320px));
-  }
 }

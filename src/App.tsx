@@ -57,6 +57,7 @@ export function App() {
 
       <Route element={<PrototypeChrome />}>
         <Route path="/" element={<Prototype />} />
+        <Route path="/home-ancienne" element={<Prototype />} />
         <Route path="/home-b" element={<Prototype />} />
         <Route path="/home-c" element={<Prototype />} />
         <Route path="/home-d" element={<Prototype />} />

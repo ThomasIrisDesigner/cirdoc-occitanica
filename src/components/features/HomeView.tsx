@@ -26,8 +26,8 @@ import markPartage from '@/assets/home/mark-litterature.png'
 import markPartageHover from '@/assets/home/mark-litterature-hover.png'
 /* Home B : le « O » porte en filigrane (20 %, mode luminosité) la suite de l'image qu'il découpe,
    comme le bandeau des pages Espaces. Montés dans Photoshop en 400 × 496 (sources PNG : livrable/filigranes-espaces).
-   Au repos, le « O » est en lin soutenu #EBE2D2 ; au survol, en rouille.
-   Essai : O chaud #F7E9CF (simulation dans filigrane/chaud). Pour revenir au lin, retirer « chaud/ » des six imports. */
+   Au repos, le « O » est en crème chaud #F7E9CF (filigrane/chaud, recoloré depuis les PNG en lin #EBE2D2) ;
+   au survol, en rouille. En production, refaire les six visuels au repos sur #F7E9CF dans Photoshop. */
 import filiCulture from '@/assets/home/filigrane/chaud/mark-culture.webp'
 import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.webp'
 import filiHistoires from '@/assets/home/filigrane/chaud/mark-histoires.webp'
@@ -40,13 +40,6 @@ import filiMusiques from '@/assets/home/filigrane/chaud/mark-musiques.webp'
 import filiMusiquesHover from '@/assets/home/filigrane/mark-musiques-hover.webp'
 import filiPartage from '@/assets/home/filigrane/chaud/mark-figures.webp'
 import filiPartageHover from '@/assets/home/filigrane/mark-figures-hover.webp'
-/* Essai D : le « O » au repos en sable #f0e3c9. Simulations recolorées. */
-import filiCultureSable from '@/assets/home/filigrane/sable/mark-culture.webp'
-import filiHistoiresSable from '@/assets/home/filigrane/sable/mark-histoires.webp'
-import filiImagesSable from '@/assets/home/filigrane/sable/mark-images.webp'
-import filiLitteratureSable from '@/assets/home/filigrane/sable/mark-litterature.webp'
-import filiMusiquesSable from '@/assets/home/filigrane/sable/mark-musiques.webp'
-import filiPartageSable from '@/assets/home/filigrane/sable/mark-figures.webp'
 import uneActive from '@/assets/home/une-c.png'
 import uneNext from '@/assets/home/une-d.png'
 import unePrev from '@/assets/home/une-b.png'
@@ -93,15 +86,14 @@ const ESPACES: Array<{
   /** Home B en desktop : le même pictogramme, « O » en filigrane. */
   fili: string
   filiHover: string
-  filiSable: string
   espace?: EspaceKey
 }> = [
-  { label: 'Culture vivante', line: 'Des pratiques qui rassemblent', image: markCulture, hover: markCultureHover, fili: filiCulture, filiHover: filiCultureHover, filiSable: filiCultureSable, espace: 'fetes' },
-  { label: 'Littérature', line: 'Textes et regards critiques', image: markLitterature, hover: markLitteratureHover, fili: filiLitterature, filiHover: filiLitteratureHover, filiSable: filiLitteratureSable, espace: 'langue' },
-  { label: "Figures d'oc", line: 'Parcours, portraits, engagements', image: markPartage, hover: markPartageHover, fili: filiPartage, filiHover: filiPartageHover, filiSable: filiPartageSable, espace: 'portraits' },
-  { label: 'Musiques', line: 'Du son sous toutes ses formes', image: markMusiques, hover: markMusiquesHover, fili: filiMusiques, filiHover: filiMusiquesHover, filiSable: filiMusiquesSable, espace: 'musique' },
-  { label: 'Histoires de…', line: 'Événements, luttes, idées', image: markHistoires, hover: markHistoiresHover, fili: filiHistoires, filiHover: filiHistoiresHover, filiSable: filiHistoiresSable, espace: 'histoires' },
-  { label: 'Plein cadre', line: 'Des images en perspective', image: markImages, hover: markImagesHover, fili: filiImages, filiHover: filiImagesHover, filiSable: filiImagesSable, espace: 'cadre' },
+  { label: 'Culture vivante', line: 'Des pratiques qui rassemblent', image: markCulture, hover: markCultureHover, fili: filiCulture, filiHover: filiCultureHover, espace: 'fetes' },
+  { label: 'Littérature', line: 'Textes et regards critiques', image: markLitterature, hover: markLitteratureHover, fili: filiLitterature, filiHover: filiLitteratureHover, espace: 'langue' },
+  { label: "Figures d'oc", line: 'Parcours, portraits, engagements', image: markPartage, hover: markPartageHover, fili: filiPartage, filiHover: filiPartageHover, espace: 'portraits' },
+  { label: 'Musiques', line: 'Du son sous toutes ses formes', image: markMusiques, hover: markMusiquesHover, fili: filiMusiques, filiHover: filiMusiquesHover, espace: 'musique' },
+  { label: 'Histoires de…', line: 'Événements, luttes, idées', image: markHistoires, hover: markHistoiresHover, fili: filiHistoires, filiHover: filiHistoiresHover, espace: 'histoires' },
+  { label: 'Plein cadre', line: 'Des images en perspective', image: markImages, hover: markImagesHover, fili: filiImages, filiHover: filiImagesHover, espace: 'cadre' },
 ]
 
 const TERRITOIRES: Array<{ label: string; key: TerritoireKey | null }> = [
@@ -1014,15 +1006,13 @@ export function HomeView({
   onOpenGabarit,
   onPath,
   variant = 'a',
-  marks = 'chaud',
 }: {
   go: (screen: Screen) => void
   onOpenGabarit: (espace: EspaceKey) => void
   onPath: (path: string) => void
-  /** 'b' : essai « lumière » en desktop. Le téléphone reste identique. */
+  /** 'b' : version « lumière » en desktop, la version principale. 'a' : l'ancienne home (/home-ancienne).
+      Le téléphone est identique dans les deux cas. */
   variant?: 'a' | 'b'
-  /** Teinte du « O » au repos en version B : crème chaud (B, C) ou sable (D). */
-  marks?: 'chaud' | 'sable'
 }) {
   const espacesRef = useRef<HTMLDivElement>(null)
   const territoiresRef = useRef<HTMLDivElement>(null)
@@ -1064,7 +1054,7 @@ export function HomeView({
                 <img src={item.hover} alt="" className="space-mark-a space-mark-hover absolute inset-0 h-full w-full" />
                 {variant === 'b' ? (
                   <>
-                    <img src={marks === 'sable' ? item.filiSable : item.fili} alt="" className="space-mark-b absolute inset-0 h-full w-full" />
+                    <img src={item.fili} alt="" className="space-mark-b absolute inset-0 h-full w-full" />
                     <img src={item.filiHover} alt="" className="space-mark-b space-mark-hover absolute inset-0 h-full w-full" />
                   </>
                 ) : null}

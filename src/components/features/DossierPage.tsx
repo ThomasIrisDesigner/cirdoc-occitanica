@@ -33,7 +33,7 @@ export function DossierPage({
       <SiteHeader go={onNavigate} onLogo={() => onNavigate('home')} tone="sand" />
 
       <article>
-        <header className="bg-[rgb(var(--color-surface-emphasis))]">
+        <header className="page-intro-ground bg-[rgb(var(--color-surface-emphasis))]">
           <div className="article-sheet py-6">
             <div className="article-opener flex flex-col gap-4">
               <nav aria-label="Fil d'Ariane">
