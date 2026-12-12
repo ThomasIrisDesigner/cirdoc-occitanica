@@ -33,7 +33,7 @@ Les captures avant/après sont dans ce dossier : à gauche le site avant la revu
 1. **Pictogrammes du pied de page** (`01-pied-pictogrammes-390.png`)
    - Avant, ils étaient bordeaux #96301F sur leur disque sombre, à 2,1:1. C'était presque invisible et sous le seuil de 3:1 pour une icône.
    - Ils sont maintenant sable fort #E2C295, comme les petits titres du pied de page, à 9,5:1. C'est ton choix du 12 décembre. Le changement vaut à toutes les largeurs.
-   - La capture `01` montre encore l'essai intermédiaire en argile.
+
 2. **Rouille et gris sur le sable #E8DCC4** (`02-bandeau-espace-390.png`, `03-tuiles-espaces-390.png`)
    - Le rouille de la charte n'y fait que 4,21:1. Il est passé à **#A8341F** (4,9:1) et le gris à **#635850** (5,1:1).
    - Cela ne concerne que les blocs sable : en-têtes, bandeaux, tuiles d'espace, bandeau de recherche, sous 1024.
