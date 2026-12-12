@@ -113,7 +113,7 @@ Pour les articles, la colonne fait 960 px pour le titre et la photo d'ouverture,
 | Sujet | Décision |
 |---|---|
 | Pictogrammes du pied de page | Sable fort #E2C295 |
-| Fond sous le texte des articles | Blanc #FFFFFF gardé (la feuille indique qu'il est voulu) |
+| Fond sous le texte des articles ([07-article-blanc.png](07-article-blanc.png)) | Blanc #FFFFFF gardé (la feuille indique qu'il est voulu) |
 | Écrans en wireframe | Supprimés |
 | Rail « La Scène » des territoires | Retiré |
 | Crédit du pied de page | Gardé à 10 px |
