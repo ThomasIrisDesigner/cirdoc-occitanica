@@ -22,13 +22,13 @@ Les images citées entre parenthèses sont dans ce dossier. Sur chacune, la gauc
 
 ### Sur tous les écrans
 
-- **Pictogrammes du pied de page** (`01-pied-pictogrammes-390.png`)
+- **Pictogrammes du pied de page** ([01-pied-pictogrammes-390.png](01-pied-pictogrammes-390.png))
   - Avant : bordeaux sur disque noir, presque invisibles (2,1:1).
   - Après : **sable fort #E2C295**, la couleur des petits titres du pied de page (9,5:1).
 
 ### Sur téléphone et tablette (moins de 1024 px)
 
-- **Rouille et gris un cran plus foncés sur le sable #E8DCC4**, pour atteindre le contraste minimal (`02-bandeau-espace-390.png`, `03-tuiles-espaces-390.png`).
+- **Rouille et gris un cran plus foncés sur le sable #E8DCC4**, pour atteindre le contraste minimal ([02-bandeau-espace-390.png](02-bandeau-espace-390.png), [03-tuiles-espaces-390.png](03-tuiles-espaces-390.png)).
   - Rouille : #B83A26 devient **#A8341F**.
   - Gris : #6E6258 devient **#635850**.
   - Cela concerne les en-têtes et bandeaux d'espace et de territoire, l'en-tête d'article, les tuiles d'espace de l'accueil et le bandeau de recherche.
@@ -36,9 +36,9 @@ Les images citées entre parenthèses sont dans ce dossier. Sur chacune, la gauc
 
 ### Sur desktop
 
-- **Une de l'accueil** (`06-une-accueil-1440.png`) : le cartouche a 24 px de marge sur les côtés au lieu de 28. Le titre est coupé au même endroit.
-- **Les espaces, à 1280 px** (`04-espaces-accueil-1280.png`) : « Parcours, portraits, engagements » tient sur une ligne. Les six légendes sont alignées et la section gagne 16 px.
-- **Collections, au-delà de 1440 px** (`05-collections-1920.png`) : le contenu est aligné sur le logo, sur la grille de 1600 comme le reste du site. Avant, il commençait 160 px plus à droite.
+- **Une de l'accueil** ([06-une-accueil-1440.png](06-une-accueil-1440.png)) : le cartouche a 24 px de marge sur les côtés au lieu de 28. Le titre est coupé au même endroit.
+- **Les espaces, à 1280 px** ([04-espaces-accueil-1280.png](04-espaces-accueil-1280.png)) : « Parcours, portraits, engagements » tient sur une ligne. Les six légendes sont alignées et la section gagne 16 px.
+- **Collections, au-delà de 1440 px** ([05-collections-1920.png](05-collections-1920.png)) : le contenu est aligné sur le logo, sur la grille de 1600 comme le reste du site. Avant, il commençait 160 px plus à droite.
 
 ### Pages retirées
 
@@ -158,4 +158,4 @@ Pour les articles, la colonne fait 960 px pour le titre et la photo d'ouverture,
 | `f9faf2b` | Fond d'article blanc validé |
 | `7e9d7c8` | Captures de l'outil de revue refaites, crédit gardé à 10 px |
 
-Le compte rendu détaillé, avec les chiffres de chaque contrôle, est dans `RAPPORT.md`, dans ce même dossier.
+Le compte rendu détaillé, avec les chiffres de chaque contrôle, est dans [RAPPORT.md](RAPPORT.md), dans ce même dossier.
