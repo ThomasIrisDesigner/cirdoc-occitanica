@@ -95,7 +95,7 @@ Les captures avant/après sont dans ce dossier : à gauche le site avant la revu
    - Les anciennes adresses renvoient vers l'accueil ou vers Collections.
 3. **« Afficher la barre »** dans le pied de page : c'est un outil du prototype. C'est noté pour l'intégrateur, mais le lien reste visible pour le client.
 4. **Logos partenaires :** ce sont encore des emplacements vides, il faut les vrais fichiers.
-5. **Crédit à 10 px** (`type-ui-credit`) : il est lisible et contrasté, mais petit. 12 px serait plus confortable.
+5. **Crédit à 10 px** (`type-ui-credit`) : gardé à 10 px, c'est ton choix du 12 décembre.
 
 ## Ce que je n'ai pas pu vérifier
 
