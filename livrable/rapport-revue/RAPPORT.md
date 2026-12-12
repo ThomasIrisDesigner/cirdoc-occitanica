@@ -88,7 +88,7 @@ Les captures avant/après sont dans ce dossier : à gauche le site avant la revu
 
 ## Proposé mais pas appliqué
 
-1. **Corps d'article en blanc pur #FFFFFF** (`bg-surface`, voir `07-article-blanc.png`). Ce blanc est le fond sous le texte des pages de texte et de la liste des résultats. C'est la seule surface blanche du site. Faut-il la garder, ou passer à #FAF6EE comme le fond desktop ? Cela touche tous les articles : à toi de choisir.
+1. **Fond sous le texte des articles en blanc pur #FFFFFF :** gardé, c'est ton choix du 12 décembre. C'est voulu pour la lecture longue, et la feuille d'intégration le précise (`--color-paper`).
 2. **Écrans orphelins : supprimés à ta demande.**
    - `/menu` et `/espaces/scene` étaient en wireframe ; `/collections/presentation` n'avait pas de version desktop.
    - `/espaces/scene` était encore atteinte depuis le rail « La Scène » des Territoires 2 et 4. Ce rail est retiré.

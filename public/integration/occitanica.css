@@ -62,7 +62,7 @@
   --font-reading-quote: "Source Serif 4 30pt", Georgia, serif;
 
   /* Couleurs. Même teinte, rôles distincts : ne pas les fusionner. */
-  --color-paper: #ffffff;           /* corps d'article */
+  --color-paper: #ffffff;           /* fond sous le texte des pages de texte : blanc voulu, validé */
   --color-paper-warm: #f4efe6;      /* fond de page, mobile et tablette */
   --color-paper-subtle: #faf6ee;    /* fond de page dès 1024 */
   --color-cream: #f7e9cf;           /* en-têtes et bandeaux dès 1024 (crème des « O ») */
