@@ -16,21 +16,37 @@
     font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   a { color: inherit; }
+  /* Barre du prototype : la même que dans le prototype (slate-950, 32 px, menu Intégration, vues). */
   .chrome {
+    position: relative;
+    z-index: 50;
     flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
     height: 32px;
-    padding: 0 16px;
-    background: #161514;
-    color: rgb(244 239 230 / 0.75);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(2 6 23);
+    color: #fff;
     font-size: 12px;
   }
-  .chrome a { text-decoration: none; }
-  .chrome a:hover { color: #f4efe6; }
-  .chrome nav { display: flex; gap: 16px; }
+  .chrome-inner { display: flex; align-items: center; justify-content: space-between; height: 32px; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .chrome-home { color: rgb(255 255 255 / 0.7); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chrome-tools { display: flex; align-items: center; gap: 8px; }
+  .chrome-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; min-width: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.8); font: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
+  .chrome-btn.icon { width: 32px; padding: 0; }
+  .chrome-btn:hover { background: rgb(255 255 255 / 0.15); color: #fff; }
+  .chrome-btn.on { background: rgb(51 65 85); color: #fff; }
+  .chrome-btn svg { width: 16px; height: 16px; flex: none; }
+  .chrome-btn .chev { width: 12px; height: 12px; transition: transform .15s; }
+  .chrome-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .chrome-menu { position: relative; }
+  .chrome-list { position: absolute; right: 0; top: 100%; margin-top: 4px; width: 288px; padding: 4px; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 8px; background: rgb(2 6 23); box-shadow: 0 10px 15px -3px rgb(0 0 0 / .3); }
+  .chrome-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .chrome-item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 6px; color: rgb(255 255 255 / 0.85); text-decoration: none; font-size: 12px; line-height: 16px; }
+  .chrome-item:hover, .chrome-item:focus-visible { background: rgb(255 255 255 / 0.1); color: #fff; outline: none; }
+  .chrome-item svg { width: 16px; height: 16px; flex: none; }
+  .chrome-item .ext { width: 12px; height: 12px; margin-left: auto; color: rgb(255 255 255 / 0.55); }
+  .chrome-item small { display: block; font-size: 12px; color: rgb(255 255 255 / 0.55); }
+  .chrome-sep { height: 1px; margin: 4px 0; background: rgb(255 255 255 / 0.1); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .shell {
     flex: 1;
     min-height: 0;
@@ -117,15 +133,31 @@
   button:focus-visible, a:focus-visible, label:focus-within { outline: 2px solid #b83a26; outline-offset: 2px; }
 </style>
 </head>
-<body>
+<body class="notes-closed">
 <header class="chrome">
-  <span>Occitanica — revue responsive du prototype</span>
-  <nav>
-    <a href="/">Prototype</a>
-    <a href="/integration">Intégration</a>
-    <a href="/integration/occitanica.css">Feuille CSS</a>
-    <a href="/design-system">Design system</a>
-  </nav>
+  <div class="chrome-inner">
+    <a class="chrome-home" href="/">Thomas Iris. Designer — CIRDOC-Occitanica</a>
+    <div class="chrome-tools">
+      <div class="chrome-menu" id="int-menu">
+        <button type="button" class="chrome-btn on" id="int-button" aria-expanded="false" aria-controls="int-list"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Intégration<span class="chev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="chrome-list" id="int-list" hidden>
+          <ul>
+            <li><a class="chrome-item" href="/integration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"></rect><rect width="9" height="7" x="3" y="14" rx="1"></rect><rect width="5" height="7" x="16" y="14" rx="1"></rect></svg><span>Dossier d’intégration<small>Structure, gabarits, composants</small></span></a></li>
+            <li><a class="chrome-item" href="/revue/" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg><span>Mesures de cette page<small>Marges et écarts, aux 6 largeurs</small></span></a></li>
+            <li><a class="chrome-item" href="/design-system"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"></path><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"></path><path d="M 7 17h.01"></path><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"></path></svg>Design system</a></li>
+          </ul>
+          <div class="chrome-sep" aria-hidden="true"></div>
+          <ul>
+            <li><a class="chrome-item" href="/integration/occitanica.css" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>Feuille CSS<span class="ext"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span><span class="sr-only">, nouvel onglet</span></a></li>
+            <li><a class="chrome-item" href="/integration/specimen.html" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>Spécimen de la feuille<span class="ext"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span><span class="sr-only">, nouvel onglet</span></a></li>
+            <li><a class="chrome-item" href="/integration/occitanica.zip" download><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Dossier complet (zip)</a></li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="chrome-btn icon" data-view="desktop" aria-label="Vue élargie"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></button>
+      <button type="button" class="chrome-btn icon" data-view="mobile" aria-label="Vue mobile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></button>
+    </div>
+  </div>
 </header>
 <div class="shell">
   <nav id="pages" aria-label="Pages"></nav>
@@ -142,7 +174,7 @@
         <button type="button" id="zoom-in" aria-label="Augmenter le zoom">+</button>
         <button type="button" id="zoom-fit">Ajuster</button>
       </div>
-      <button type="button" id="notes-toggle" aria-expanded="true">Notes</button>
+      <button type="button" id="notes-toggle" aria-expanded="false">Notes</button>
     </div>
     <div class="stage">
       <div class="pane">
@@ -155,7 +187,7 @@
         <div class="pane-label"><span id="label-dev">Intégration</span>
           <label>Déposer une capture<input id="dev-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
         </div>
-        <div class="col" id="scroll-dev" tabindex="0" aria-label="Capture de l’intégration"><img id="img-dev" alt="" hidden><div id="dev-empty">Capture pleine page de l’intégration, à la même largeur.<br>Elle reste sur cet ordinateur : rien n’est envoyé.</div></div>
+        <div class="col" id="scroll-dev" tabindex="0" aria-label="Capture de l’intégration"><img id="img-dev" alt="" hidden><div id="dev-empty">Capture pleine page de l’intégration, à la même largeur.</div></div>
       </div>
     </div>
   </main>
@@ -339,6 +371,18 @@ addEventListener("resize", fit)
 addEventListener("hashchange", () => { readHash(); show() })
 
 readHash()
+// Barre du prototype : menu Intégration et boutons de vue.
+;(() => {
+  const btn = $("int-button"), list = $("int-list"), root = $("int-menu")
+  const set = (open) => { list.hidden = !open; btn.setAttribute("aria-expanded", String(open)) }
+  btn.addEventListener("click", () => set(list.hidden))
+  document.addEventListener("pointerdown", (e) => { if (!root.contains(e.target)) set(false) })
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !list.hidden) { set(false); btn.focus() } })
+  for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => {
+    try { sessionStorage.setItem("proto-view-mode", b.dataset.view); sessionStorage.setItem("proto-chrome", "on") } catch {}
+    window.location.assign("/")
+  })
+})()
 fetch("mesures.json").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
 show()
 </script>
