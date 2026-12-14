@@ -42,18 +42,22 @@ export function TerritoirePageView({
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
       <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
-      <section className="page-intro page-intro-territoire on-sand relative overflow-hidden pb-6 pt-6">
+      <section className="page-intro on-sand relative overflow-hidden pb-6 pt-8">
         <div className="page-intro-ground absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
         <div className="absolute inset-0 overflow-hidden mix-blend-luminosity" style={{ opacity: 0.08 }}>
           <img src={bandeauLitterature} alt="" className="page-intro-short absolute inset-0 size-full object-cover" />
           <img src={bandeauLitteratureLarge} alt="" className="page-intro-wide absolute inset-0 size-full object-cover" />
         </div>
-        <div className="home-gutter relative">
-        <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Territoires</p>
-        <h1 className={`${typography.title} page-intro-territoire-title mt-2`}>{config.label}</h1>
-        <p className={`${typography.editorialLead} page-intro-territoire-lead text-[rgb(var(--color-text-secondary))]`}>
-          {TERRITOIRE_SOUS_TITRES[terKey]}
-        </p>
+        {/* Catégorie et titre à l'emplacement exact de ceux des espaces ; le sous-titre se pose sous le titre
+            sans changer la hauteur du bandeau. */}
+        <div className="home-gutter relative flex flex-col gap-3">
+          <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Territoires</p>
+          <div className="relative">
+            <h1 className={typography.title}>{config.label}</h1>
+            <p className={`${typography.editorialLead} page-intro-territoire-lead text-[rgb(var(--color-text-secondary))]`}>
+              {TERRITOIRE_SOUS_TITRES[terKey]}
+            </p>
+          </div>
         </div>
       </section>
 

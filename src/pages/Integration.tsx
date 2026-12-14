@@ -40,7 +40,7 @@ const gabarits: Array<{ name: string; pages: string; blocks: string; classes: st
     name: 'Rubrique',
     pages: 'Espaces, territoires',
     blocks: 'En-tête sable · Bandeau · À la une de la rubrique · Filtres · Rails de cartes · Collections (territoire) · Pied de page',
-    classes: 'occ-header-sand, occ-intro (+ occ-intro-territoire), occ-espace-une, occ-chip-row, occ-chip, occ-rail, occ-rail-card',
+    classes: 'occ-header-sand, occ-intro (+ occ-intro-title, occ-intro-sub pour un territoire), occ-espace-une, occ-chip-row, occ-chip, occ-rail, occ-rail-card',
   },
   {
     name: 'Texte',

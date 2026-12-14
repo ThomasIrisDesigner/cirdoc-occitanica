@@ -597,14 +597,11 @@
   .occ-intro { display: flex; flex-direction: column; gap: 32px; padding-top: 48px; padding-bottom: 64px; background: var(--color-cream); }
 }
 
-/* Bandeau territoire : même hauteur que le bandeau espace (132, puis 188 dès 1024), avec un sous-titre en plus.
-   Catégorie → titre : 8. Titre sur 40 d'interligne, sous-titre sur 20, collés. 8 de moins en haut. */
-.occ-intro-territoire { padding-top: 24px; }
-.occ-intro-territoire .type-title { margin-top: 8px; line-height: 40px; }
-.occ-intro-territoire .type-editorial-lead { line-height: 20px; }
-@media (min-width: 1024px) {
-  .occ-intro-territoire { padding-top: 40px; }
-}
+/* Bandeau territoire : catégorie et titre au même endroit que sur un espace, même hauteur de bandeau (132, puis 188 dès 1024).
+   Le titre et son sous-titre sont dans un bloc .occ-intro-title ; le sous-titre se pose sous le titre
+   (4 px sur son interligne) sans compter dans la hauteur. */
+.occ-intro-title { position: relative; }
+.occ-intro-sub { position: absolute; top: 100%; left: 0; margin-top: -4px; line-height: 20px; }
 
 /* Une d'espace : photo 16/9 empilée ; dès 1024, texte à droite sur le fond de page. */
 .occ-espace-une { display: flex; flex-direction: column; gap: 16px; }
