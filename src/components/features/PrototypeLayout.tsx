@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Monitor, Network, QrCode, Ruler, Smartphone, SwatchBook } from 'lucide-react'
+import { Monitor, Network, Ruler, Smartphone, SwatchBook } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import { PROJECT_DISPLAY_NAME, PROJECT_TYPE } from '@/config/project'
@@ -93,8 +93,7 @@ export function PrototypeLayout({
 
   const sitemapActive = pathname === '/sitemap'
   const designSystemActive = pathname === '/design-system'
-  const phoneActive = pathname === '/telephone'
-  const onPrototype = !sitemapActive && !designSystemActive && !phoneActive
+  const onPrototype = !sitemapActive && !designSystemActive
   const mobileActive = onPrototype && effectiveMode === 'mobile'
   // Consultation sur téléphone : prototype plein écran, pas le mockup desktop
   const isRealMobileView = !isDesktop && effectiveMode === 'desktop'
@@ -177,16 +176,6 @@ export function PrototypeLayout({
                   )}
                 >
                   <SwatchBook className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/telephone"
-                  aria-label="Consulter sur téléphone"
-                  className={cn(
-                    'inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface',
-                    phoneActive && 'bg-secondary text-surface'
-                  )}
-                >
-                  <QrCode className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/sitemap"

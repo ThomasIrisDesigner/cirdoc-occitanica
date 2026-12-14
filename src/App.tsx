@@ -4,7 +4,6 @@ import { PrototypeLayout } from '@/components/features/PrototypeLayout'
 import { INSTITUTION_SLUGS } from '@/lib/prototypeRoutes'
 import { DesignSystem } from '@/pages/DesignSystem'
 import { Integration } from '@/pages/Integration'
-import { PhonePreview } from '@/pages/PhonePreview'
 import { Prototype } from '@/pages/Prototype'
 import OccitanicaSitemap from '@/wireframes/Occitanica_Sitemap_V3'
 
@@ -37,14 +36,6 @@ export function App() {
         }
       />
 
-      <Route
-        path="/telephone"
-        element={
-          <PrototypeLayout alwaysDesktop>
-            <PhonePreview />
-          </PrototypeLayout>
-        }
-      />
 
       <Route
         path="/sitemap"
