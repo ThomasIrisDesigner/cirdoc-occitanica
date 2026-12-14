@@ -11,7 +11,7 @@ Qui fait quoi : **Thomas**, **Claude**, ou **?** (à décider).
 | 1b | Musiques, Histoires de…, Littérature | La photo a été agrandie sur les côtés (remplissage génératif). Les parties ajoutées n'existent qu'en 1024 px : à refaire dans Photoshop sur la photo pleine définition. Pour Littérature, la photo d'origine (1178 px) est aussi trop petite. | ? |
 | 2 | O en filigrane des affiches desktop (accueil) | Simulations recolorées : à refaire sur #F7E9CF. Sources dans `livrable/filigranes-espaces/`. | Thomas |
 | 5 | Bandeaux mobiles (3:1) | 1024 px : nets sur téléphone. Pas d'action. | — |
-| 3 | Favicon Occitanica | N'existe pas : le prototype affiche celui du studio. Piste : le signe sur le fond de page (lisible en 32 px, très petit en 16 px). | Thomas décide |
+| 3 | Favicon Occitanica | ✅ Le signe en rouille #B83A26, sans fond. Lisible sur onglet clair et sombre. | Claude |
 | 4 | Logos partenaires (pied de page) | Emplacements vides. | ? |
 
 ## Contenus d'exemple (pas bloquant, pour info)

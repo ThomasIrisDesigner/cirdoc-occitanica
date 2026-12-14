@@ -1,6 +1,6 @@
 OCCITANICA - ressources graphiques
 
-logos/    Signe et nom, en couleur et en clair (fonds sombres). Favicon : à venir.
+logos/    Signe et nom, en couleur et en clair (fonds sombres). favicon.svg : signe rouille #B83A26, sans fond.
 icones/   Icônes de l'interface, en SVG. Couleur : currentColor (prend la couleur du texte).
 espaces/  Un dossier par espace :
           tuile-mobile.png (+ survol)       tuile de l'accueil sous 1024 px, 200 x 248

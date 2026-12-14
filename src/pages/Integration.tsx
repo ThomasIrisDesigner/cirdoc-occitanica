@@ -89,6 +89,7 @@ const logos: Array<[string, string, boolean]> = [
   ['occitanica-nom.svg', 'Nom', false],
   ['occitanica-signe-clair.svg', 'Signe, fond sombre', true],
   ['occitanica-nom-clair.svg', 'Nom, fond sombre', true],
+  ['favicon.svg', 'Favicon (sans fond, rouille)', false],
 ]
 
 const icons = [
