@@ -97,13 +97,20 @@ const icons = [
   'facebook', 'linkedin', 'instagram', 'youtube', 'lecture', 'plus', 'point', 'filet-trait', 'filet-signe',
 ]
 
-const espaceAssets: Array<[string, string]> = [
-  ['culture-vivante', 'Culture vivante'],
-  ['litterature', 'Littérature'],
-  ['figures-oc', 'Figures d’oc'],
-  ['musiques', 'Musiques'],
-  ['histoires', 'Histoires de…'],
-  ['plein-cadre', 'Plein cadre'],
+// [dossier, nom, largeur du bandeau large en px, version définitive]
+const espaceAssets: Array<[string, string, number, boolean]> = [
+  ['culture-vivante', 'Culture vivante', 1354, false],
+  ['litterature', 'Littérature', 1024, false],
+  ['figures-oc', 'Figures d’oc', 2601, true],
+  ['musiques', 'Musiques', 1024, false],
+  ['histoires', 'Histoires de…', 1024, false],
+  ['plein-cadre', 'Plein cadre', 2280, true],
+]
+
+const examplePhotos = [
+  'une-a.png', 'une-b.png', 'une-c.png', 'une-d.png', 'boha-cornemuse-landes.jpg',
+  'col-1.png', 'col-2.png', 'col-3.png', 'col-4.png', 'col-5.png', 'col-6.png', 'col-7.png', 'col-8.png', 'col-9.png',
+  'viva-a.png', 'viva-b.png', 'viva-c.png', 'yt-francois.jpg', 'yt-kaufmann.jpg', 'yt-marchand.jpg', 'yt-marti.jpg',
 ]
 
 const breakpoints: Array<[string, string, string]> = [
@@ -302,7 +309,7 @@ export function Integration() {
           <a href="/integration/ressources.zip" download className={link}>
             Tout télécharger (zip)
           </a>{' '}
-          · Icônes en SVG, couleur currentColor : elles prennent la couleur du texte. Les photos d’articles et de Une (dossier photos-exemples) sont des exemples : les vraies viendront du CMS.
+          · Logos, favicon et icônes en SVG. Les icônes sont en currentColor : elles prennent la couleur du texte.
         </p>
 
         <h3 className="type-footer-title mt-6">Logos</h3>
@@ -333,18 +340,19 @@ export function Integration() {
         </ul>
 
         <h3 className="type-footer-title mt-8">Espaces</h3>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Ressources des espaces">
           <table className="type-ui-caption w-full border-collapse text-left">
             <thead>
               <tr className={row}>
                 <th className={th}>Espace</th>
                 <th className={th}>Tuile mobile</th>
                 <th className={th}>Affiche desktop</th>
-                <th className={th}>Bandeau</th>
+                <th className={th}>Bandeau mobile</th>
+                <th className={th}>Bandeau large</th>
               </tr>
             </thead>
             <tbody>
-              {espaceAssets.map(([slug, label]) => (
+              {espaceAssets.map(([slug, label, largeWidth, final]) => (
                 <tr key={slug} className={row}>
                   <td className={`${td} font-semibold`}>
                     {label}
@@ -359,14 +367,35 @@ export function Integration() {
                   <td className={td}>
                     <img src={`${RES}/espaces/${slug}/bandeau.jpg`} alt="" className="h-16 w-auto" />
                   </td>
+                  <td className={td}>
+                    <img src={`${RES}/espaces/${slug}/bandeau-large.jpg`} alt="" className="h-10 w-auto" />
+                    <span className={`mt-1 block ${final ? '' : 'text-[rgb(var(--color-text-brand))]'}`}>
+                      {largeWidth} px{final ? '' : ' · version nette à venir'}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="type-ui-caption mt-3 text-[rgb(var(--color-text-secondary))]">
-          Chaque dossier contient aussi les versions au survol et le bandeau large (dès 768). Tuile 200 × 248, affiche 400 × 496 (×2). Les O crème des affiches sont provisoires.
+          Chaque dossier contient aussi les versions au survol. Tuile 200 × 248 (sous 1024), affiche 400 × 496 (dès 1024), toutes deux en ×2. Bandeau mobile 1024 × 341 (3:1, sous 768). Bandeau large 6:1 (dès 768), cible 2880 px de large : il est affiché en object-fit: cover, donc rogné en haut et en bas sur les grands écrans, le sujet doit rester au centre. Les O crème des affiches sont provisoires.
         </p>
+
+        <h3 className="type-footer-title mt-8">Photos d’exemple</h3>
+        <p className="type-ui-caption mt-1 text-[rgb(var(--color-text-secondary))]">
+          Les photos utilisées dans le prototype (Une, articles, collections, vidéos), dossier <code>photos-exemples/</code>. Ce sont des exemples pour la mise en page : les vraies viendront du CMS. Leurs tailles et leurs formats ne sont pas des références.
+        </p>
+        <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
+          {examplePhotos.map((file) => (
+            <li key={file}>
+              <a href={`${RES}/photos-exemples/${file}`} download className="block">
+                <img src={`${RES}/photos-exemples/${file}`} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <code className="type-ui-credit mt-1 block break-all">{file}</code>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <div className="grid gap-x-12 lg:grid-cols-2">
