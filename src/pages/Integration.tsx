@@ -111,7 +111,7 @@ const espaceAssets: Array<[string, string, number, boolean]> = [
 const imageFormats: Array<[string, string, string, string]> = [
   ['16/9', 'Une (accueil dès 768, espaces, Collections), cartes des rails, photo d’ouverture d’article, vignettes de liste dès 768', '988 × 558', '1920 × 1080'],
   ['10/11', 'Une de l’accueil sous 768 (cadre 304 × 336), vignettes de liste sous 768 (80 × 88)', '304 × 336', '720 × 792'],
-  ['3/2', 'Diaporama d’article', '616 × 411', '1280 × 853'],
+  ['Libre', 'Diaporama d’article : cadre fixe 3/2, image entière dedans (object-fit: contain) sur fond crème, sans recadrage', '616 × 411', 'Tient dans 1232 × 822'],
   ['3:1', 'Bandeau d’espace et de territoire sous 768', '767 × 166', '1024 × 341'],
   ['6:1', 'Bandeau d’espace et de territoire dès 768 (rogné en haut et en bas, sujet au centre)', '1920 × 214', '2880 × 480'],
 ]
@@ -323,7 +323,7 @@ export function Integration() {
 
         <h3 className="type-footer-title mt-6">Formats d’images</h3>
         <p className="type-ui-caption mt-1 text-[rgb(var(--color-text-secondary))]">
-          Deux formats pour les photos d’articles : 16/9 et 10/11. Chaque article a donc deux recadrages dans le CMS. Les cadres sont remplis en object-fit: cover. Fichiers à produire environ en ×2.
+          Deux formats recadrés pour les photos d’articles : 16/9 et 10/11. Les images du diaporama gardent leur format. Chaque article a donc deux recadrages dans le CMS. Les cadres sont remplis en object-fit: cover. Fichiers à produire environ en ×2.
         </p>
         <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Formats d’images">
           <table className="type-ui-caption w-full border-collapse text-left">

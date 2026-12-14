@@ -20,7 +20,7 @@ Ces photos sont des exemples et viendront du CMS. Certaines sont trop petites po
 
 ## Dossier d'intégration
 
-- [x] Formats d'images dans le dossier : 16/9 et 10/11 pour les photos d'articles, plus 3/2 (diaporama) et les bandeaux. | Claude
+- [x] Formats d'images dans le dossier : 16/9 et 10/11 pour les photos d'articles, diaporama au format libre (cadre 3/2), bandeaux. | Claude
 - [ ] Mettre à jour `SYNTHESE.md` et `RAPPORT.md` avec les derniers changements. | Claude
 - [ ] Contrôle final : accessibilité à 390 et 1440, comparaison des captures. | Claude
 
