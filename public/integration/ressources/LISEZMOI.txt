@@ -1,0 +1,12 @@
+OCCITANICA - ressources graphiques
+
+logos/    Signe et nom, en couleur et en clair (fonds sombres). Favicon : à venir.
+icones/   Icônes de l'interface, en SVG. Couleur : currentColor (prend la couleur du texte).
+espaces/  Un dossier par espace :
+          tuile-mobile.png (+ survol)       tuile de l'accueil sous 1024 px, 200 x 248
+          affiche-desktop.webp (+ survol)   affiche de l'accueil dès 1024 px, 400 x 496
+          bandeau.jpg                       bandeau de la page espace sur téléphone, 3:1
+          bandeau-large.jpg                 bandeau dès 768 px
+
+Les O en crème des affiches desktop sont provisoires : version définitive à venir.
+Les photos d'articles, de Une et de collections sont des contenus d'exemple : elles viendront du CMS.

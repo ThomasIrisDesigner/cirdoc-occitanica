@@ -82,6 +82,29 @@ const components: Array<[string, string, string]> = [
   ['Pagination de la Une', 'occ-dots, occ-dot', 'Accueil.'],
 ]
 
+const RES = '/integration/ressources'
+
+const logos: Array<[string, string, boolean]> = [
+  ['occitanica-signe.svg', 'Signe', false],
+  ['occitanica-nom.svg', 'Nom', false],
+  ['occitanica-signe-clair.svg', 'Signe, fond sombre', true],
+  ['occitanica-nom-clair.svg', 'Nom, fond sombre', true],
+]
+
+const icons = [
+  'recherche', 'menu', 'fermer', 'chevron-gauche', 'chevron-droite', 'collections', 'contact', 'courriel',
+  'facebook', 'linkedin', 'instagram', 'youtube', 'lecture', 'plus', 'point', 'filet-trait', 'filet-signe',
+]
+
+const espaceAssets: Array<[string, string]> = [
+  ['culture-vivante', 'Culture vivante'],
+  ['litterature', 'Littérature'],
+  ['figures-oc', 'Figures d’oc'],
+  ['musiques', 'Musiques'],
+  ['histoires', 'Histoires de…'],
+  ['plein-cadre', 'Plein cadre'],
+]
+
 const breakpoints: Array<[string, string, string]> = [
   ['moins de 768', '16 px', 'Pleine largeur. En-tête 88 px, menu en panneau.'],
   ['768', '24 px', 'Navigation dans l’en-tête. Titre d’article 52 px.'],
@@ -138,6 +161,7 @@ export function Integration() {
           ['structure', 'Structure'],
           ['gabarits', 'Gabarits'],
           ['composants', 'Composants'],
+          ['ressources', 'Ressources'],
           ['grille', 'Grille'],
           ['polices', 'Polices'],
           ['regles', 'Règles'],
@@ -269,6 +293,78 @@ export function Integration() {
         </div>
         <p className="type-ui-caption mt-3 text-[rgb(var(--color-text-secondary))]">
           Les textes : classes type-* de la feuille, mêmes noms que dans le prototype.
+        </p>
+      </Section>
+
+      <Section id="ressources" title="Ressources graphiques">
+        <p className="type-ui-caption text-[rgb(var(--color-text-secondary))]">
+          <a href="/integration/ressources.zip" download className={link}>
+            Tout télécharger (zip)
+          </a>{' '}
+          · Icônes en SVG, couleur currentColor : elles prennent la couleur du texte. Les photos d’articles et de Une sont des exemples : elles viendront du CMS.
+        </p>
+
+        <h3 className="type-footer-title mt-6">Logos</h3>
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {logos.map(([file, label, dark]) => (
+            <li key={file} className="w-40">
+              <a href={`${RES}/logos/${file}`} download className="block">
+                <span className={`grid h-24 place-items-center border border-[rgb(var(--color-border))] p-4 ${dark ? 'bg-[rgb(var(--color-text))]' : 'bg-[rgb(var(--color-background-warm))]'}`}>
+                  <img src={`${RES}/logos/${file}`} alt="" className="max-h-14 max-w-full" />
+                </span>
+                <span className="type-ui-caption mt-1 block">{label}</span>
+                <code className="type-ui-caption block text-[rgb(var(--color-text-secondary))]">{file}</code>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="type-footer-title mt-8">Icônes</h3>
+        <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-9">
+          {icons.map((name) => (
+            <li key={name}>
+              <a href={`${RES}/icones/${name}.svg`} download className="flex flex-col items-center gap-2 border border-[rgb(var(--color-border))] px-1 py-3 text-center">
+                <img src={`${RES}/icones/${name}.svg`} alt="" className="h-6 w-6 object-contain" />
+                <code className="type-ui-credit break-all">{name}</code>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="type-footer-title mt-8">Espaces</h3>
+        <div className="mt-3 overflow-x-auto">
+          <table className="type-ui-caption w-full border-collapse text-left">
+            <thead>
+              <tr className={row}>
+                <th className={th}>Espace</th>
+                <th className={th}>Tuile mobile</th>
+                <th className={th}>Affiche desktop</th>
+                <th className={th}>Bandeau</th>
+              </tr>
+            </thead>
+            <tbody>
+              {espaceAssets.map(([slug, label]) => (
+                <tr key={slug} className={row}>
+                  <td className={`${td} font-semibold`}>
+                    {label}
+                    <code className="block font-normal text-[rgb(var(--color-text-secondary))]">espaces/{slug}/</code>
+                  </td>
+                  <td className={td}>
+                    <img src={`${RES}/espaces/${slug}/tuile-mobile.png`} alt="" className="h-16 w-auto bg-[rgb(var(--color-surface-emphasis))]" />
+                  </td>
+                  <td className={td}>
+                    <img src={`${RES}/espaces/${slug}/affiche-desktop.webp`} alt="" className="h-16 w-auto" />
+                  </td>
+                  <td className={td}>
+                    <img src={`${RES}/espaces/${slug}/bandeau.jpg`} alt="" className="h-16 w-auto" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="type-ui-caption mt-3 text-[rgb(var(--color-text-secondary))]">
+          Chaque dossier contient aussi les versions au survol et le bandeau large (dès 768). Tuile 200 × 248, affiche 400 × 496 (×2). Les O crème des affiches sont provisoires.
         </p>
       </Section>
 
