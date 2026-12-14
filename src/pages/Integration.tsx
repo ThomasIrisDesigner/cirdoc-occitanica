@@ -117,9 +117,9 @@ const imageFormats: Array<[string, string, string, string]> = [
 ]
 
 const examplePhotos = [
-  'une-a.png', 'une-b.png', 'une-c.png', 'une-d.png', 'boha-cornemuse-landes.jpg',
-  'col-1.png', 'col-2.png', 'col-3.png', 'col-4.png', 'col-5.png', 'col-6.png', 'col-7.png', 'col-8.png', 'col-9.png',
-  'viva-a.png', 'viva-b.png', 'viva-c.png', 'yt-francois.jpg', 'yt-kaufmann.jpg', 'yt-marchand.jpg', 'yt-marti.jpg',
+  'une-a.jpg', 'une-b.jpg', 'une-c.jpg', 'une-d.jpg', 'boha-cornemuse-landes.jpg',
+  'col-1.jpg', 'col-2.jpg', 'col-3.jpg', 'col-4.jpg', 'col-5.jpg', 'col-6.jpg', 'col-7.jpg', 'col-8.jpg', 'col-9.jpg',
+  'viva-a.jpg', 'viva-b.jpg', 'viva-c.jpg', 'yt-francois.jpg', 'yt-kaufmann.jpg', 'yt-marchand.jpg', 'yt-marti.jpg',
 ]
 
 const breakpoints: Array<[string, string, string]> = [
