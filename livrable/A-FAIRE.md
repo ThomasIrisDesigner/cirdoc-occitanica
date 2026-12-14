@@ -24,6 +24,10 @@ Ces photos sont des exemples et viendront du CMS. Certaines sont trop petites po
 - [ ] Mettre à jour `SYNTHESE.md` et `RAPPORT.md` avec les derniers changements. | Claude
 - [ ] Contrôle final : accessibilité à 390 et 1440, comparaison des captures. | Claude
 
+## À garder en tête
+
+- Le menu Intégration existe en deux exemplaires : dans le prototype (`src/components/features/IntegrationMenu.tsx`) et dans l'outil Mesures (`public/revue/index.html`). Toute modification se fait aux deux endroits.
+
 ## Décisions en attente
 
 - [ ] Le lien « Afficher la barre » visible par le client dans le pied de page. | Thomas
