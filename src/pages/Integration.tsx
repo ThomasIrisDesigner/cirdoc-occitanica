@@ -125,7 +125,7 @@ const examplePhotos = [
 const breakpoints: Array<[string, string, string]> = [
   ['moins de 768', '16 px', 'Pleine largeur. En-tête 88 px, menu en panneau.'],
   ['768', '24 px', 'Navigation dans l’en-tête. Titre d’article 52 px.'],
-  ['1024', '40 px', 'En-tête 112 px, bandeaux crème, fond #faf6ee.'],
+  ['1024', '40 px', 'En-tête 112 px, bandeaux crème, fond #fdfbf7.'],
   ['1280', '≥ 40 px', 'Colonne de 1280 centrée.'],
   ['1440', '≥ 80 px', 'Colonne de 1600 centrée.'],
 ]

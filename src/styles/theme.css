@@ -1990,7 +1990,7 @@ summary,
 
   .espace-une-copy {
     justify-content: center;
-    background-color: rgb(var(--color-surface-subtle));
+    background-color: rgb(var(--color-background-warm));
     padding: var(--space-6) var(--space-8);
   }
 
@@ -2122,15 +2122,17 @@ summary,
    Classe .site-b sur tout le site, .home-b sur la home. L'ancienne home (/home-ancienne) ne les porte pas.
    Même palette que la charte. Sous 1024, rien ne change. */
 @container page (min-width: 1024px) {
-  /* Sur tout le site : le fond s'éclaircit d'un cran de la charte (#faf6ee au lieu de #f4efe6),
-     l'en-tête clair suit. Les en-têtes et bandeaux sable passent au crème chaud des « O ». */
+  /* Sur tout le site : le fond de page passe au presque blanc #fdfbf7 (au lieu de #f4efe6),
+     l'en-tête clair suit. Les en-têtes et bandeaux sable passent au crème chaud des « O ».
+     Rouille de la charte sur ce fond : 5,5:1. */
   .site-b {
-    --color-background-warm: var(--color-surface-subtle);
+    --site-b-ground: 253 251 247; /* presque blanc #fdfbf7 */
+    --color-background-warm: var(--site-b-ground);
     --site-b-intro: 247 233 207; /* crème chaud #f7e9cf, celui des « O » de la home */
   }
 
   .home-b {
-    --home-b-ground: rgb(var(--color-surface-subtle));
+    --home-b-ground: rgb(var(--site-b-ground));
     background-color: var(--home-b-ground);
   }
 

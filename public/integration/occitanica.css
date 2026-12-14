@@ -64,7 +64,7 @@
   /* Couleurs. Même teinte, rôles distincts : ne pas les fusionner. */
   --color-paper: #ffffff;           /* fond sous le texte des pages de texte : blanc voulu, validé */
   --color-paper-warm: #f4efe6;      /* fond de page, mobile et tablette */
-  --color-paper-subtle: #faf6ee;    /* fond de page dès 1024 */
+  --color-paper-subtle: #fdfbf7;    /* fond de page dès 1024 : presque blanc (rouille 5,5:1) */
   --color-cream: #f7e9cf;           /* en-têtes et bandeaux dès 1024 (crème des « O ») */
   --color-sand: #e8dcc4;            /* en-têtes et bandeaux sous 1024, filets */
   --color-sand-strong: #e2c295;     /* accent sable, pastilles */
