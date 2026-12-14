@@ -20,7 +20,7 @@ Ces photos sont des exemples et viendront du CMS. Certaines sont trop petites po
 
 ## Dossier d'intégration
 
-- [ ] Donner au développeur les tailles d'images à produire par emplacement (Une, cartes, bandeaux, collections). | Claude
+- [x] Formats d'images dans le dossier : 16/9 et 10/11 pour les photos d'articles, plus 3/2 (diaporama) et les bandeaux. | Claude
 - [ ] Mettre à jour `SYNTHESE.md` et `RAPPORT.md` avec les derniers changements. | Claude
 - [ ] Contrôle final : accessibilité à 390 et 1440, comparaison des captures. | Claude
 
