@@ -109,10 +109,10 @@ const espaceAssets: Array<[string, string, number, boolean]> = [
 
 // [format, où, plus grand affichage, fichier à produire]
 const imageFormats: Array<[string, string, string, string]> = [
-  ['16/9', 'Photo d’ouverture d’article, Une d’espace, cartes des rails, vignettes de liste dès 768. Recadrées dans un cadre d’une autre forme : Une de l’accueil (640 × 400 dès 768, 960 × 440 dès 1280) et photo de Collections (hauteur de la colonne dès 1024)', '960 × 540', '1920 × 1080'],
+  ['16/9', 'Une de l’accueil dès 1024 (816 × 459, puis 996 × 560 dès 1280), photo d’ouverture d’article, Une d’espace, cartes des rails, vignettes de liste dès 768. Recadrées dans un cadre d’une autre forme : Une de l’accueil de 768 à 1023 (640 × 400) et photo de Collections dès 1024 (hauteur de la colonne)', '996 × 560', '1920 × 1080'],
   ['10/11', 'Une de l’accueil sous 768 (304 × 336), vignettes de liste sous 768 (80 × 88)', '304 × 336', '720 × 792'],
   ['Libre', 'Diaporama d’article : cadre fixe 3/2, image entière dedans (object-fit: contain) sur fond crème, sans recadrage', '616 × 411', 'Au plus 1232 × 822'],
-  ['3:1', 'Bandeau d’espace et de territoire sous 768 (390 × 132 sur téléphone, recadré en haut et en bas au-delà)', '767 × 166', '1024 × 341'],
+  ['3:1', 'Bandeau d’espace et de territoire sous 768 (sur téléphone : 390 × 132 pour un espace, 390 × 166 pour un territoire ; au-delà, recadré en haut et en bas)', '767 × 166', '1024 × 341'],
   ['6:1', 'Bandeau d’espace et de territoire dès 768 (recadré en haut et en bas sur les grands écrans)', '1920 × 214', '2880 × 480'],
 ]
 
