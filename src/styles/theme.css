@@ -1039,6 +1039,17 @@ summary,
   --chip-rest: rgb(var(--color-surface-emphasis));
 }
 
+/* Bandeau territoire : même hauteur que le bandeau espace, qui fait foi (132, puis 188 dès 1024).
+   Le sous-titre en plus se loge en resserrant : 8 px de moins en haut, 8 entre catégorie et titre,
+   titre sur 40 px d'interligne, sous-titre sur 20 collé au titre. */
+.page-intro-territoire-title {
+  line-height: 40px;
+}
+
+.page-intro-territoire-lead {
+  line-height: 20px;
+}
+
 /* Bandeau espace : le 3:1 sur le téléphone, le 6:1 dès que la page s'élargit. */
 .page-intro-wide {
   display: none;
@@ -2171,6 +2182,10 @@ summary,
   /* Le bandeau rend 16 des 24 px gagnés par l'en-tête : il ne grandit que de 8. */
   .site-b .page-intro {
     padding-top: var(--space-12);
+  }
+
+  .site-b .page-intro-territoire {
+    padding-top: var(--space-10);
   }
 
   /* Espaces : six affiches sur une ligne. Le pictogramme est le héros : « O » sable au repos,

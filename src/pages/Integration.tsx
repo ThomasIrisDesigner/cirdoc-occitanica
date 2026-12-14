@@ -40,7 +40,7 @@ const gabarits: Array<{ name: string; pages: string; blocks: string; classes: st
     name: 'Rubrique',
     pages: 'Espaces, territoires',
     blocks: 'En-tête sable · Bandeau · À la une de la rubrique · Filtres · Rails de cartes · Collections (territoire) · Pied de page',
-    classes: 'occ-header-sand, occ-intro, occ-espace-une, occ-chip-row, occ-chip, occ-rail, occ-rail-card',
+    classes: 'occ-header-sand, occ-intro (+ occ-intro-territoire), occ-espace-une, occ-chip-row, occ-chip, occ-rail, occ-rail-card',
   },
   {
     name: 'Texte',
@@ -112,8 +112,8 @@ const imageFormats: Array<[string, string, string, string]> = [
   ['16/9', 'Une de l’accueil dès 1024 (816 × 459, puis 996 × 560 dès 1280), photo d’ouverture d’article, Une d’espace, cartes des rails, vignettes de liste dès 768. Recadrées dans un cadre d’une autre forme : Une de l’accueil de 768 à 1023 (640 × 400) et photo de Collections dès 1024 (hauteur de la colonne)', '996 × 560', '1920 × 1080'],
   ['10/11', 'Une de l’accueil sous 768 (304 × 336), vignettes de liste sous 768 (80 × 88)', '304 × 336', '720 × 792'],
   ['Libre', 'Diaporama d’article : cadre fixe 3/2, image entière dedans (object-fit: contain) sur fond crème, sans recadrage', '616 × 411', 'Au plus 1232 × 822'],
-  ['3:1', 'Bandeau d’espace et de territoire sous 768 (sur téléphone : 390 × 132 pour un espace, 390 × 166 pour un territoire ; au-delà, recadré en haut et en bas)', '767 × 166', '1024 × 341'],
-  ['6:1', 'Bandeau d’espace et de territoire dès 768 (recadré en haut et en bas sur les grands écrans)', '1920 × 214', '2880 × 480'],
+  ['3:1', 'Bandeau d’espace et de territoire sous 768 (132 px de haut ; recadré en haut et en bas au-delà de 390)', '767 × 132', '1024 × 341'],
+  ['6:1', 'Bandeau d’espace et de territoire dès 768 (recadré en haut et en bas sur les grands écrans)', '1920 × 188', '2880 × 480'],
 ]
 
 const examplePhotos = [

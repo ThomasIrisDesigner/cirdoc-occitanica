@@ -42,7 +42,7 @@ export function TerritoirePageView({
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
       <SiteHeader go={go} onLogo={() => go('home')} tone="sand" />
 
-      <section className="page-intro on-sand relative overflow-hidden pb-8 pt-8">
+      <section className="page-intro page-intro-territoire on-sand relative overflow-hidden pb-6 pt-6">
         <div className="page-intro-ground absolute inset-0 bg-[rgb(var(--color-surface-emphasis))]" />
         <div className="absolute inset-0 overflow-hidden mix-blend-luminosity" style={{ opacity: 0.08 }}>
           <img src={bandeauLitterature} alt="" className="page-intro-short absolute inset-0 size-full object-cover" />
@@ -50,8 +50,8 @@ export function TerritoirePageView({
         </div>
         <div className="home-gutter relative">
         <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Territoires</p>
-        <h1 className={`${typography.title} mt-3`}>{config.label}</h1>
-        <p className={`${typography.editorialLead} mt-1 text-[rgb(var(--color-text-secondary))]`}>
+        <h1 className={`${typography.title} page-intro-territoire-title mt-2`}>{config.label}</h1>
+        <p className={`${typography.editorialLead} page-intro-territoire-lead text-[rgb(var(--color-text-secondary))]`}>
           {TERRITOIRE_SOUS_TITRES[terKey]}
         </p>
         </div>
