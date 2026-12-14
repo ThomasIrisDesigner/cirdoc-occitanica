@@ -1,9 +1,9 @@
 import * as React from 'react'
-import { Monitor, Network, Ruler, Smartphone, SwatchBook } from 'lucide-react'
+import { Monitor, Smartphone } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import { PROJECT_DISPLAY_NAME, PROJECT_TYPE } from '@/config/project'
-import { revueHref } from '@/lib/revueLink'
+import { IntegrationMenu } from '@/components/features/IntegrationMenu'
 import { cn } from '@/lib/utils'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 
@@ -167,39 +167,7 @@ export function PrototypeLayout({
           <div className="flex items-center gap-2">
             {isDesktop && (
               <div className="flex items-center gap-2">
-                <Link
-                  to="/design-system"
-                  aria-label="Design system"
-                  className={cn(
-                    'inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface',
-                    designSystemActive && 'bg-secondary text-surface'
-                  )}
-                >
-                  <SwatchBook className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/sitemap"
-                  aria-label="Arborescence du site"
-                  className={cn(
-                    'inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface',
-                    sitemapActive && 'bg-secondary text-surface'
-                  )}
-                >
-                  <Network className="h-4 w-4" />
-                </Link>
-                {/* Outil de revue : la page en cours, marges et écarts mesurés. Page statique, hors du routeur. */}
-                <a
-                  href="/revue/"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    window.location.assign(revueHref(pathname, effectiveMode === 'mobile' ? 390 : window.innerWidth))
-                  }}
-                  aria-label="Mesures : marges et écarts de cette page"
-                  title="Mesures : marges et écarts de cette page"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface"
-                >
-                  <Ruler className="h-4 w-4" />
-                </a>
+                <IntegrationMenu mobileView={effectiveMode === 'mobile'} />
                 {allowSwitch && (
                   <button
                     type="button"
