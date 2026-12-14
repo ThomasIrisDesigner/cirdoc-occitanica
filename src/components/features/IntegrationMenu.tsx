@@ -1,12 +1,12 @@
 import * as React from 'react'
-import { ChevronDown, Download, ExternalLink, FileCode, LayoutTemplate, Network, Ruler, SwatchBook, Wrench } from 'lucide-react'
+import { ChevronDown, Download, ExternalLink, FileCode, LayoutTemplate, Ruler, SwatchBook, Wrench } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { revueHref } from '@/lib/revueLink'
 import { cn } from '@/lib/utils'
 
 /** Pages de l'application qui appartiennent au menu : le bouton reste allumé dessus. */
-const MENU_ROUTES = ['/design-system', '/integration', '/sitemap']
+const MENU_ROUTES = ['/design-system', '/integration']
 
 const itemClass =
   'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-xs text-surface/85 transition-colors hover:bg-surface/10 hover:text-surface focus-visible:bg-surface/10 focus-visible:text-surface focus-visible:outline-none'
@@ -78,6 +78,15 @@ export function IntegrationMenu({ mobileView }: { mobileView: boolean }) {
         >
           <ul className="flex flex-col">
             <li>
+              <Link to="/integration" className={itemClass} aria-current={pathname === '/integration' ? 'page' : undefined}>
+                <LayoutTemplate className="h-4 w-4 shrink-0" aria-hidden />
+                <span className="flex flex-col">
+                  Dossier d’intégration
+                  <span className="text-surface/55">Structure, gabarits, composants</span>
+                </span>
+              </Link>
+            </li>
+            <li>
               <a href="/revue/" onClick={openRevue} className={itemClass}>
                 <Ruler className="h-4 w-4 shrink-0" aria-hidden />
                 <span className="flex flex-col">
@@ -87,24 +96,9 @@ export function IntegrationMenu({ mobileView }: { mobileView: boolean }) {
               </a>
             </li>
             <li>
-              <Link to="/integration" className={itemClass} aria-current={pathname === '/integration' ? 'page' : undefined}>
-                <LayoutTemplate className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="flex flex-col">
-                  Consignes d’intégration
-                  <span className="text-surface/55">Paliers, polices, classes par page</span>
-                </span>
-              </Link>
-            </li>
-            <li>
               <Link to="/design-system" className={itemClass} aria-current={pathname === '/design-system' ? 'page' : undefined}>
                 <SwatchBook className="h-4 w-4 shrink-0" aria-hidden />
                 Design system
-              </Link>
-            </li>
-            <li>
-              <Link to="/sitemap" className={itemClass} aria-current={pathname === '/sitemap' ? 'page' : undefined}>
-                <Network className="h-4 w-4 shrink-0" aria-hidden />
-                Arborescence du site
               </Link>
             </li>
           </ul>
