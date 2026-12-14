@@ -148,7 +148,7 @@
       <div class="pane">
         <div class="pane-label" id="label-proto">Prototype</div>
         <div class="col" id="scroll-proto" tabindex="0" aria-label="Capture du prototype">
-          <div class="shot"><img id="img-proto" alt=""><div class="layer" id="margins"></div><div class="layer" id="gaps"></div></div>
+          <p id="proto-missing" hidden style="padding:24px;color:#6e6258">Le menu n’existe que sous 768 px : voir la largeur 390. Au-delà, la navigation est dans l’en-tête.</p><div class="shot"><img id="img-proto" alt=""><div class="layer" id="margins"></div><div class="layer" id="gaps"></div></div>
         </div>
       </div>
       <div class="pane" id="pane-dev" hidden>
@@ -171,6 +171,7 @@ const GROUPS = [
   ["Collections", [["collections", "Collections"]]],
   ["Recherche", [["recherche", "Résultats"], ["derniers-articles", "Derniers articles"]]],
   ["Pied de page", [["mentions-legales", "Mentions légales"], ["partenaires", "Partenaires"]]],
+  ["Panneaux", [["menu-ouvert", "Menu ouvert"], ["recherche-ouverte", "Recherche ouverte"]]],
 ]
 const LABEL = Object.fromEntries(GROUPS.flatMap(([, list]) => list))
 
@@ -203,6 +204,22 @@ const NOTES = {
   </ul>`,
 }
 NOTES["derniers-articles"] = NOTES.recherche
+NOTES["menu-ouvert"] = `<ul>
+    <li>Sous 768 seulement : dès 768, la navigation est dans l’en-tête et le bouton menu disparaît.</li>
+    <li>Plein écran, fenêtre modale (Échap ferme, la page ne défile plus). Seul le contenu défile.</li>
+    <li>Barre du haut à 16 px du bord, entrées à 24 px. Filets sable entre les groupes, 16 px au-dessus et dessous.</li>
+    <li>Espaces et Collections : 20 / 24, 16 px au-dessus et dessous. Territoires : 16 / 24, 8 px. Territoires sans page : en gris, pas cliquables.</li>
+    <li>Page en cours : rouille. Classes occ-menu-* de la feuille.</li>
+  </ul>`
+NOTES["recherche-ouverte"] = `<ul>
+    <li>Sous 768 : plein écran, comme le menu. Dès 768 : volet sous l’en-tête, jusqu’au bas de la fenêtre ; l’en-tête reste visible et la loupe devient « Fermer ».</li>
+    <li>Colonne de 664 centrée, 48 px en haut et en bas (dès 768).</li>
+    <li>Trois blocs séparés par un filet : articles, collections (Gallica, nouvel onglet), autres ressources.</li>
+    <li>Ressources : liste sur téléphone, grille de 3 dès 768 avec filets entre colonnes et rangées.</li>
+    <li>Classes occ-search-* et occ-resource-* de la feuille.</li>
+  </ul>`
+/* Pages qui n'existent pas à toutes les largeurs. */
+const ONLY = { "menu-ouvert": ["390"] }
 for (const k of ["article-specimen", "collection-larzac", "article-presentation", "dossier-larzac", "mentions-legales", "partenaires"]) NOTES[k] = NOTES["article-boha"]
 for (const k of Object.keys(LABEL)) if (k.startsWith("espace-") || k.startsWith("territoire-")) NOTES[k] = `<ul>
     <li>Bandeau : 3:1 sur le téléphone (image courte), image large dès 768. Photo en filigrane, mode luminosité.</li>
@@ -288,7 +305,10 @@ function show() {
   $("label-proto").textContent = `Prototype · ${width} px`
   $("label-dev").textContent = `Intégration · ${width} px`
   imgProto.onload = () => { fit(); renderLayers() }
-  imgProto.src = `proto/${width}/${page}.jpg?v=1`
+  const missing = ONLY[page] && !ONLY[page].includes(width)
+  imgProto.hidden = missing
+  $("proto-missing").hidden = !missing
+  if (!missing) imgProto.src = `proto/${width}/${page}.jpg?v=2`
   imgProto.alt = `Prototype, ${LABEL[page]}, ${width} px`
   const dev = devImages[`${width}/${page}`]
   imgDev.hidden = !dev; $("dev-empty").hidden = !!dev

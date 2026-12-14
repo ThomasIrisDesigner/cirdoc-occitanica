@@ -65,8 +65,8 @@ const gabarits: Array<{ name: string; pages: string; blocks: string; classes: st
 const components: Array<[string, string, string]> = [
   ['En-tête', 'occ-header (+ -sand, -dark, -compact)', 'Toutes les pages. 88 px, 112 dès 1024. Barre compacte de 64 px au retour du défilement.'],
   ['Bandeau Espaces / Territoires', 'occ-header-band', 'Desktop : s’ouvre sous l’en-tête depuis la navigation.'],
-  ['Menu', '—', 'Mobile : panneau plein écran depuis le bouton menu.'],
-  ['Panneau de recherche', '—', 'S’ouvre depuis la loupe de l’en-tête.'],
+  ['Menu', 'occ-menu, occ-menu-bar, occ-menu-sheet, occ-menu-item', 'Sous 768 seulement : panneau plein écran depuis le bouton menu. Mesures : Menu ouvert.'],
+  ['Panneau de recherche', 'occ-search-panel, occ-search-block, occ-resource-list', 'Loupe de l’en-tête. Plein écran sous 768, volet sous l’en-tête dès 768. Mesures : Recherche ouverte.'],
   ['Pied de page', 'occ-footer, occ-footer-disc, occ-partners', 'Toutes les pages.'],
   ['Bouton d’action', 'occ-button', '44 px, capitales.'],
   ['Lien d’action', 'occ-link-action', 'Lire l’article →, Voir les derniers articles →'],

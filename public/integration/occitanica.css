@@ -719,3 +719,139 @@
   .occ-footer-columns { grid-template-columns: max-content max-content max-content; justify-content: space-between; }
   .occ-footer-places { grid-column: auto; }
 }
+
+
+/* --------------------------------------------------------------------------
+   13. Menu (sous 768 seulement)
+   Panneau plein écran (role="dialog", aria-modal), ouvert par le bouton menu
+   de l'en-tête. Dès 768, la navigation est dans l'en-tête et le bouton disparaît.
+   Échap ferme. Le défilement de la page est bloqué pendant l'ouverture.
+   -------------------------------------------------------------------------- */
+
+.occ-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+
+/* Barre du haut : logo à gauche ; loupe, fermer (contour rouille), FR / OC à droite. */
+.occ-menu-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.occ-menu-close { border-color: var(--color-action); }
+
+/* Contenu : défile seul, entrées à 24 px du bord. */
+.occ-menu-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  padding: 0 24px 32px;
+}
+
+/* Étiquette de groupe (Les espaces, Les documents, Territoires) : type-ui-category, gris. */
+.occ-menu-label { margin: 0; padding: 16px 0 8px; color: var(--color-ink-soft); }
+.occ-menu-label:first-child { padding-top: 24px; }
+
+.occ-menu-list { margin: 0; padding: 0; list-style: none; }
+
+/* Entrée d'espace et Collections : type-menu-item (20 / 24, 500), 16 px au-dessus et dessous. */
+.occ-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+/* Territoire : type-menu-item-quiet (16 / 24, 400), 8 px au-dessus et dessous. Sans page : gris, pas un lien. */
+.occ-menu-item-quiet { padding: 8px 0; }
+.occ-menu-item[aria-current="page"] { color: var(--color-action); }
+.occ-menu-item:active { background: var(--color-sand); }
+.occ-menu-item-disabled { color: var(--color-ink-soft); }
+
+/* Filet entre les groupes : 1 px sable, 16 px au-dessus et dessous. */
+.occ-menu-rule { height: 1px; margin: 16px 0; background: var(--color-sand); }
+
+/* Marque Collections : carré encre de 22 px, pictogramme crème de 14 px. Rouille si page en cours. */
+.occ-menu-collections-mark { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; background: var(--color-ink); color: var(--color-paper-warm); }
+.occ-menu-item[aria-current="page"] .occ-menu-collections-mark { background: var(--color-action); }
+
+
+/* --------------------------------------------------------------------------
+   14. Panneau de recherche
+   Ouvert par la loupe de l'en-tête (role="dialog"). Trois blocs :
+   Articles (champ + « Voir les derniers articles »), Collections (champ Gallica
+   + « Recherche avancée », nouvel onglet), Nos autres ressources (6 liens externes).
+   Sous 768 : plein écran, comme le menu. Dès 768 : volet sous l'en-tête.
+   -------------------------------------------------------------------------- */
+
+/* Sous 768 : plein écran. Barre du haut comme le menu (fermer à contour rouille, bouton menu). */
+.occ-search-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-paper-warm);
+  color: var(--color-ink);
+}
+.occ-search-panel .occ-menu-bar { padding: 12px 16px; }
+.occ-search-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 32px; }
+
+/* Bloc : titre type-heading, champ 16 px dessous, lien d'action 8 px sous le champ. */
+.occ-search-block { display: flex; flex-direction: column; padding: 24px 0; }
+.occ-search-block + .occ-search-block { border-top: 1px solid var(--color-sand); }
+.occ-search-block form { margin-top: 16px; }
+.occ-search-action { margin-top: 8px; min-height: var(--size-touch); }
+
+/* Ressources : liste, filet 1 px entre les lignes, 44 px de cible au moins. */
+.occ-resource-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.occ-resource-list li { border-bottom: 1px solid var(--color-sand); }
+.occ-resource-list li:last-child { border-bottom: 0; }
+.occ-resource-link { display: flex; flex-direction: column; justify-content: center; min-height: var(--size-touch); padding: 12px 0; }
+.occ-resource-link .type-editorial-secondary { margin-top: -2px; color: var(--color-ink-soft); }
+
+@media (min-width: 768px) {
+  /* Volet : posé sous l'en-tête (top = bas de l'en-tête, calculé au clic), jusqu'au bas de la fenêtre.
+     L'en-tête reste visible et cliquable ; la loupe devient « Fermer ». */
+  .occ-search-panel {
+    top: var(--search-top, var(--size-header));
+    height: auto;
+    bottom: 0;
+    z-index: 20;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .occ-search-panel .occ-menu-bar { display: none; }
+  .occ-search-body { overflow: visible; padding: 48px var(--gutter-page); }
+  .occ-search-column { width: min(100%, var(--column-measure)); margin: 0 auto; }
+  .occ-search-block { padding: 0 0 24px; }
+  .occ-search-block + .occ-search-block { padding-top: 24px; }
+  .occ-search-action { min-height: 32px; }
+
+  /* Ressources : grille de 3, 24 px entre les rangées. Filets verticaux entre colonnes
+     (centrés, 12 px plus courts en haut et en bas) et horizontaux entre rangées. */
+  .occ-resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
+  .occ-resource-list li { position: relative; min-width: 0; border-bottom: 0; }
+  .occ-resource-list li:not(:nth-child(3n + 1)) { padding-left: 16px; }
+  .occ-resource-list li:not(:nth-child(3n)) { padding-right: 16px; }
+  .occ-resource-list li:not(:nth-child(3n + 1))::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 0; width: 1px; background: var(--color-sand); }
+  .occ-resource-list li:nth-child(n + 4)::after { content: ""; position: absolute; top: -12px; left: 50%; width: calc(100% - 48px); height: 1px; transform: translate(-50%, -50%); background: var(--color-sand); }
+  .occ-resource-link { min-height: 32px; padding: 8px 0; }
+}
