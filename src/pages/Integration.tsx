@@ -301,7 +301,7 @@ export function Integration() {
           <a href="/integration/ressources.zip" download className={link}>
             Tout télécharger (zip)
           </a>{' '}
-          · Icônes en SVG, couleur currentColor : elles prennent la couleur du texte. Les photos d’articles et de Une sont des exemples : elles viendront du CMS.
+          · Icônes en SVG, couleur currentColor : elles prennent la couleur du texte. Les photos d’articles et de Une (dossier photos-exemples) sont des exemples : les vraies viendront du CMS.
         </p>
 
         <h3 className="type-footer-title mt-6">Logos</h3>

@@ -9,4 +9,5 @@ espaces/  Un dossier par espace :
           bandeau-large.jpg                 bandeau dès 768 px
 
 Les O en crème des affiches desktop sont provisoires : version définitive à venir.
-Les photos d'articles, de Une et de collections sont des contenus d'exemple : elles viendront du CMS.
+photos-exemples/  Photos d'articles, de Une et de collections, telles qu'utilisées dans le prototype.
+          Ce sont des exemples : les vraies viendront du CMS. Certaines sont trop petites ou trop lourdes.
