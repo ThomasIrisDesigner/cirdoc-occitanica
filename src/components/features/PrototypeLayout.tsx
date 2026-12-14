@@ -93,7 +93,8 @@ export function PrototypeLayout({
 
   const sitemapActive = pathname === '/sitemap'
   const designSystemActive = pathname === '/design-system'
-  const onPrototype = !sitemapActive && !designSystemActive
+  // Pages outils (toujours en grand) : les boutons de vue ramènent à l'accueil dans la vue choisie.
+  const onPrototype = !sitemapActive && !designSystemActive && pathname !== '/integration'
   const mobileActive = onPrototype && effectiveMode === 'mobile'
   // Consultation sur téléphone : prototype plein écran, pas le mockup desktop
   const isRealMobileView = !isDesktop && effectiveMode === 'desktop'
@@ -175,7 +176,7 @@ export function PrototypeLayout({
                     onClick={() => selectView('desktop')}
                     className={cn(
                       'inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/10 text-surface/80 transition-colors hover:bg-surface/15 hover:text-surface',
-                      mode === 'desktop' && 'bg-secondary text-surface'
+                      onPrototype && mode === 'desktop' && 'bg-secondary text-surface'
                     )}
                   >
                     <Monitor className="h-4 w-4" />
