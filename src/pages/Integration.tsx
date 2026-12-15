@@ -103,7 +103,7 @@ const espaceAssets: Array<[string, string, number, boolean]> = [
   ['litterature', 'Littérature', 2880, true],
   ['figures-oc', 'Figures d’oc', 2601, true],
   ['musiques', 'Musiques', 2880, true],
-  ['histoires', 'Histoires de…', 1024, false],
+  ['histoires', 'Histoires de…', 2880, true],
   ['plein-cadre', 'Plein cadre', 2280, true],
 ]
 
