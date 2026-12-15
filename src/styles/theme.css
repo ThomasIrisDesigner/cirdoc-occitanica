@@ -1211,6 +1211,12 @@ summary,
   height: 26px;
 }
 
+/* Sur téléphone, les logos vont par deux : CIRDOC et BnF, puis Ethnopôle et Collex. Jamais un logo seul sur sa ligne. */
+.footer-partners-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
 /* Logo empilé. Dès 768, le nom passe à droite du signe, calé sur son bas. */
 .logo {
   position: relative;
@@ -1870,6 +1876,10 @@ summary,
 
   .footer-partner-logo-tres-grand {
     height: 64px;
+  }
+
+  .footer-partners-break {
+    display: none;
   }
 
   .footer-partner-logo-petit {

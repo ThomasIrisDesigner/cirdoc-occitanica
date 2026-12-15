@@ -714,6 +714,8 @@
 .occ-partners img.occ-partner-grand { height: 44px; }
 .occ-partners img.occ-partner-tres-grand { height: 52px; }
 .occ-partners img.occ-partner-petit { height: 26px; }
+/* Sur téléphone, les logos vont par deux : un <span class="occ-partners-break"></span> après le 2e logo force la ligne. */
+.occ-partners-break { flex-basis: 100%; height: 0; }
 
 @media (min-width: 768px) {
   /* Contact et réseaux côte à côte, adresses dessous. */
@@ -724,6 +726,7 @@
   .occ-partners img { height: 40px; max-width: min(200px, calc((100% - 120px) / 4)); }
   .occ-partners img.occ-partner-grand { height: 56px; }
   .occ-partners img.occ-partner-tres-grand { height: 64px; }
+  .occ-partners-break { display: none; }
   .occ-partners img.occ-partner-petit { height: 32px; }
 }
 

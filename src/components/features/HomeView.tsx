@@ -996,14 +996,15 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
       </div>
       <div className="footer-partners" role="region" aria-label="Logos des partenaires">
         <div className="home-gutter footer-partners-row">
-          {FOOTER_LOGOS.map((logo) => (
+          {FOOTER_LOGOS.map((logo, index) => [
+            index === 2 ? <span key="coupure" className="footer-partners-break" aria-hidden="true" /> : null,
             <img
               key={logo.alt}
               src={logo.src}
               alt={logo.alt}
               className={logo.taille ? `footer-partner-logo footer-partner-logo-${logo.taille}` : 'footer-partner-logo'}
-            />
-          ))}
+            />,
+          ])}
         </div>
       </div>
     </footer>
