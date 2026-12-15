@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Dossiers personnels de Thomas, jamais mis en ligne
+public/inspirations/
+livrable/comparaison-fond/
