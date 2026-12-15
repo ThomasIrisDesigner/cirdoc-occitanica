@@ -5,7 +5,7 @@ import { SearchField } from '@/components/features/SearchPanel'
 import { PROJECT_DISPLAY_NAME } from '@/config/project'
 import { typography, typeScale } from '@/styles/typography'
 
-type ColorGroup = 'Fonds' | 'Textes' | 'Actions' | 'Repères' | 'Chrome prototype'
+type ColorGroup = 'Fonds' | 'Textes' | 'Actions' | 'Repères'
 
 type ColorVar = {
   name: string
@@ -19,7 +19,6 @@ const COLOR_GROUPS: ColorGroup[] = [
   'Textes',
   'Actions',
   'Repères',
-  'Chrome prototype',
 ]
 
 const COLOR_GROUP: Record<string, ColorGroup> = {
@@ -41,28 +40,13 @@ const COLOR_GROUP: Record<string, ColorGroup> = {
   '--color-action-hover': 'Actions',
   '--color-action-pressed': 'Actions',
   '--color-action-content': 'Actions',
-  '--color-action-secondary-bg': 'Actions',
-  '--color-action-secondary': 'Actions',
-  '--color-selection': 'Actions',
-  '--color-selection-content': 'Actions',
   '--color-focus': 'Actions',
-  '--color-icon': 'Repères',
   '--color-border': 'Repères',
   '--color-border-on-dark': 'Repères',
   '--color-border-strong': 'Repères',
   '--color-accent-sand': 'Repères',
   '--color-accent-clay': 'Repères',
-  '--color-placeholder': 'Repères',
-  '--color-placeholder-soft': 'Repères',
-  '--color-media': 'Repères',
   '--color-pagination': 'Repères',
-  '--color-primary': 'Chrome prototype',
-  '--color-secondary': 'Chrome prototype',
-  '--color-muted': 'Chrome prototype',
-  '--color-card-border': 'Chrome prototype',
-  '--color-danger': 'Chrome prototype',
-  '--color-success': 'Chrome prototype',
-  '--color-warning': 'Chrome prototype',
 }
 
 function rgbTripletToHex(value: string) {
@@ -86,8 +70,9 @@ function rgbTripletToHex(value: string) {
   )
 }
 
-function getCategory(name: string): ColorGroup {
-  return COLOR_GROUP[name] ?? 'Repères'
+/* Seules les couleurs du site sont listées : la barre noire du prototype n'est pas à intégrer. */
+function getCategory(name: string): ColorGroup | null {
+  return COLOR_GROUP[name] ?? null
 }
 
 function readCssVariablesFromRoot(): Record<string, string> {
@@ -150,12 +135,12 @@ export function DesignSystem() {
     const vars = readCssVariablesFromRoot()
     setTokens(vars)
     const list = Object.entries(vars)
-      .filter(([k]) => k.startsWith('--color-'))
+      .filter(([k]) => k.startsWith('--color-') && getCategory(k))
       .map(([name, value]) => ({
         name,
         value,
         hex: rgbTripletToHex(value),
-        category: getCategory(name),
+        category: getCategory(name) as ColorGroup,
       }))
       .sort((a, b) => a.name.localeCompare(b.name))
 
@@ -168,14 +153,13 @@ export function DesignSystem() {
       Textes: [],
       Actions: [],
       Repères: [],
-      'Chrome prototype': [],
     }
     for (const c of colors) groups[c.category].push(c)
     return groups
   }, [colors])
 
   const spaceTokens = Object.entries(tokens)
-    .filter(([name]) => name.startsWith('--space-') || name.startsWith('--gutter-') || name === '--size-touch')
+    .filter(([name]) => name.startsWith('--space-') || name.startsWith('--gutter-'))
     .sort(([a], [b]) => a.localeCompare(b, 'fr', { numeric: true }))
 
   const radiusTokens = Object.entries(tokens)
@@ -183,7 +167,7 @@ export function DesignSystem() {
     .sort(([a], [b]) => a.localeCompare(b))
 
   const measureTokens = Object.entries(tokens)
-    .filter(([name]) => name.startsWith('--size-') && name !== '--size-touch')
+    .filter(([name]) => name.startsWith('--size-'))
     .sort(([a], [b]) => a.localeCompare(b))
 
   return (
@@ -223,6 +207,10 @@ export function DesignSystem() {
 
         <div className="grid gap-14">
           <Section id="couleurs" title="COULEURS">
+            <p className="mb-6 text-sm text-[rgb(var(--color-text-secondary))]">
+              Valeurs du téléphone. Dès 1024 px (version « lumière »), deux teintes changent : le fond de page{' '}
+              <code>--color-background-warm</code> passe à #FDFBF7, et les en-têtes et bandeaux sable (#E8DCC4) passent au crème #F7E9CF.
+            </p>
             <div className="grid gap-10">
               {COLOR_GROUPS.map(
                 (group) =>
@@ -238,6 +226,7 @@ export function DesignSystem() {
                             className="rounded-xl border border-border bg-surface p-3"
                           >
                             <div
+                              role="img"
                               className="h-20 w-full rounded-md border border-border"
                               style={{
                                 background: `rgb(${c.value})`,
@@ -302,7 +291,7 @@ export function DesignSystem() {
               ))}
             </div>
             <p className="mt-4 text-sm text-[rgb(var(--color-text-secondary))]">
-              Les boutons d’action et les photos sont à angle droit. Le rayon de carte est défini et n’est pas utilisé sur les écrans habillés. Les pastilles sociales sont des cercles via <code>--radius-pill</code>.
+              Les boutons d’action et les photos sont à angle droit. Les pastilles sociales sont des cercles via <code>--radius-pill</code>.
             </p>
           </Section>
 
@@ -314,7 +303,7 @@ export function DesignSystem() {
 
           <Section id="espacement" title="ESPACEMENT">
             <p className="mb-6 text-sm text-[rgb(var(--color-text-secondary))]">
-              Le bloc sable est le padding réel de la variable. <code>--gutter-page</code> (16 px) est la marge de la home, des espaces et des collections. <code>--gutter-prose</code> (24 px) est la marge de l’article, du menu et de la recherche. <code>--size-touch</code> (44 px) est la cible tactile, pas une marge.
+              Le bloc sable est le padding réel de la variable. <code>--gutter-page</code> (16 px) est la marge de la home, des espaces et des collections. <code>--gutter-prose</code> (24 px) est la marge de l’article, du menu et de la recherche.
             </p>
             <div className="grid gap-4">
               {spaceTokens.map(([name, value]) => (
@@ -357,7 +346,7 @@ export function DesignSystem() {
                   Découvrir
                 </button>
                 <p className="text-xs text-[rgb(var(--color-text-secondary))]">
-                  Repos <code>--color-action</code> · survol et pression <code>--color-action-hover</code> / <code>--color-action-pressed</code> · texte <code>--color-action-content</code> · hauteur <code>--size-touch</code> · rayon 0
+                  Repos <code>--color-action</code> · survol et pression <code>--color-action-hover</code> / <code>--color-action-pressed</code> · texte <code>--color-action-content</code> · hauteur 44 px · rayon 0
                 </p>
               </div>
 

@@ -69,7 +69,6 @@
   --color-sand: #e8dcc4;            /* en-têtes et bandeaux sous 1024, filets */
   --color-sand-strong: #e2c295;     /* accent sable, pastilles */
   --color-clay: #d49b85;            /* accent argile */
-  --color-selection: #f4e2d9;
   --color-ink: #222120;             /* texte, fond Collections */
   --color-ink-soft: #6e6258;        /* texte secondaire */
   --color-brand: #b83a26;           /* texte de marque (rouille) */
@@ -260,7 +259,6 @@
 .type-reading        { font-family: var(--font-reading);    font-size: 1.125rem;  /* 18 */ font-weight: 400; line-height: 30px; }
 .type-editorial-intro{ font-family: var(--font-reading);    font-size: 1.25rem;   /* 20 */ font-weight: 600; line-height: 30px; }
 .type-pull-quote     { font-family: var(--font-reading-quote); font-size: 1.875rem; /* 30 */ font-weight: 600; line-height: 34px; letter-spacing: -0.01em; }
-.type-editorial-quote-mark { font-family: var(--font-reading-quote); font-size: 6rem; /* 96 */ font-weight: 700; line-height: 72px; }
 .type-editorial-lead { font-family: var(--font-reading-small); font-size: 0.875rem; /* 14 */ font-weight: 400; line-height: 22px; }
 .type-editorial-secondary { font-family: var(--font-reading-small); font-size: 0.8125rem; /* 13 */ font-weight: 400; line-height: 20px; }
 .type-ui-action      { font-family: var(--font-ui); font-size: 0.8125rem; /* 13 */ font-weight: 700; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; }
@@ -274,7 +272,6 @@
 .type-footer-kicker  { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 700; line-height: 18px; letter-spacing: 1.5px; text-transform: uppercase; }
 .type-footer-title   { font-family: var(--font-ui); font-size: 0.875rem;  /* 14 */ font-weight: 600; line-height: 20px; }
 .type-footer-link    { font-family: var(--font-ui); font-size: 0.8125rem; /* 13 */ font-weight: 400; line-height: 20px; }
-.type-footer-link-quiet { font-family: var(--font-ui); font-size: 0.75rem; /* 12 */ font-weight: 400; line-height: 20px; text-decoration-line: underline; }
 .type-footer-credit  { font-family: var(--font-ui); font-size: 0.75rem;   /* 12 */ font-weight: 400; line-height: 20px; }
 .type-field          { font-family: var(--font-ui); font-size: 1rem;      /* 16 */ font-weight: 400; line-height: 24px; }
 

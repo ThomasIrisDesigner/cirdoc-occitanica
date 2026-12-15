@@ -53,7 +53,6 @@ export const typography = {
   reading: 'type-reading',
   editorialIntro: 'type-editorial-intro',
   pullQuote: 'type-pull-quote',
-  editorialQuoteMark: 'type-editorial-quote-mark',
   editorialLead: 'type-editorial-lead',
   editorialSecondary: 'type-editorial-secondary',
   uiAction: 'type-ui-action',
@@ -67,7 +66,6 @@ export const typography = {
   footerKicker: 'type-footer-kicker',
   footerTitle: 'type-footer-title',
   footerLink: 'type-footer-link',
-  footerLinkQuiet: 'type-footer-link-quiet',
   footerCredit: 'type-footer-credit',
   field: 'type-field',
 } as const
@@ -86,7 +84,6 @@ export const typeScale = [
   { label: 'reading', className: typography.reading, sizePx: 18, weight: 400, spec: 'Source Serif 4 18pt Regular · 18 px (1.125rem) / 30', sample: 'De toutes les cornemuses du domaine français, elle est la seule de type « clarinette ».' },
   { label: 'editorialIntro', className: typography.editorialIntro, sizePx: 20, weight: 600, spec: 'Source Serif 4 18pt SemiBold · 20 px (1.25rem) / 30', sample: 'La cornemuse connue aujourd’hui sous le nom de boha.' },
   { label: 'pullQuote', className: typography.pullQuote, sizePx: 30, weight: 600, spec: 'Source Serif 4 30pt SemiBold · 30 px (1.875rem) / 34 · approche −1 %', sample: 'La boha s’en distingue par son type organologique.' },
-  { label: 'editorialQuoteMark', className: typography.editorialQuoteMark, sizePx: 96, weight: 700, spec: 'Source Serif 4 30pt Bold · 96 px (6rem) / 72', sample: '“' },
   { label: 'editorialLead', className: typography.editorialLead, sizePx: 14, weight: 400, spec: 'Source Serif 4 13pt Regular · 14 px (0.875rem) / 22', sample: 'Des cultures et des histoires à découvrir.' },
   { label: 'editorialSecondary', className: typography.editorialSecondary, sizePx: 13, weight: 400, spec: 'Source Serif 4 13pt Regular · 13 px (0.8125rem) / 20', sample: 'Une sélection issue des fonds patrimoniaux.' },
   { label: 'uiAction', className: typography.uiAction, sizePx: 13, weight: 700, spec: 'Bricolage Grotesque 14pt Bold · 13 px (0.8125rem) / 16 · approche 1 px · capitales', sample: 'Découvrir' },
@@ -99,7 +96,6 @@ export const typeScale = [
   { label: 'footerKicker', className: typography.footerKicker, sizePx: 12, weight: 700, spec: 'Bricolage Grotesque 14pt Bold · 12 px (0.75rem) / 18 · approche 1,5 px · capitales', sample: 'Nous contacter' },
   { label: 'footerTitle', className: typography.footerTitle, sizePx: 14, weight: 600, spec: 'Bricolage Grotesque 14pt SemiBold · 14 px (0.875rem) / 20', sample: 'Médiathèque occitane' },
   { label: 'footerLink', className: typography.footerLink, sizePx: 13, weight: 400, spec: 'Bricolage Grotesque 14pt Regular · 13 px (0.8125rem) / 20', sample: 'Mentions légales et crédits' },
-  { label: 'footerLinkQuiet', className: typography.footerLinkQuiet, sizePx: 12, weight: 400, spec: 'Bricolage Grotesque 14pt Regular · 12 px (0.75rem) / 20', sample: 'Contacter l’équipe' },
   { label: 'footerCredit', className: typography.footerCredit, sizePx: 12, weight: 400, spec: 'Bricolage Grotesque 14pt Regular · 12 px (0.75rem) / 20', sample: '© CIRDOC · Institut occitan de cultura' },
   { label: 'field', className: typography.field, sizePx: 16, weight: 400, spec: 'Bricolage Grotesque 14pt Regular · 16 px (1rem) / 24 · --font-size-field', sample: 'Que recherchez-vous ?' },
 ] as const
