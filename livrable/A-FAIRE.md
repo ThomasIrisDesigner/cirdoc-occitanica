@@ -8,7 +8,7 @@ Qui fait quoi : **Thomas**, **Claude**, ou **?** (à décider).
 |---|---|---|---|
 | 1 | Bandeaux larges des espaces (dès 768 px), 6 fichiers | Ils font 1024 px de large alors qu'ils s'affichent jusqu'à 1920 px et plus : flous sur desktop. Il faut viser 2880 px de large. | ? |
 | 1a | Culture vivante, Figures d'oc, Plein cadre | ✅ Refaits nets, même cadrage (Figures d'oc 2601 px, Plein cadre 2280 px). Reste : Culture vivante plafonne à 1354 px, sa photo d'origine est trop petite : fournir une source plus grande. | Claude / Thomas (source) |
-| 1b | Musiques, Histoires de…, Littérature | La photo a été agrandie sur les côtés (remplissage génératif). Les parties ajoutées n'existent qu'en 1024 px : à refaire dans Photoshop sur la photo pleine définition. Pour Littérature, la photo d'origine (1178 px) est aussi trop petite. | ? |
+| 1b | Musiques, Histoires de…, Littérature | ✅ Musiques et Littérature refaits en 2880 × 480 (15 déc.). Reste : Histoires de… | Thomas |
 | 2 | O en filigrane des affiches desktop (accueil) | Simulations recolorées : à refaire sur #F7E9CF. Sources dans `livrable/filigranes-espaces/`. | Thomas |
 | 5 | Bandeaux mobiles (3:1) | 1024 px : nets sur téléphone. Pas d'action. | — |
 | 3 | Favicon Occitanica | ✅ Le signe en rouille #B83A26, sans fond. Lisible sur onglet clair et sombre. | Claude |
