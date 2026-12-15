@@ -140,14 +140,6 @@ const fonts: Array<[string, string, string]> = [
   ['Source Serif 4 30pt', '600 700', 'Citation, guillemet'],
 ]
 
-const rules: Array<[string, string]> = [
-  ['Mobile d’abord', 'Une media query par palier, en min-width. Espacements en px, textes en rem.'],
-  ['Texte sur le sable', 'Poser occ-on-sand sur un bloc sable #e8dcc4 : le rouille passe à #a8341f pour garder 4,5:1.'],
-  ['Fond blanc', 'Le blanc sous le texte des pages de texte et de la liste est voulu.'],
-  ['Liste courte', 'Le pied de page reste sous l’écran : la zone au-dessus fait au moins 100dvh, l’espace avant le pied s’étire, 64 px au minimum.'],
-  ['Accessibilité', 'Organisme public, RGAA. Focus visible partout (classes occ-focus), contrastes déjà vérifiés.'],
-]
-
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mt-12 scroll-mt-12">
@@ -182,7 +174,6 @@ export function Integration() {
           ['ressources', 'Ressources'],
           ['grille', 'Grille'],
           ['polices', 'Polices'],
-          ['regles', 'Règles'],
         ].map(([id, label]) => (
           <a key={id} href={`#${id}`} className={link}>
             {label}
@@ -484,20 +475,6 @@ export function Integration() {
           </p>
         </Section>
       </div>
-
-      <Section id="regles" title="Règles">
-        <dl className="type-ui-caption grid gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">
-          {rules.map(([term, detail]) => (
-            <div key={term} className="contents">
-              <dt className="font-semibold">{term}</dt>
-              <dd className="mb-2 sm:mb-0">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="type-ui-caption mt-6 text-[rgb(var(--color-text-secondary))]">
-          À ignorer : la barre noire du prototype et les classes internes du prototype (px-4, gap-6, home-*, site-b…).
-        </p>
-      </Section>
     </div>
   )
 }
