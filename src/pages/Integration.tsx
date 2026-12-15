@@ -419,7 +419,7 @@ export function Integration() {
           </table>
         </div>
         <p className="type-ui-caption mt-3 text-[rgb(var(--color-text-secondary))]">
-          Chaque dossier contient aussi les versions au survol. Tuile 200 × 248 (sous 1024), affiche 400 × 496 (dès 1024), toutes deux en ×2. Bandeau mobile 1024 × 341 (3:1, sous 768). Bandeau large 6:1 (dès 768), cible 2880 px de large : il est affiché en object-fit: cover, donc rogné en haut et en bas sur les grands écrans, le sujet doit rester au centre. Les O crème des affiches sont provisoires.
+          Chaque dossier contient aussi les versions au survol. Tuile 200 × 248 (sous 1024), affiche 400 × 496 (dès 1024), toutes deux en ×2. Bandeau mobile 1024 × 341 (3:1, sous 768). Bandeau large 6:1 (dès 768), cible 2880 px de large : il est affiché en object-fit: cover, donc rogné en haut et en bas sur les grands écrans, le sujet doit rester au centre.
         </p>
 
         <h3 className="type-footer-title mt-8">Photos d’exemple</h3>

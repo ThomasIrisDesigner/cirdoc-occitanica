@@ -11,6 +11,5 @@ espaces/  Un dossier par espace :
           bandeau.jpg                       bandeau de la page espace sur téléphone, 3:1
           bandeau-large.jpg                 bandeau dès 768 px
 
-Les O en crème des affiches desktop sont provisoires : version définitive à venir.
 photos-exemples/  Photos d'articles, de Une et de collections, telles qu'utilisées dans le prototype.
           Ce sont des exemples : les vraies viendront du CMS. Certaines sont trop petites ou trop lourdes.
