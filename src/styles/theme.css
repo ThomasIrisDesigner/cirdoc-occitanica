@@ -1197,10 +1197,14 @@ summary,
   object-fit: contain;
 }
 
-/* Équilibre optique : CIRDOC (bloc plein au texte fin) et Collex (rond au trait fin) passent 1,4 fois plus haut,
+/* Équilibre optique : CIRDOC (bloc plein au texte fin) passe 1,4 fois plus haut, Collex (rond au trait fin) 1,6 fois,
    BnF (lettres pleines, très présentes) 0,8 fois. */
 .footer-partner-logo-grand {
   height: 44px;
+}
+
+.footer-partner-logo-tres-grand {
+  height: 52px;
 }
 
 .footer-partner-logo-petit {
@@ -1862,6 +1866,10 @@ summary,
 
   .footer-partner-logo-grand {
     height: 56px;
+  }
+
+  .footer-partner-logo-tres-grand {
+    height: 64px;
   }
 
   .footer-partner-logo-petit {

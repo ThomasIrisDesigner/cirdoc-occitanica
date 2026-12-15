@@ -877,7 +877,7 @@ const FOOTER_LOGOS = [
   { src: logoCirdoc, alt: "CIRDOC – Institut occitan de cultura", taille: 'grand' },
   { src: logoBnf, alt: 'BnF', taille: 'petit' },
   { src: logoEthnopole, alt: 'Ethnopôle', taille: '' },
-  { src: logoCollex, alt: 'CollEx-Persée, collections labellisées', taille: 'grand' },
+  { src: logoCollex, alt: 'CollEx-Persée, collections labellisées', taille: 'tres-grand' },
 ] as const
 
 function FooterPageLink({
