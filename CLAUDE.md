@@ -12,7 +12,7 @@ Thomas est designer, pas développeur : répondre en français, sans jargon inut
 - La version « lumière » (ex-essai B) est la version principale en desktop sur tout le site : classe `site-b` sur `<main>` (`src/pages/Prototype.tsx`), `home-b` sur la home. Les styles sont dans `src/styles/theme.css`, sous `@container page (min-width: 1024px)`.
 - L'ancienne home reste en ligne sur `/home-ancienne` (sans `site-b`). Les anciennes adresses d'essai (`/home-b|c|d`, `/espaces/…-b`, `/territoires/…-c`…) redirigent vers les pages principales.
 - Tokens de la version : fond de page `--site-b-ground` #FDFBF7 (presque blanc, décembre 2026 ; avant #FAF6EE), crème chaud `--site-b-intro` #F7E9CF (headers, bandeaux d'intro), header 112 px, logo 56 px.
-- Les O en filigrane au repos sont des simulations recolorées (`src/assets/home/filigrane/chaud/`). Il reste à les refaire sur #F7E9CF dans Photoshop. Les sources PNG sont dans `livrable/filigranes-espaces/`.
+- Les O en filigrane au repos (`src/assets/home/filigrane/chaud/`) sont les montages de Thomas sur #F7E9CF (décembre 2026). Les sources PNG sont dans `livrable/filigranes-espaces/`.
 
 # Règles qui ne se discutent pas
 

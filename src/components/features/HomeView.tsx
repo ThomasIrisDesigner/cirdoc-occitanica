@@ -26,8 +26,8 @@ import markPartage from '@/assets/home/mark-litterature.png'
 import markPartageHover from '@/assets/home/mark-litterature-hover.png'
 /* Home B : le « O » porte en filigrane (20 %, mode luminosité) la suite de l'image qu'il découpe,
    comme le bandeau des pages Espaces. Montés dans Photoshop en 400 × 496 (sources PNG : livrable/filigranes-espaces).
-   Au repos, le « O » est en crème chaud #F7E9CF (filigrane/chaud, recoloré depuis les PNG en lin #EBE2D2) ;
-   au survol, en rouille. En production, refaire les six visuels au repos sur #F7E9CF dans Photoshop. */
+   Au repos, le « O » est en crème chaud #F7E9CF (filigrane/chaud, montages de Thomas, déc. 2026) ;
+   au survol, en rouille. */
 import filiCulture from '@/assets/home/filigrane/chaud/mark-culture.webp'
 import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.webp'
 import filiHistoires from '@/assets/home/filigrane/chaud/mark-histoires.webp'
