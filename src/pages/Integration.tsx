@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-import { ArticleForm } from '@/components/integration/ArticleForm'
-import { ArticleRules } from '@/components/integration/ArticleRules'
 
 /* Dossier d'intégration : une page courte, en tableaux. Les chiffres sont dans la feuille CSS
    et dans l'outil de mesures ; ici, seulement ce qu'il faut pour s'orienter. */
@@ -184,7 +182,6 @@ export function Integration() {
           ['ressources', 'Ressources'],
           ['grille', 'Grille'],
           ['polices', 'Polices'],
-          ['article', 'Article'],
           ['regles', 'Règles'],
         ].map(([id, label]) => (
           <a key={id} href={`#${id}`} className={link}>
@@ -487,17 +484,6 @@ export function Integration() {
           </p>
         </Section>
       </div>
-
-      <Section id="article" title="Article : règles et formulaire">
-        <ArticleRules />
-        <h3 className="type-footer-title mt-10">Formulaire de saisie (back-office)</h3>
-        <p className="type-ui-caption mt-1 max-w-xl text-[rgb(var(--color-text-secondary))]">
-          Maquette interactive des champs : changer l’espace change les tags proposés, et l’adresse et « Autour de cet article » se mettent à jour.
-        </p>
-        <div className="mt-4">
-          <ArticleForm />
-        </div>
-      </Section>
 
       <Section id="regles" title="Règles">
         <dl className="type-ui-caption grid gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">

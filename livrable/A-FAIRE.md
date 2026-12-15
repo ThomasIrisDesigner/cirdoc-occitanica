@@ -31,5 +31,5 @@ Ces photos sont des exemples et viendront du CMS. Certaines sont trop petites po
 ## Décisions en attente
 
 - [x] ✅ 15 déc. Lien « Afficher la barre » retiré du pied de page. Lien développeur : /integration ouvre la barre pour toute la visite (?barre marche aussi sur n'importe quelle page).
-- [x] ✅ 15 déc. `/sitemap` et `/home-ancienne` supprimées (redirigent vers l'accueil). Le formulaire article et ses règles sont passés dans la page Intégration (section « Article »).
+- [x] ✅ 15 déc. `/sitemap` et `/home-ancienne` supprimées (redirigent vers l'accueil). Le formulaire article et ses règles, corrigés, sont gardés hors du site dans `livrable/regles-article/` (pas livrés : Thomas voit avec le développeur).
 - [ ] Mise en ligne (fusion dans `main`). | Thomas
