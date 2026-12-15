@@ -1197,8 +1197,9 @@ summary,
   object-fit: contain;
 }
 
-.footer-partner-slot {
-  border: 1px solid rgb(var(--color-border-strong));
+/* Le bandeau CIRDOC est un bloc plein au texte fin : il passe 1,4 fois plus haut pour rester lisible. */
+.footer-partner-logo-grand {
+  height: 44px;
 }
 
 /* Logo empilé. Dès 768, le nom passe à droite du signe, calé sur son bas. */
@@ -1852,6 +1853,10 @@ summary,
   .footer-partner-logo {
     height: 40px;
     max-width: min(200px, calc((100% - var(--space-10) * 3) / 4));
+  }
+
+  .footer-partner-logo-grand {
+    height: 56px;
   }
 
   /* Mosaïque collections : 4 colonnes, les proportions du téléphone, le bas remonte sur la colonne la plus courte. */

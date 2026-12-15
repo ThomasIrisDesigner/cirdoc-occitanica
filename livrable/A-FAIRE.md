@@ -12,7 +12,7 @@ Qui fait quoi : **Thomas**, **Claude**, ou **?** (à décider).
 | 2 | O en filigrane des affiches desktop (accueil) | ✅ Refaits sur #F7E9CF par Thomas (15 déc.), en place dans le prototype et les ressources. | Thomas |
 | 5 | Bandeaux mobiles (3:1) | 1024 px : nets sur téléphone. Pas d'action. | — |
 | 3 | Favicon Occitanica | ✅ Le signe en rouille #B83A26, sans fond. Lisible sur onglet clair et sombre. | Claude |
-| 4 | Logos partenaires (pied de page) | Emplacements vides. | ? |
+| 4 | Logos partenaires (pied de page) | ✅ CIRDOC (bandeau, agrandi), BnF (vectoriel), Ethnopôle, Collex noir (15 déc.). | Thomas |
 
 ## Contenus d'exemple (pas bloquant, pour info)
 

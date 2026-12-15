@@ -710,6 +710,8 @@
 /* Partenaires : bande crème, logos de 32 de haut (40 dès 768). */
 .occ-partners { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; padding: 32px var(--gutter-page); background: var(--color-paper-warm); }
 .occ-partners img { height: 32px; width: auto; max-width: min(160px, calc((100% - 32px) / 2)); object-fit: contain; }
+/* Bandeau CIRDOC : bloc plein au texte fin, 1,4 fois plus haut. */
+.occ-partners img.occ-partner-grand { height: 44px; }
 
 @media (min-width: 768px) {
   /* Contact et réseaux côte à côte, adresses dessous. */
@@ -718,6 +720,7 @@
   .occ-footer-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; }
   .occ-partners { gap: 24px 40px; padding-top: 40px; padding-bottom: 40px; }
   .occ-partners img { height: 40px; max-width: min(200px, calc((100% - 120px) / 4)); }
+  .occ-partners img.occ-partner-grand { height: 56px; }
 }
 
 @media (min-width: 1024px) {

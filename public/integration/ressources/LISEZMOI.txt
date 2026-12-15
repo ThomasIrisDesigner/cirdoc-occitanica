@@ -1,6 +1,8 @@
 OCCITANICA - ressources graphiques
 
 logos/    Signe et nom, en couleur et en clair (fonds sombres). favicon.svg : signe rouille #B83A26, sans fond.
+          partenaires/ : logos du pied de page, dans l'ordre d'affichage : cirdoc.jpg, bnf.svg, ethnopole.png, collex.png.
+          Hauteur 32 px (téléphone) puis 40 px dès 768 ; CIRDOC 44 puis 56 px (classe occ-partner-grand).
 icones/   Icônes de l'interface, en SVG. Couleur : currentColor (prend la couleur du texte).
 espaces/  Un dossier par espace :
           tuile-mobile.png (+ survol)       tuile de l'accueil sous 1024 px, 200 x 248

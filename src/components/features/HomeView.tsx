@@ -29,6 +29,10 @@ import markPartageHover from '@/assets/home/mark-litterature-hover.png'
    Au repos, le « O » est en crème chaud #F7E9CF (filigrane/chaud, montages de Thomas, déc. 2026) ;
    au survol, en rouille. */
 import filiCulture from '@/assets/home/filigrane/chaud/mark-culture.webp'
+import logoCirdoc from '@/assets/partenaires/cirdoc.webp'
+import logoBnf from '@/assets/partenaires/bnf.svg'
+import logoEthnopole from '@/assets/partenaires/ethnopole.webp'
+import logoCollex from '@/assets/partenaires/collex.webp'
 import filiCultureHover from '@/assets/home/filigrane/mark-culture-hover.webp'
 import filiHistoires from '@/assets/home/filigrane/chaud/mark-histoires.webp'
 import filiHistoiresHover from '@/assets/home/filigrane/mark-histoires-hover.webp'
@@ -868,8 +872,13 @@ export function SiteHeader({
   )
 }
 
-/** Emplacements des logos partenaires. La hauteur est fixe, la largeur suit le fichier. */
-const FOOTER_LOGO_SLOTS = [128, 96, 160, 112] as const
+/** Logos partenaires, dans l'ordre voulu par le client. La hauteur est fixe, la largeur suit le fichier. */
+const FOOTER_LOGOS = [
+  { src: logoCirdoc, alt: "CIRDOC – Institut occitan de cultura", grand: true },
+  { src: logoBnf, alt: 'BnF', grand: false },
+  { src: logoEthnopole, alt: 'Ethnopôle', grand: false },
+  { src: logoCollex, alt: 'CollEx-Persée, collections labellisées', grand: false },
+] as const
 
 function FooterPageLink({
   label,
@@ -987,12 +996,12 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
       </div>
       <div className="footer-partners" role="region" aria-label="Logos des partenaires">
         <div className="home-gutter footer-partners-row">
-          {FOOTER_LOGO_SLOTS.map((width, index) => (
-            <span
-              key={index}
-              className="footer-partner-logo footer-partner-slot"
-              style={{ width }}
-              aria-hidden="true"
+          {FOOTER_LOGOS.map((logo) => (
+            <img
+              key={logo.alt}
+              src={logo.src}
+              alt={logo.alt}
+              className={logo.grand ? 'footer-partner-logo footer-partner-logo-grand' : 'footer-partner-logo'}
             />
           ))}
         </div>
