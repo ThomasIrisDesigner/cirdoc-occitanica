@@ -51,10 +51,9 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr) 360px;
+    grid-template-columns: 200px minmax(0, 1fr);
+    position: relative;
   }
-  body.notes-closed .shell { grid-template-columns: 200px minmax(0, 1fr); }
-  body.notes-closed aside { display: none; }
   #pages {
     overflow: auto;
     padding: 16px 12px 24px;
@@ -120,7 +119,33 @@
   #gaps span { background: rgb(26 120 160 / 0.25); outline: 1px solid rgb(26 120 160 / 0.6); }
   .layer b { padding: 0 2px; background: #fff; color: #222120; font: 700 10px/1.2 system-ui, sans-serif; white-space: nowrap; }
   #dev-empty { display: grid; place-items: center; min-height: 240px; padding: 24px; color: #6e6258; text-align: center; }
-  aside { overflow: auto; padding: 16px 20px 32px; background: #faf6ee; border-left: 1px solid #e8dcc4; font-size: 13px; }
+  /* Notes : panneau qui glisse par-dessus la capture (la capture garde toute sa largeur). */
+  aside {
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: 20;
+    width: min(720px, calc(100% - 200px));
+    overflow: auto; padding: 16px 24px 32px;
+    background: #faf6ee; border-left: 1px solid #e8dcc4;
+    box-shadow: -12px 0 32px rgb(34 33 32 / 0.18);
+    font-size: 13px;
+    transform: translateX(0); visibility: visible;
+    transition: transform .25s ease, visibility 0s;
+  }
+  body.notes-closed aside { transform: translateX(100%); visibility: hidden; box-shadow: none; transition: transform .25s ease, visibility 0s .25s; }
+  @media (prefers-reduced-motion: reduce) { aside, body.notes-closed aside { transition: none; } }
+  .note-close { position: sticky; top: 0; float: right; margin: -4px -8px 0 8px; padding: 4px 10px; border: 1px solid #e8dcc4; border-radius: 999px; background: #faf6ee; color: inherit; font: inherit; cursor: pointer; }
+  .note-close:hover { background: #fff8ec; }
+  aside .rule { margin: 0 0 10px; max-width: 64ch; }
+  aside .scroll-x { overflow-x: auto; }
+  aside table.steps { min-width: 600px; font-size: 12.5px; }
+  aside table.steps th, aside table.steps td { padding: 6px 8px; }
+  aside table.steps tbody th { color: #222120; font-weight: 700; white-space: nowrap; }
+  aside table.steps thead th { white-space: nowrap; }
+  aside table.steps .now { background: #f3e3c6; }
+  aside table.steps thead th.now { color: #222120; }
+  aside table.steps td:last-child { width: 26%; }
+  aside table.steps code { word-break: break-word; }
+  aside .same { color: #6e6258; }
+  aside .legend { margin: 6px 0 0; font-size: 12px; }
   aside h1 { margin: 0 0 4px; font-size: 18px; }
   aside h2 { margin: 20px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #a8341f; }
   aside ul { margin: 0; padding-left: 18px; }
@@ -207,59 +232,94 @@ const GROUPS = [
 ]
 const LABEL = Object.fromEntries(GROUPS.flatMap(([, list]) => list))
 
-/* Comportements que les mesures ne disent pas. Les chiffres viennent du prototype. */
+/* Comportements que les mesures ne disent pas : ce qui bascule, et à quel palier.
+   Une ligne par bloc. "=" : comme la colonne de gauche. Les chiffres sont dans la feuille CSS, sous la classe. */
+const COLS = ["Mobile", "768", "1024 et +"]
+const FOOTER = [
+  ["Pied de page", "blocs empilés", "contact et réseaux côte à côte, adresses dessous", "trois blocs sur une ligne", "occ-footer-columns"],
+  ["Liens du bas", "les uns sous les autres", "sur une ligne", "=", "occ-footer-legal"],
+  ["Partenaires", "deux logos par ligne", "une seule ligne, logos plus grands", "=", "occ-partners, occ-partners-break"],
+]
 const NOTES = {
-  home: `<ul>
-    <li>Paliers : 768, 1024, 1280, 1440. À 768 pile, l’état tablette est déjà actif.</li>
-    <li>À la Une : carrousel. Sous 1024, légende sur l’image (voile noir 60 à 85 %, le blanc garde 5,7:1) et bouton Découvrir. Dès 1024, cartouche couleur de page à cheval sur le bas de l’image, largeur min(560 px, 50 %), titre 28 / 36 sur deux lignes au plus.</li>
-    <li>Les espaces : rail défilant sous 1024 (tuile 288 × 112 sur mobile, 304 de large à 768). Dès 1024 : six colonnes, pictogramme en filigrane de 160 px de haut (184 dès 1280), le nom souligné au survol.</li>
-    <li>Nos territoires : pastilles. Dès 1024, contour 1 px #8a7965 et flèche rouille, fond sable au survol.</li>
-    <li>Qué de nòu ? : une colonne sous 1024, puis grille 3 fr / 2 fr. Vignettes de liste 80 × 88 sur mobile, 16/9 dès 768 (128 px, 160 dès 1024).</li>
-    <li>Rythme vertical desktop, mesuré de texte à texte : 24 entre un titre et son contenu, 48 entre Espaces et Territoires, 64 au changement de nature de contenu, 80 avant Qué de nòu ?. Les paddings de 20 et 28 px compensent l’interligne : les reproduire tels quels.</li>
-  </ul>`,
-  "article-boha": `<ul>
-    <li>Titre et photo d’ouverture : colonne de 960 au plus. Chapô, texte et images du corps : 664 au plus. Les deux sont centrées.</li>
-    <li>Titre 34 px sur mobile, 52 px semi-gras dès 768. Chapô 20 / 30 semi-gras sur mobile, 24 / 34 regular dès 768.</li>
-    <li>Photo d’ouverture en 16/9. Derrière elle, la tête d’article (sable, crème dès 1024) couvre les deux tiers du haut.</li>
-    <li>Image fixée : fond crème, 16 px autour sur mobile, 24 dès 768, 480 px de haut au plus. Diaporama : 3/2, 320 px de haut au plus sur mobile.</li>
-    <li>Tuile À lire aussi / Collection : la moitié de la colonne dès 768.</li>
-  </ul>`,
-  collections: `<ul>
-    <li>Fond #222120, ruban du haut #161514. Gouttière de page.</li>
-    <li>Une : empilée sous 1024, deux colonnes dès 1024 (écart 32, 40 dès 1280).</li>
-    <li>Mosaïques : carrés de 248 px dès 768, fondu de 128 px vers le fond à droite.</li>
-    <li>Fonds : liste repliable sous 768, liste à plat dès 768.</li>
-  </ul>`,
-  recherche: `<ul>
-    <li>Colonne de 664 centrée dès 768. Vignette 80 × 88 sur mobile, 192 × 108 (16/9) dès 768.</li>
-    <li>Liste courte : le bloc au-dessus du pied de page fait au moins la hauteur de la fenêtre. L’espace avant le pied s’étire, avec un plancher de 64 px.</li>
-  </ul>`,
+  home: {
+    rule: "Rythme vertical desktop, de texte à texte : 24 entre un titre et son contenu, 48 entre Espaces et Territoires, 64 au changement de contenu, 80 avant Qué de nòu ?. Les paddings de 20 et 28 px compensent l’interligne : les garder tels quels.",
+    rows: [
+      ["À la Une", "carrousel, légende sur l’image (voile noir), bouton Découvrir", "=", "cartouche couleur de page à cheval sur le bas de l’image, titre sur 2 lignes au plus", "occ-home-une, occ-une-caption, occ-une-card"],
+      ["Les espaces", "rail défilant, tuiles sable", "tuiles plus larges", "six colonnes sans fond, O en filigrane (plus grand dès 1280), nom souligné au survol", "occ-home-espaces, occ-space-card, occ-mark"],
+      ["Nos territoires", "pastilles sable", "=", "pastilles à contour, flèche rouille, fond sable au survol", "occ-territoires, occ-chip-territoire"],
+      ["Qué de nòu ?", "une colonne, vignettes 80 × 88", "vignettes 16/9", "photo à gauche, liste à droite (3 / 2)", "occ-home-viva-layout, occ-viva-thumb"],
+    ],
+  },
+  espace: {
+    rows: [
+      ["En-tête et bandeau", "fond sable, image courte (3:1)", "image large", "fond crème, bandeau plus haut", "occ-header-sand, occ-intro"],
+      ["Une de l’espace", "photo 16/9, texte dessous", "=", "photo à gauche, texte à droite sur le fond de page", "occ-espace-une, occ-espace-une-copy"],
+      ["Filtres", "pastilles sur une ligne qui défile", "sur plusieurs lignes", "=", "occ-chip-row, occ-chip"],
+      ["Rails", "cartes 16/9 qui défilent jusqu’au bord de l’écran", "s’arrêtent à la gouttière", "=", "occ-rail, occ-rail-card"],
+    ],
+  },
+  article: {
+    rule: "Deux colonnes centrées : 960 au plus pour le titre et la photo d’ouverture, 664 pour le chapô, le texte et les images du corps.",
+    rows: [
+      ["Tête d’article", "fond sable, titre gras, chapô semi-gras", "titre plus grand en semi-gras, chapô regular", "fond crème", "occ-article-header, type-article-title, type-editorial-intro"],
+      ["Photo d’ouverture", "16/9, la tête d’article passe derrière ses deux tiers du haut", "=", "=", "occ-article-hero"],
+      ["Corps", "gouttière de texte", "gouttière de page", "=", "occ-article-body, occ-col-measure"],
+      ["Image fixée", "fond crème, petite marge autour", "marge plus grande", "=", "occ-figure-fixed"],
+      ["Diaporama", "3/2, hauteur limitée", "sans limite de hauteur", "=", "occ-carousel"],
+      ["À lire aussi, Collection", "pleine largeur", "la moitié de la colonne", "=", "occ-article-aside"],
+    ],
+  },
+  collections: {
+    rows: [
+      ["Fond", "sombre, ruban du haut plus sombre", "=", "ruban du haut plus haut", "occ-collections, occ-collections-intro"],
+      ["Une", "empilée", "=", "deux colonnes (écart plus grand dès 1280)", "occ-collections-une"],
+      ["Mosaïques", "rangées qui défilent", "carrés de 248, fondu vers le fond à droite", "=", "occ-mosaic-cell, occ-mosaic-fade"],
+      ["Fonds", "liste repliable", "liste à plat", "=", "—"],
+    ],
+  },
+  recherche: {
+    rule: "Liste courte : le bloc au-dessus du pied de page fait au moins la hauteur de la fenêtre ; l’espace avant le pied s’étire (64 px au moins).",
+    rows: [
+      ["Colonne", "gouttière de page", "colonne de 664 centrée", "=", "occ-search-header, occ-results"],
+      ["Résultat", "vignette 80 × 88", "vignette 16/9 plus large, texte centré verticalement", "=", "occ-result, occ-viva-thumb"],
+      ["Espace avant le pied", "s’étire", "=", "=", "occ-results-fill"],
+    ],
+  },
+  "menu-ouvert": {
+    rule: "Plein écran, fenêtre modale : Échap ferme, la page ne défile plus, seul le contenu du menu défile. Page en cours en rouille. Territoires sans page : en gris, pas cliquables.",
+    rows: [
+      ["Menu", "plein écran", "n’existe plus : la navigation est dans l’en-tête", "=", "occ-menu, occ-menu-sheet, occ-menu-button"],
+      ["Entrées", "Espaces et Collections en grand, Territoires plus petits, filets sable entre les groupes", "—", "—", "occ-menu-item, occ-menu-item-disabled, occ-menu-rule"],
+    ],
+    noFooter: true,
+  },
+  "recherche-ouverte": {
+    rule: "Trois blocs séparés par un filet : articles, collections (Gallica, nouvel onglet), autres ressources.",
+    rows: [
+      ["Panneau", "plein écran, comme le menu", "volet sous l’en-tête jusqu’au bas de la fenêtre ; l’en-tête reste visible, la loupe devient « Fermer »", "=", "occ-search-panel"],
+      ["Contenu", "gouttière de page", "colonne de 664 centrée, 48 en haut et en bas", "=", "occ-search-body, occ-search-column"],
+      ["Ressources", "liste", "grille de 3, filets entre colonnes et rangées", "=", "occ-resource-list, occ-resource-link"],
+    ],
+    noFooter: true,
+  },
 }
 NOTES["derniers-articles"] = NOTES.recherche
-NOTES["menu-ouvert"] = `<ul>
-    <li>Sous 768 seulement : dès 768, la navigation est dans l’en-tête et le bouton menu disparaît.</li>
-    <li>Plein écran, fenêtre modale (Échap ferme, la page ne défile plus). Seul le contenu défile.</li>
-    <li>Barre du haut à 16 px du bord, entrées à 24 px. Filets sable entre les groupes, 16 px au-dessus et dessous.</li>
-    <li>Espaces et Collections : 20 / 24, 16 px au-dessus et dessous. Territoires : 16 / 24, 8 px. Territoires sans page : en gris, pas cliquables.</li>
-    <li>Page en cours : rouille. Classes occ-menu-* de la feuille.</li>
-  </ul>`
-NOTES["recherche-ouverte"] = `<ul>
-    <li>Sous 768 : plein écran, comme le menu. Dès 768 : volet sous l’en-tête, jusqu’au bas de la fenêtre ; l’en-tête reste visible et la loupe devient « Fermer ».</li>
-    <li>Colonne de 664 centrée, 48 px en haut et en bas (dès 768).</li>
-    <li>Trois blocs séparés par un filet : articles, collections (Gallica, nouvel onglet), autres ressources.</li>
-    <li>Ressources : liste sur téléphone, grille de 3 dès 768 avec filets entre colonnes et rangées.</li>
-    <li>Classes occ-search-* et occ-resource-* de la feuille.</li>
-  </ul>`
+for (const k of ["article-boha", "article-specimen", "collection-larzac", "article-presentation", "dossier-larzac", "mentions-legales", "partenaires"]) NOTES[k] = NOTES.article
+for (const k of Object.keys(LABEL)) if (k.startsWith("espace-")) NOTES[k] = NOTES.espace
+const TERRITOIRE = { rows: [...NOTES.espace.rows.slice(0, 1), ["Titre", "le sous-titre se pose sous le titre sans changer la hauteur du bandeau", "=", "=", "occ-intro-title, occ-intro-sub"], ...NOTES.espace.rows.slice(1)] }
+for (const k of Object.keys(LABEL)) if (k.startsWith("territoire-")) NOTES[k] = TERRITOIRE
 /* Pages qui n'existent pas à toutes les largeurs. */
 const ONLY = { "menu-ouvert": ["390"] }
-for (const k of ["article-specimen", "collection-larzac", "article-presentation", "dossier-larzac", "mentions-legales", "partenaires"]) NOTES[k] = NOTES["article-boha"]
-for (const k of Object.keys(LABEL)) if (k.startsWith("espace-") || k.startsWith("territoire-")) NOTES[k] = `<ul>
-    <li>Bandeau : 3:1 sur le téléphone (image courte), image large dès 768. Photo en filigrane, mode luminosité.</li>
-    <li>Dès 1024, en-tête et bandeau passent du sable #e8dcc4 au crème #f7e9cf ; padding du bandeau 48 en haut, 64 en bas.</li>
-    <li>Une d’espace : 16/9 empilée, puis texte à droite sur le fond de page (#fdfbf7) dès 1024 (padding 24 × 32), titre de bloc 34 px.</li>
-    <li>Filtres : pastilles à contour, défilantes sous 768, sur plusieurs lignes dès 768.</li>
-    <li>Rails : cartes 16/9, flèches de défilement.</li>
-  </ul>`
+
+function notesTable(note) {
+  const col = width === "390" ? 0 : width === "768" ? 1 : 2
+  const rows = note.noFooter ? note.rows : [...note.rows, ...FOOTER]
+  const cell = (v, i) => `<td${i === col ? ' class="now"' : ""}>${v === "=" ? '<span class="same" title="Comme à gauche">=</span>' : v}</td>`
+  return (note.rule ? `<p class="rule">${note.rule}</p>` : "") +
+    `<div class="scroll-x" tabindex="0" role="region" aria-label="Comportements par palier"><table class="steps"><thead><tr><th>Bloc</th>${COLS.map((c, i) => `<th${i === col ? ' class="now" aria-current="true"' : ""}>${c}</th>`).join("")}<th>Classes</th></tr></thead><tbody>` +
+    rows.map(([bloc, ...rest]) => `<tr><th scope="row">${bloc}</th>${rest.slice(0, 3).map(cell).join("")}<td><code>${rest[3]}</code></td></tr>`).join("") +
+    `</tbody></table></div><p class="muted legend">« = » : comme à gauche. Colonne surlignée : la largeur affichée. Chiffres dans la feuille CSS, sous la classe.</p>`
+}
 
 let data = null
 let page = "home"
@@ -309,9 +369,9 @@ function uniq(list, key) { const seen = new Set(); return list.filter((x) => { c
 
 function renderNotes() {
   const m = data && data[width] && data[width][page]
-  let html = `<h1>${LABEL[page]} · ${width} px</h1>`
+  let html = `<button type="button" class="note-close" id="note-close">Fermer</button><h1>${LABEL[page]} · ${width} px</h1>`
   if (m && m.grid) html += `<p class="muted">Gouttière ${m.grid.gutter} px · colonne ${m.grid.column} px · en-tête ${m.grid.header} px</p>`
-  html += NOTES[page] ? `<h2>Comportements</h2>${NOTES[page]}` : ""
+  html += NOTES[page] ? `<h2>Comportements</h2>${notesTable(NOTES[page])}` : ""
   if (m) {
     const blocks = uniq(m.blocks.filter((b) => b.pad.t || b.pad.r || b.pad.b || b.pad.l || b.rowGap || b.columnGap), (b) => b.label + JSON.stringify(b.pad) + b.rowGap + b.columnGap).slice(0, 40)
     html += `<h2>Blocs</h2><table><tr><th>Bloc</th><th>Padding (h d b g)</th><th>Écart</th></tr>` +
@@ -355,7 +415,15 @@ function toggle(id, cls) { const on = document.body.classList.toggle(cls); $(id)
 $("margins-toggle").addEventListener("click", () => toggle("margins-toggle", "show-margins"))
 $("gaps-toggle").addEventListener("click", () => toggle("gaps-toggle", "show-gaps"))
 $("dev-toggle").addEventListener("click", () => { const on = $("pane-dev").hidden; $("pane-dev").hidden = !on; $("dev-toggle").setAttribute("aria-pressed", String(on)); fit() })
-$("notes-toggle").addEventListener("click", () => { const closed = document.body.classList.toggle("notes-closed"); $("notes-toggle").setAttribute("aria-expanded", String(!closed)); fit() })
+function setNotes(open) {
+  document.body.classList.toggle("notes-closed", !open)
+  $("notes-toggle").setAttribute("aria-expanded", String(open))
+  $("notes-toggle").setAttribute("aria-pressed", String(open))
+  if (open) $("note").focus()
+}
+$("notes-toggle").addEventListener("click", () => setNotes(document.body.classList.contains("notes-closed")))
+$("note").addEventListener("click", (e) => { if (e.target.closest("#note-close")) { setNotes(false); $("notes-toggle").focus() } })
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.body.classList.contains("notes-closed") && $("int-list").hidden) { setNotes(false); $("notes-toggle").focus() } })
 $("zoom-in").addEventListener("click", () => { zoom = Math.min(200, Math.round(scale() * 100) + 5); fit() })
 $("zoom-out").addEventListener("click", () => { zoom = Math.max(10, Math.round(scale() * 100) - 5); fit() })
 $("zoom-fit").addEventListener("click", () => { zoom = null; fit() })
