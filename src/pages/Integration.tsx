@@ -99,7 +99,7 @@ const icons = [
 
 // [dossier, nom, largeur du bandeau large en px, version définitive]
 const espaceAssets: Array<[string, string, number, boolean]> = [
-  ['culture-vivante', 'Culture vivante', 1354, false],
+  ['culture-vivante', 'Culture vivante', 2880, true],
   ['litterature', 'Littérature', 2880, true],
   ['figures-oc', 'Figures d’oc', 2601, true],
   ['musiques', 'Musiques', 2880, true],
