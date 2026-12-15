@@ -494,7 +494,7 @@ export function Integration() {
           ))}
         </dl>
         <p className="type-ui-caption mt-6 text-[rgb(var(--color-text-secondary))]">
-          À ignorer : la barre noire du prototype, le lien « Afficher la barre » et les classes internes du prototype (px-4, gap-6, home-*, site-b…).
+          À ignorer : la barre noire du prototype (ouverte par l’adresse ?barre) et les classes internes du prototype (px-4, gap-6, home-*, site-b…).
         </p>
       </Section>
     </div>

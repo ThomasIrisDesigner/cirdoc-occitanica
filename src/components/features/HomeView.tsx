@@ -900,20 +900,6 @@ function FooterPageLink({
   )
 }
 
-function FooterChromeLink() {
-  const chrome = usePrototypeChrome()
-  if (!chrome) return null
-  return (
-    <button
-      type="button"
-      onClick={chrome.toggle}
-      className="hit flex min-h-9 w-full items-center text-left"
-    >
-      <span className="hit-title">{chrome.visible ? 'Masquer la barre' : 'Afficher la barre'}</span>
-    </button>
-  )
-}
-
 export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
   return (
     <footer>
@@ -983,7 +969,6 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
               {INSTITUTION_PAGES.slice(4).map((page) => (
                 <FooterPageLink key={page.slug} label={page.title} screen={page.slug} go={go} />
               ))}
-              <FooterChromeLink />
             </div>
           </div>
           <div className="footer-credit-rule mt-2 flex h-8 items-center px-4" aria-hidden>

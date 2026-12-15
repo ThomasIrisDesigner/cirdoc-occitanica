@@ -27,8 +27,14 @@ export function usePrototypeChrome() {
   return React.useContext(PrototypeChromeContext)
 }
 
+/** Lien développeur : une adresse avec ?barre (ex. /?barre) affiche la barre du prototype
+ *  pour toute la visite. ?barre=0 la masque. Le lien n'est plus dans le pied de page. */
 function readStoredChrome(): boolean {
   try {
+    const barre = new URLSearchParams(window.location.search).get('barre')
+    if (barre !== null) {
+      sessionStorage.setItem(CHROME_STORAGE_KEY, barre === '0' ? 'off' : 'on')
+    }
     return sessionStorage.getItem(CHROME_STORAGE_KEY) === 'on'
   } catch {
     return false
