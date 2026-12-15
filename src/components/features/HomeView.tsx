@@ -874,10 +874,10 @@ export function SiteHeader({
 
 /** Logos partenaires, dans l'ordre voulu par le client. La hauteur est fixe, la largeur suit le fichier. */
 const FOOTER_LOGOS = [
-  { src: logoCirdoc, alt: "CIRDOC – Institut occitan de cultura", grand: true },
-  { src: logoBnf, alt: 'BnF', grand: false },
-  { src: logoEthnopole, alt: 'Ethnopôle', grand: false },
-  { src: logoCollex, alt: 'CollEx-Persée, collections labellisées', grand: false },
+  { src: logoCirdoc, alt: "CIRDOC – Institut occitan de cultura", taille: 'grand' },
+  { src: logoBnf, alt: 'BnF', taille: 'petit' },
+  { src: logoEthnopole, alt: 'Ethnopôle', taille: '' },
+  { src: logoCollex, alt: 'CollEx-Persée, collections labellisées', taille: 'grand' },
 ] as const
 
 function FooterPageLink({
@@ -1001,7 +1001,7 @@ export function SiteFooter({ go }: { go: (screen: Screen) => void }) {
               key={logo.alt}
               src={logo.src}
               alt={logo.alt}
-              className={logo.grand ? 'footer-partner-logo footer-partner-logo-grand' : 'footer-partner-logo'}
+              className={logo.taille ? `footer-partner-logo footer-partner-logo-${logo.taille}` : 'footer-partner-logo'}
             />
           ))}
         </div>

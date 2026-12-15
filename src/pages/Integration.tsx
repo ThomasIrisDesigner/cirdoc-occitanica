@@ -67,7 +67,7 @@ const components: Array<[string, string, string]> = [
   ['Bandeau Espaces / Territoires', 'occ-header-band', 'Desktop : s’ouvre sous l’en-tête depuis la navigation.'],
   ['Menu', 'occ-menu, occ-menu-bar, occ-menu-sheet, occ-menu-item', 'Sous 768 seulement : panneau plein écran depuis le bouton menu. Mesures : Menu ouvert.'],
   ['Panneau de recherche', 'occ-search-panel, occ-search-block, occ-resource-list', 'Loupe de l’en-tête. Plein écran sous 768, volet sous l’en-tête dès 768. Mesures : Recherche ouverte.'],
-  ['Pied de page', 'occ-footer, occ-footer-disc, occ-partners (+ occ-partner-grand pour le logo CIRDOC)', 'Toutes les pages. Logos dans ressources/logos/partenaires.'],
+  ['Pied de page', 'occ-footer, occ-footer-disc, occ-partners (+ occ-partner-grand : CIRDOC, Collex ; occ-partner-petit : BnF)', 'Toutes les pages. Logos dans ressources/logos/partenaires.'],
   ['Bouton d’action', 'occ-button', '44 px, capitales.'],
   ['Lien d’action', 'occ-link-action', 'Lire l’article →, Voir les derniers articles →'],
   ['Pastille filtre', 'occ-chip, occ-chip-row', 'Rubriques. Une seule active.'],

@@ -1197,9 +1197,14 @@ summary,
   object-fit: contain;
 }
 
-/* Le bandeau CIRDOC est un bloc plein au texte fin : il passe 1,4 fois plus haut pour rester lisible. */
+/* Équilibre optique : CIRDOC (bloc plein au texte fin) et Collex (rond au trait fin) passent 1,4 fois plus haut,
+   BnF (lettres pleines, très présentes) 0,8 fois. */
 .footer-partner-logo-grand {
   height: 44px;
+}
+
+.footer-partner-logo-petit {
+  height: 26px;
 }
 
 /* Logo empilé. Dès 768, le nom passe à droite du signe, calé sur son bas. */
@@ -1857,6 +1862,10 @@ summary,
 
   .footer-partner-logo-grand {
     height: 56px;
+  }
+
+  .footer-partner-logo-petit {
+    height: 32px;
   }
 
   /* Mosaïque collections : 4 colonnes, les proportions du téléphone, le bas remonte sur la colonne la plus courte. */
