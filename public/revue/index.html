@@ -283,6 +283,7 @@ const NOTES = {
       ["Colonne", "gouttière de page", "colonne de 664 centrée", "=", "occ-search-header, occ-results"],
       ["Résultat", "vignette 80 × 88", "vignette 16/9 plus large, texte centré verticalement", "=", "occ-result, occ-viva-thumb"],
       ["Espace avant le pied", "s’étire", "=", "=", "occ-results-fill"],
+      ["Recherche sans mot", "renvoie vers Derniers articles", "=", "=", "—"],
     ],
   },
   "menu-ouvert": {
@@ -400,7 +401,7 @@ function show() {
   const missing = ONLY[page] && !ONLY[page].includes(width)
   imgProto.hidden = missing
   $("proto-missing").hidden = !missing
-  if (!missing) imgProto.src = `proto/${width}/${page}.jpg?v=2`
+  if (!missing) imgProto.src = `proto/${width}/${page}.jpg?v=3`
   imgProto.alt = `Prototype, ${LABEL[page]}, ${width} px`
   const dev = devImages[`${width}/${page}`]
   imgDev.hidden = !dev; $("dev-empty").hidden = !!dev
@@ -451,7 +452,7 @@ readHash()
     window.location.assign("/")
   })
 })()
-fetch("mesures.json").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
+fetch("mesures.json?v=3").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
 show()
 </script>
 </body>
