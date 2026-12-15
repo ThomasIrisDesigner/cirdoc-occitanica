@@ -46,13 +46,13 @@ const RULES = [
 export function ArticleRules() {
   return (
     <div className="max-w-xl space-y-4">
-      <p className="text-sm leading-relaxed text-gray-600">
+      <p className="text-sm leading-relaxed text-[rgb(var(--color-text-secondary))]">
         Règles à transmettre au développement. Elles décrivent le rangement d’un article et ce que le formulaire doit demander.
       </p>
       {RULES.map((rule) => (
-        <section key={rule.title} className="space-y-2 rounded border border-gray-300 bg-white p-4">
-          <h2 className="text-sm font-bold text-gray-900">{rule.title}</h2>
-          <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed text-gray-700">
+        <section key={rule.title} className="space-y-2 rounded border border-[rgb(var(--color-text-secondary))] bg-[rgb(var(--color-surface-subtle))] p-4">
+          <h3 className="text-sm font-bold text-text">{rule.title}</h3>
+          <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed text-text">
             {rule.points.map((point) => (
               <li key={point}>{point}</li>
             ))}

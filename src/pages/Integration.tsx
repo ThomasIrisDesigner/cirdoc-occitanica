@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+import { ArticleForm } from '@/components/integration/ArticleForm'
+import { ArticleRules } from '@/components/integration/ArticleRules'
+
 /* Dossier d'intégration : une page courte, en tableaux. Les chiffres sont dans la feuille CSS
    et dans l'outil de mesures ; ici, seulement ce qu'il faut pour s'orienter. */
 
@@ -181,6 +184,7 @@ export function Integration() {
           ['ressources', 'Ressources'],
           ['grille', 'Grille'],
           ['polices', 'Polices'],
+          ['article', 'Article'],
           ['regles', 'Règles'],
         ].map(([id, label]) => (
           <a key={id} href={`#${id}`} className={link}>
@@ -215,7 +219,7 @@ export function Integration() {
       </Section>
 
       <Section id="structure" title="Structure du site">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0}>
           <table className="type-ui-caption w-full border-collapse text-left">
             <thead>
               <tr className={row}>
@@ -259,7 +263,7 @@ export function Integration() {
       </Section>
 
       <Section id="gabarits" title="Gabarits">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0}>
           <table className="type-ui-caption w-full border-collapse text-left">
             <thead>
               <tr className={row}>
@@ -286,7 +290,7 @@ export function Integration() {
       </Section>
 
       <Section id="composants" title="Composants">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0}>
           <table className="type-ui-caption w-full border-collapse text-left">
             <thead>
               <tr className={row}>
@@ -484,6 +488,17 @@ export function Integration() {
         </Section>
       </div>
 
+      <Section id="article" title="Article : règles et formulaire">
+        <ArticleRules />
+        <h3 className="type-footer-title mt-10">Formulaire de saisie (back-office)</h3>
+        <p className="type-ui-caption mt-1 max-w-xl text-[rgb(var(--color-text-secondary))]">
+          Maquette interactive des champs : changer l’espace change les tags proposés, et l’adresse et « Autour de cet article » se mettent à jour.
+        </p>
+        <div className="mt-4">
+          <ArticleForm />
+        </div>
+      </Section>
+
       <Section id="regles" title="Règles">
         <dl className="type-ui-caption grid gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">
           {rules.map(([term, detail]) => (
@@ -494,7 +509,7 @@ export function Integration() {
           ))}
         </dl>
         <p className="type-ui-caption mt-6 text-[rgb(var(--color-text-secondary))]">
-          À ignorer : la barre noire du prototype (ouverte par l’adresse ?barre) et les classes internes du prototype (px-4, gap-6, home-*, site-b…).
+          À ignorer : la barre noire du prototype et les classes internes du prototype (px-4, gap-6, home-*, site-b…).
         </p>
       </Section>
     </div>

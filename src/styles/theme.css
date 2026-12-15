@@ -2151,7 +2151,7 @@ summary,
 
 
 /* ── Version « lumière » (ex-essai B), principale en desktop ────────────────
-   Classe .site-b sur tout le site, .home-b sur la home. L'ancienne home (/home-ancienne) ne les porte pas.
+   Classe .site-b sur tout le site, .home-b sur la home.
    Même palette que la charte. Sous 1024, rien ne change. */
 @container page (min-width: 1024px) {
   /* Sur tout le site : le fond de page passe au presque blanc #fdfbf7 (au lieu de #f4efe6),

@@ -1000,23 +1000,19 @@ export function HomeView({
   go,
   onOpenGabarit,
   onPath,
-  variant = 'a',
 }: {
   go: (screen: Screen) => void
   onOpenGabarit: (espace: EspaceKey) => void
   onPath: (path: string) => void
-  /** 'b' : version « lumière » en desktop, la version principale. 'a' : l'ancienne home (/home-ancienne).
-      Le téléphone est identique dans les deux cas. */
-  variant?: 'a' | 'b'
 }) {
   const espacesRef = useRef<HTMLDivElement>(null)
   const territoiresRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className={`bg-[rgb(var(--color-background-warm))] text-text${variant === 'b' ? ' home-b' : ''}`}>
+    <div className={`bg-[rgb(var(--color-background-warm))] text-text home-b`}>
       <SiteHeader go={go} />
 
-      <UneCarousel onDiscover={() => onOpenGabarit('musique')} light={variant === 'b'} />
+      <UneCarousel onDiscover={() => onOpenGabarit('musique')} light />
 
       <section className="home-espaces-section home-gutter flex flex-col gap-6 pb-8 pt-6">
         <div className="flex items-center justify-between">
@@ -1047,12 +1043,8 @@ export function HomeView({
               <span className="relative block h-[var(--size-mark-h)] w-[var(--size-mark-w)] shrink-0">
                 <img src={item.image} alt="" className="space-mark-a absolute inset-0 h-full w-full" />
                 <img src={item.hover} alt="" className="space-mark-a space-mark-hover absolute inset-0 h-full w-full" />
-                {variant === 'b' ? (
-                  <>
-                    <img src={item.fili} alt="" className="space-mark-b absolute inset-0 h-full w-full" />
-                    <img src={item.filiHover} alt="" className="space-mark-b space-mark-hover absolute inset-0 h-full w-full" />
-                  </>
-                ) : null}
+                <img src={item.fili} alt="" className="space-mark-b absolute inset-0 h-full w-full" />
+                <img src={item.filiHover} alt="" className="space-mark-b space-mark-hover absolute inset-0 h-full w-full" />
               </span>
               <span className="min-w-0">
                 <span className={`${typography.tileTitle} block text-[rgb(var(--color-text-brand))]`}>{item.label}</span>
@@ -1090,10 +1082,8 @@ export function HomeView({
               className={`${typography.uiLabel} chip shrink-0 rounded-pill bg-[rgb(var(--color-surface-emphasis))] px-4 py-2`}
             >
               {item.label}
-              {variant === 'b' ? (
-                /* Home B en desktop : la flèche dit « on va quelque part », pas « on filtre ». */
-                <span aria-hidden className="territoire-arrow">→</span>
-              ) : null}
+              {/* En desktop : la flèche dit « on va quelque part », pas « on filtre ». */}
+              <span aria-hidden className="territoire-arrow">→</span>
             </button>
           ))}
         </div>

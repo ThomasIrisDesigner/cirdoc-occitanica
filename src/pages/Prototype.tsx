@@ -143,17 +143,6 @@ const ESPACES_CONFIG: Record<EspaceKey, EspaceConfig> = {
 
 // ── Écrans ──────────────────────────────────────────────────────────────────────
 
-function HomeScreen({
-  go,
-  onOpenGabarit,
-  onPath,
-}: {
-  go: (screen: Screen) => void
-  onOpenGabarit: (espace: EspaceKey) => void
-  onPath: (path: string) => void
-}) {
-  return <HomeView go={go} onOpenGabarit={onOpenGabarit} onPath={onPath} />
-}
 // ── EspaceScreen ──────────────────────────────────────────────────────────────
 
 function EspaceScreen({
@@ -263,9 +252,6 @@ export function Prototype() {
   const isLarzac = pathname === LARZAC_COLLECTION_PATH
   const isArticleSearch = pathname === '/recherche'
   const isLatestArticles = pathname === LATEST_ARTICLES_PATH
-  /* Version « lumière » (essai B de décembre 2026), principale en desktop : classe site-b sur tout le site.
-     L'ancienne home reste consultable sur /home-ancienne, sans site-b. Le téléphone est identique dans les deux cas. */
-  const isOldHome = pathname === OLD_HOME_PATH
   /* Anciennes adresses d'essai (/home-b, /home-c, /home-d, /espaces/:espace-b…) : renvoyées vers les pages principales. */
   const trialTarget = trialRedirect(pathname)
   const screen = screenFromPath(pathname)
@@ -297,15 +283,13 @@ export function Prototype() {
     return <Navigate to="/" replace />
   }
 
-  if (!article && !screen && !isOldHome && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
+  if (!article && !screen && !isPresentation && !isLarzac && !isArticleSearch && !isLatestArticles && !dossier) {
     return <Navigate to="/" replace />
   }
 
   let content: React.ReactNode
 
-  if (isOldHome) {
-    content = <HomeScreen go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} />
-  } else if (dossier) {
+  if (dossier) {
     content = (
       <DossierPage
         key={pathname}
@@ -393,19 +377,16 @@ export function Prototype() {
     )
   } else {
     content = (
-      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} variant="b" />
+      <HomeView go={go} onOpenGabarit={openGabarit} onPath={(path) => navigate(path)} />
     )
   }
 
   return (
-    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))]${isOldHome ? '' : ' site-b'}`}>
+    <main className={`min-h-[calc(100dvh-32px)] bg-[rgb(var(--occ-white))] site-b`}>
       {content}
     </main>
   )
 }
-
-/** L'ancienne home, gardée pour comparer : mise en page et couleurs d'avant la version « lumière ». */
-const OLD_HOME_PATH = '/home-ancienne'
 
 /** Adresses des essais B, C et D, envoyées au client : elles mènent aux pages principales. */
 function trialRedirect(pathname: string): string | null {

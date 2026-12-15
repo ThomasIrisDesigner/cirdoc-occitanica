@@ -5,7 +5,6 @@ import { INSTITUTION_SLUGS } from '@/lib/prototypeRoutes'
 import { DesignSystem } from '@/pages/DesignSystem'
 import { Integration } from '@/pages/Integration'
 import { Prototype } from '@/pages/Prototype'
-import OccitanicaSitemap from '@/wireframes/Occitanica_Sitemap_V3'
 
 function PrototypeChrome() {
   return (
@@ -37,18 +36,8 @@ export function App() {
       />
 
 
-      <Route
-        path="/sitemap"
-        element={
-          <PrototypeLayout alwaysDesktop>
-            <OccitanicaSitemap />
-          </PrototypeLayout>
-        }
-      />
-
       <Route element={<PrototypeChrome />}>
         <Route path="/" element={<Prototype />} />
-        <Route path="/home-ancienne" element={<Prototype />} />
         <Route path="/home-b" element={<Prototype />} />
         <Route path="/home-c" element={<Prototype />} />
         <Route path="/home-d" element={<Prototype />} />

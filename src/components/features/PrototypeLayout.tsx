@@ -27,13 +27,15 @@ export function usePrototypeChrome() {
   return React.useContext(PrototypeChromeContext)
 }
 
-/** Lien développeur : une adresse avec ?barre (ex. /?barre) affiche la barre du prototype
- *  pour toute la visite. ?barre=0 la masque. Le lien n'est plus dans le pied de page. */
+/** Lien développeur : ouvrir /integration affiche la barre du prototype pour toute la visite.
+ *  ?barre (sur n'importe quelle page) l'affiche aussi, ?barre=0 la masque. */
 function readStoredChrome(): boolean {
   try {
     const barre = new URLSearchParams(window.location.search).get('barre')
     if (barre !== null) {
       sessionStorage.setItem(CHROME_STORAGE_KEY, barre === '0' ? 'off' : 'on')
+    } else if (window.location.pathname.startsWith('/integration')) {
+      sessionStorage.setItem(CHROME_STORAGE_KEY, 'on')
     }
     return sessionStorage.getItem(CHROME_STORAGE_KEY) === 'on'
   } catch {
@@ -97,10 +99,9 @@ export function PrototypeLayout({
           : 'mobile'
       : 'desktop'
 
-  const sitemapActive = pathname === '/sitemap'
   const designSystemActive = pathname === '/design-system'
   // Pages outils (toujours en grand) : les boutons de vue ramènent à l'accueil dans la vue choisie.
-  const onPrototype = !sitemapActive && !designSystemActive && pathname !== '/integration'
+  const onPrototype = !designSystemActive && pathname !== '/integration'
   const mobileActive = onPrototype && effectiveMode === 'mobile'
   // Consultation sur téléphone : prototype plein écran, pas le mockup desktop
   const isRealMobileView = !isDesktop && effectiveMode === 'desktop'

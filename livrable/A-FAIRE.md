@@ -30,6 +30,6 @@ Ces photos sont des exemples et viendront du CMS. Certaines sont trop petites po
 
 ## Décisions en attente
 
-- [ ] Le lien « Afficher la barre » visible par le client dans le pied de page. | Thomas
-- [ ] Supprimer la page `/sitemap`, périmée (anciens noms d'espaces). | Thomas
+- [x] ✅ 15 déc. Lien « Afficher la barre » retiré du pied de page. Lien développeur : /integration ouvre la barre pour toute la visite (?barre marche aussi sur n'importe quelle page).
+- [x] ✅ 15 déc. `/sitemap` et `/home-ancienne` supprimées (redirigent vers l'accueil). Le formulaire article et ses règles sont passés dans la page Intégration (section « Article »).
 - [ ] Mise en ligne (fusion dans `main`). | Thomas
