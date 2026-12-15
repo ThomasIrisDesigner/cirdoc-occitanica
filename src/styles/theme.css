@@ -1871,28 +1871,6 @@ summary,
   .home-mosaic-fade {
     height: 176px;
   }
-
-  /* Menu : deux colonnes, la même gouttière que la page. Les entrées se lisent de haut en bas. */
-  .menu-bar,
-  .menu-sheet {
-    padding-inline: var(--space-6);
-  }
-
-  .menu-espaces,
-  .menu-territoires {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-10);
-  }
-
-  .menu-espaces {
-    grid-template-rows: repeat(3, auto);
-  }
-
-  .menu-territoires {
-    grid-template-rows: repeat(4, auto);
-  }
 }
 
 @container page (min-width: 1024px) {
@@ -2043,11 +2021,6 @@ summary,
     grid-column: auto;
   }
 
-  .menu-bar,
-  .menu-sheet {
-    padding-inline: var(--space-10);
-  }
-
   .article-results .article-results-band .article-results-sheet {
     padding-block: var(--space-10);
   }
@@ -2067,11 +2040,6 @@ summary,
 
   .article-hero-frame {
     width: 960px;
-  }
-
-  .menu-bar,
-  .menu-sheet {
-    padding-inline: max(var(--space-10), calc((100cqi - 1280px) / 2));
   }
 
   .home-viva-layout {
