@@ -166,3 +166,7 @@ Réponse retenue :
 > Dans la maquette, les deux barres ouvrent simplement la page de résultats de Gallica dans un nouvel onglet, sans module Gallica (adresse ci-dessous). Si vous devez utiliser un module Gallica qui impose son identifiant, une seule barre peut l'utiliser par page. Nous proposons que la barre de la page Collections utilise le module, et que celle de la fenêtre de recherche reste un simple lien vers la page de résultats Gallica, avec le mot saisi. Visuellement, rien ne change.
 > Pouvez-vous nous dire quel outil Gallica vous comptez utiliser ?
 > Adresse utilisée dans la maquette : `https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&exactSearch=false&collapsing=true&query=(gallica all "MOT")&keywords=MOT`
+
+### Question 6 : mur d'images Collections de l'accueil (18 déc.)
+- Solution du développeur acceptée : liste d'images qui s'empilent en colonnes ; l'ordre peut différer entre téléphone et desktop (images décoratives, seul « Explorer » est un lien).
+- Précaution : garder des hauteurs d'images variées (proportions du prototype), pour un effet de mur et non de grille régulière.
