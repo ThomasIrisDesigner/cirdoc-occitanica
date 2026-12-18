@@ -183,3 +183,8 @@ Réponse retenue :
 3. Les territoires et leurs lieux : liste de lieux propre à chaque territoire ; un article est lié à un ou plusieurs territoires et porte des lieux de ces territoires. Pastilles des pages territoire.
 4. Les rebonds : tags de n'importe quel espace ou lieux de n'importe quel territoire, ajoutés à la main en pied d'article ; ils ne rangent pas l'article dans la liste correspondante.
 - À part (pas des tags) : les rails, un par page (espace, et chaque territoire lié).
+
+### Question 9 : tags en haut et en bas d'un article (18 déc.)
+- En haut en rouge : le fil d'Ariane (espace cliquable › titre), pas un tag.
+- En bas « Tags » : tags de l'espace, lieux, tags ajoutés à la main ; tous cliquables vers la page espace/territoire filtrée (`?filtre=`) = la page liste par tag.
+- Cartes d'article : elles affichent un tag, pas le nom de l'espace, y compris sur les rails des pages territoire. Si plusieurs tags : le premier, dans l'ordre choisi par le contributeur.
