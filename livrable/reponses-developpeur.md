@@ -142,3 +142,4 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 - Le contributeur range chaque article dans un rail. Filtrer par tag peut montrer des articles de plusieurs rails : c'est voulu (rail = place sur la page, tag = sujet).
 - Validé : un seul rail par article et par page ; du plus récent au plus ancien ; pas de limite fixe, le rail défile ; rail vide masqué ; article sans rail trouvé par tags, recherche et derniers articles ; l'article à la une de l'espace n'est pas répété dans son rail.
 - « Sur votre territoire » est un rail comme les autres.
+- Formulaire de l'article : un champ « Rail dans l'espace » (rails de son espace) et, s'il est lié à un territoire, un champ « Rail dans le territoire » (rails de ce territoire). Un article peut être lié à plusieurs territoires : un rail à choisir pour chacun.
