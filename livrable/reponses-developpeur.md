@@ -151,3 +151,8 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 ### Question 2 : tags des pages territoire et espace (18 déc.)
 - Chaque espace et chaque territoire a ses propres tags (territoire : « Tout » + des lieux du territoire).
 - Même fonctionnement partout : un clic filtre la page (liste des articles qui ont ce tag, tous rails confondus), un seul tag actif, second clic = page normale, adresse de la page + `?filtre=`. C'est la page liste par tag.
+
+### Question 3 : index de Figures d'oc (18 déc.)
+- Fonctionnement du prototype validé : lettres A–Z (lettres vides grisées, pas cliquables), clic = liste des personnes (vignette carrée + nom), second clic = referme, clic sur une personne = son portrait.
+- Liste automatique, classée par initiale du nom de famille.
+- Les portraits sont des pages du nouveau site (pas des liens vers Vidas).
