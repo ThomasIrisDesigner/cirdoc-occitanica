@@ -176,3 +176,10 @@ Réponse retenue :
 - Les tags ajoutés à la main peuvent venir de n'importe quel espace, y compris celui de l'article.
 - On peut aussi ajouter un tag de territoire (un lieu) : il ouvre la page du territoire filtrée sur ce lieu.
 - Un tag ajouté à la main ne fait pas entrer l'article dans la liste de ce tag : c'est un rebond, pas un classement.
+
+### Question 8 : familles de tags (18 déc., validé)
+1. L'espace : un seul par article (la rubrique : adresse, fil d'Ariane, menu).
+2. Les tags de l'espace : liste propre à chaque espace, plusieurs par article, libellés uniques entre espaces. Pastilles des pages espace.
+3. Les territoires et leurs lieux : liste de lieux propre à chaque territoire ; un article est lié à un ou plusieurs territoires et porte des lieux de ces territoires. Pastilles des pages territoire.
+4. Les rebonds : tags de n'importe quel espace ou lieux de n'importe quel territoire, ajoutés à la main en pied d'article ; ils ne rangent pas l'article dans la liste correspondante.
+- À part (pas des tags) : les rails, un par page (espace, et chaque territoire lié).
