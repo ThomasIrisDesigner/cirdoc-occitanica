@@ -170,3 +170,9 @@ Réponse retenue :
 ### Question 6 : mur d'images Collections de l'accueil (18 déc.)
 - Solution du développeur acceptée : liste d'images qui s'empilent en colonnes ; l'ordre peut différer entre téléphone et desktop (images décoratives, seul « Explorer » est un lien).
 - Précaution : garder des hauteurs d'images variées (proportions du prototype), pour un effet de mur et non de grille régulière.
+
+### Question 7 : tags ajoutés à la main (18 déc.)
+- En pied d'article : les tags de l'article + des tags ajoutés à la main (rebonds).
+- Les tags ajoutés à la main peuvent venir de n'importe quel espace, y compris celui de l'article.
+- On peut aussi ajouter un tag de territoire (un lieu) : il ouvre la page du territoire filtrée sur ce lieu.
+- Un tag ajouté à la main ne fait pas entrer l'article dans la liste de ce tag : c'est un rebond, pas un classement.
