@@ -132,3 +132,13 @@ Le prototype cherche dans le titre, l'auteur et l'espace. Proposition : titre, c
 ## 10. « Voir les collections » et « Nos vidéos sur YouTube » ✅
 
 Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décoratives et défilent toutes seules, avec un bouton pause (obligatoire pour l'accessibilité). « Voir les collections » mène à /collections ; YouTube ouvre la chaîne du CIRDOC dans un nouvel onglet.
+
+---
+
+## Décisions de Thomas (au fil des échanges)
+
+### Question 1 : rails (18 déc.)
+- Un titre de rail n'est pas un tag. Les rails sont créés à la main (titre, ordre), sur les pages espace **et** territoire.
+- Le contributeur range chaque article dans un rail. Filtrer par tag peut montrer des articles de plusieurs rails : c'est voulu (rail = place sur la page, tag = sujet).
+- Validé : un seul rail par article et par page ; du plus récent au plus ancien ; pas de limite fixe, le rail défile ; rail vide masqué ; article sans rail trouvé par tags, recherche et derniers articles ; l'article à la une de l'espace n'est pas répété dans son rail.
+- « Sur votre territoire » est un rail comme les autres.
