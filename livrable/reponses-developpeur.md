@@ -160,3 +160,9 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 ### Question 4 : Recherche et Derniers articles (18 déc.)
 - 50 par 50 sur les deux pages, sans pagination numérotée. Derniers articles : bouton « Articles plus anciens » ; Recherche : bouton « Plus de résultats ». Chaque bouton ajoute les 50 suivants sous la liste, sur la même page, et disparaît quand il n'y a plus rien.
 - Derniers articles : du plus récent au plus ancien. Recherche sans mot = Derniers articles.
+
+### Question 5 : deux barres de recherche Gallica (18 déc.)
+Réponse retenue :
+> Dans la maquette, les deux barres ouvrent simplement la page de résultats de Gallica dans un nouvel onglet, sans module Gallica (adresse ci-dessous). Si vous devez utiliser un module Gallica qui impose son identifiant, une seule barre peut l'utiliser par page. Nous proposons que la barre de la page Collections utilise le module, et que celle de la fenêtre de recherche reste un simple lien vers la page de résultats Gallica, avec le mot saisi. Visuellement, rien ne change.
+> Pouvez-vous nous dire quel outil Gallica vous comptez utiliser ?
+> Adresse utilisée dans la maquette : `https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&exactSearch=false&collapsing=true&query=(gallica all "MOT")&keywords=MOT`
