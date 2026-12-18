@@ -156,3 +156,7 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 - Fonctionnement du prototype validé : lettres A–Z (lettres vides grisées, pas cliquables), clic = liste des personnes (vignette carrée + nom), second clic = referme, clic sur une personne = son portrait.
 - Liste automatique, classée par initiale du nom de famille.
 - Les portraits sont des pages du nouveau site (pas des liens vers Vidas).
+
+### Question 4 : Recherche et Derniers articles (18 déc.)
+- 50 par 50 sur les deux pages, sans pagination numérotée. Derniers articles : bouton « Articles plus anciens » ; Recherche : bouton « Plus de résultats ». Chaque bouton ajoute les 50 suivants sous la liste, sur la même page, et disparaît quand il n'y a plus rien.
+- Derniers articles : du plus récent au plus ancien. Recherche sans mot = Derniers articles.
