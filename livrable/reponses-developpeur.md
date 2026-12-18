@@ -143,3 +143,7 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 - Validé : un seul rail par article et par page ; du plus récent au plus ancien ; pas de limite fixe, le rail défile ; rail vide masqué ; article sans rail trouvé par tags, recherche et derniers articles ; l'article à la une de l'espace n'est pas répété dans son rail.
 - « Sur votre territoire » est un rail comme les autres.
 - Formulaire de l'article : un champ « Rail dans l'espace » (rails de son espace) et, s'il est lié à un territoire, un champ « Rail dans le territoire » (rails de ce territoire). Un article peut être lié à plusieurs territoires : un rail à choisir pour chacun.
+- Rails de la page Collections : chaque carte mène soit à une page Gallica (lien externe), soit à une page du site (ex. présentation d'une collection, /collections/lutte-du-larzac).
+- Tags en pied d'article : les tags de l'article (automatiques) + des tags ajoutés à la main.
+- Référence ou saisie complète : préférence pour la référence vers les pages du site (titre, image, adresse suivent tout seuls) ; saisie complète seulement pour les liens externes. Laisser le développeur juger ce qui est le plus pratique dans Drupal.
+- Validés sans remarque : À la Une à la main (accueil, espaces, Collections) ; Qué de nòu ? automatique (7 derniers) ; mur d'images fixe, seul « Explorer » est un lien ; Autour de cet article automatique (8) ; À lire aussi à la main.
