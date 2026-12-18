@@ -147,3 +147,7 @@ Dans les deux cas, **un seul lien pour tout le bloc** : les images sont décorat
 - Tags en pied d'article : les tags de l'article (automatiques) + des tags ajoutés à la main.
 - Référence ou saisie complète : préférence pour la référence vers les pages du site (titre, image, adresse suivent tout seuls) ; saisie complète seulement pour les liens externes. Laisser le développeur juger ce qui est le plus pratique dans Drupal.
 - Validés sans remarque : À la Une à la main (accueil, espaces, Collections) ; Qué de nòu ? automatique (7 derniers) ; mur d'images fixe, seul « Explorer » est un lien ; Autour de cet article automatique (8) ; À lire aussi à la main.
+
+### Question 2 : tags des pages territoire et espace (18 déc.)
+- Chaque espace et chaque territoire a ses propres tags (territoire : « Tout » + des lieux du territoire).
+- Même fonctionnement partout : un clic filtre la page (liste des articles qui ont ce tag, tous rails confondus), un seul tag actif, second clic = page normale, adresse de la page + `?filtre=`. C'est la page liste par tag.
