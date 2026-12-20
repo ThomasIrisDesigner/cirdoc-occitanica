@@ -190,3 +190,8 @@ Réponse retenue :
 - Cartes d'article : elles affichent un tag, pas le nom de l'espace, y compris sur les rails des pages territoire. Si plusieurs tags : le premier, dans l'ordre choisi par le contributeur.
 - Rails des pages territoire : la carte affiche le tag du territoire (le lieu), comme une page espace affiche le tag de l'espace. Si plusieurs lieux : le premier.
 - Recherche et Derniers articles : nom de l'espace + premier tag, avec un séparateur discret (ex. « CULTURE VIVANTE · FÊTES »). Le prototype n'affiche aujourd'hui que l'espace.
+
+### Question 10 : indexation de la recherche (20 déc., validé)
+- Indexées : Article (portraits de Figures d'oc compris), Dossier, Collection éditoriale, Présentation des collections. Champs : titre, chapô, texte, auteur, espace, tags, territoires et lieux.
+- Non indexées : les pages qui listent (Accueil, Espaces, Territoires, Collections, Recherche, Derniers articles), les pages du pied de page, Gallica.
+- Résultats 50 par 50, du plus pertinent au moins pertinent ; le titre « N articles » reste.
