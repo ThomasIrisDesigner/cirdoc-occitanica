@@ -195,3 +195,8 @@ Réponse retenue :
 - Indexées : Article (portraits de Figures d'oc compris), Dossier, Collection éditoriale, Présentation des collections. Champs : titre, chapô, texte, auteur, espace, tags, territoires et lieux.
 - Non indexées : les pages qui listent (Accueil, Espaces, Territoires, Collections, Recherche, Derniers articles), les pages du pied de page, Gallica.
 - Résultats 50 par 50, du plus pertinent au moins pertinent ; le titre « N articles » reste.
+
+### Question 11 : blocs « Voir les collections » et YouTube (20 déc., validé)
+- Un seul lien par bloc, images décoratives, bouton pause. Collections → /collections ; YouTube → chaîne du CIRDOC, nouvel onglet.
+
+Email final : livrable/email-reponses-developpeur.md
