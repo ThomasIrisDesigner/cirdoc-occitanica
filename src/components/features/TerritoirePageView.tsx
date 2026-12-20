@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import bandeauLitterature from '../../../livrable/bandeaux-espaces/litterature.jpg'
 import bandeauLitteratureLarge from '../../../livrable/bandeaux-espaces/litterature-large.jpg'
 import { CollectionsShowcase } from '@/components/features/CollectionsShowcase'
 import { SiteFooter, SiteHeader, SliderArrows } from '@/components/features/HomeView'
+import { filtrePath } from '@/data/editorialArticle'
 import { RAIL_FILL_IMAGES, RAIL_FILL_TITLES } from '@/data/railFill'
 import { TERRITOIRE_LOCALISATIONS, TERRITOIRE_SOUS_TITRES, TERRITOIRES_CONFIG } from '@/data/territoires'
 import type { EspaceKey, Screen, TerritoireKey } from '@/lib/prototypeRoutes'
@@ -35,8 +37,56 @@ export function TerritoirePageView({
 }) {
   const config = TERRITOIRES_CONFIG[terKey]
   const places = TERRITOIRE_LOCALISATIONS[terKey]
+  /** Les lieux du territoire. « Tout », la première pastille, montre la page sans filtre. */
+  const lieux = places.slice(1)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const railRefs = useRef<Array<HTMLDivElement | null>>([])
-  const [place, setPlace] = useState(() => (filtre && places.includes(filtre) ? filtre : places[0]))
+  const pillsRef = useRef<HTMLDivElement | null>(null)
+  const place = filtre && lieux.includes(filtre) ? filtre : null
+
+  /** Chaque carte porte un lieu du territoire : c'est sa ligne rouge, et ce que filtrent les pastilles. */
+  const rails = config.sections.map((section, index) => ({
+    section,
+    espace: SECTION_ESPACE[section.title],
+    cards: RAIL_FILL_TITLES.map((title, cardIndex) => ({
+      title,
+      image: RAIL_FILL_IMAGES[(index * 6 + cardIndex) % RAIL_FILL_IMAGES.length],
+      lieu: lieux[(index * 6 + cardIndex) % lieux.length],
+    })),
+  }))
+  const tagged = place
+    ? rails.flatMap((rail) => rail.cards.filter((card) => card.lieu === place).map((card) => ({ ...card, espace: rail.espace })))
+    : []
+
+  function selectPlace(item: string) {
+    navigate(item === places[0] || item === place ? pathname : filtrePath(pathname, item))
+  }
+
+  // Même comportement que les pages espace : en haut de page, la pastille active centrée.
+  useLayoutEffect(() => {
+    const row = pillsRef.current
+    const scroller =
+      row?.closest<HTMLElement>('[data-page-scroll]') ??
+      document.querySelector<HTMLElement>('[data-page-scroll]')
+    if (scroller) scroller.scrollTop = 0
+    else window.scrollTo(0, 0)
+    railRefs.current.forEach((rail) => {
+      if (rail) rail.scrollLeft = 0
+    })
+    if (!row) return
+    const pill = place ? row.querySelector<HTMLElement>('[aria-pressed="true"]') : null
+    if (!pill) {
+      row.scrollLeft = 0
+      return
+    }
+    const rowBox = row.getBoundingClientRect()
+    const scale = rowBox.width / row.clientWidth || 1
+    const delta = (pill.getBoundingClientRect().left - rowBox.left) / scale
+    const target = row.scrollLeft + delta - (row.clientWidth - pill.offsetWidth) / 2
+    const max = row.scrollWidth - row.clientWidth
+    row.scrollLeft = Math.min(Math.max(0, target), Math.max(0, max))
+  }, [place])
 
   return (
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
@@ -62,15 +112,15 @@ export function TerritoirePageView({
       </section>
 
       <div className="home-gutter pt-6">
-      <div data-h-scroller="true" className="page-rail page-pills scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto">
+      <div ref={pillsRef} data-h-scroller="true" className="page-rail page-pills scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto">
         {places.map((item) => {
-          const active = place === item
+          const active = item === places[0] ? place === null : place === item
           return (
             <button
               key={item}
               type="button"
               aria-pressed={active}
-              onClick={() => setPlace(item)}
+              onClick={() => selectPlace(item)}
               className={`${typography.uiLabel} chip shrink-0 rounded-pill px-3 py-2 ${
                 active ? 'bg-action text-[rgb(var(--color-action-content))]' : 'bg-[rgb(var(--color-accent-sand))]'
               }`}
@@ -82,8 +132,28 @@ export function TerritoirePageView({
       </div>
       </div>
 
-      {config.sections.map((section, index) => {
-        const espace = SECTION_ESPACE[section.title]
+      {place ? (
+        tagged.length > 0 ? (
+          <ul className="espace-tag-list home-gutter grid grid-cols-2 gap-x-2 gap-y-6 pb-8 pt-6">
+            {tagged.map((card, cardIndex) => (
+              <li key={`${card.title}-${cardIndex}`}>
+                <button
+                  type="button"
+                  onClick={card.espace ? () => onOpenGabarit(card.espace) : undefined}
+                  className="hit flex w-full flex-col gap-3 text-left"
+                >
+                  <img src={card.image} alt="" className="aspect-video w-full object-cover" />
+                  <span className={`${typography.cardTitleCompact} hit-title line-clamp-3`}>{card.title}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={`${typography.uiCaption} home-gutter py-8 text-[rgb(var(--color-text-secondary))]`}>
+            Aucun article pour l’instant.
+          </p>
+        )
+      ) : rails.map(({ section, espace, cards }, index) => {
         return (
           <section key={section.title} className="home-gutter flex flex-col gap-4 pb-4 pt-4">
             <div className="flex items-center justify-between">
@@ -101,7 +171,7 @@ export function TerritoirePageView({
               data-h-scroller="true"
               className="page-rail scrollbar-hidden -mr-4 flex gap-4 overflow-x-auto"
             >
-              {RAIL_FILL_TITLES.map((title, cardIndex) => (
+              {cards.map(({ title, image, lieu }) => (
                 <button
                   key={`${section.title}-${title}`}
                   type="button"
@@ -109,14 +179,14 @@ export function TerritoirePageView({
                   className="hit flex w-60 shrink-0 flex-col gap-3 text-left"
                 >
                   <img
-                    src={RAIL_FILL_IMAGES[(index * 6 + cardIndex) % RAIL_FILL_IMAGES.length]}
+                    src={image}
                     alt=""
                     className="page-card-photo w-full object-cover"
                   />
                   <span className="flex flex-col gap-2">
                     <span className={`${typography.cardTitleCompact} hit-title`}>{title}</span>
                     <span className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>
-                      {section.badge}
+                      {lieu}
                     </span>
                   </span>
                 </button>

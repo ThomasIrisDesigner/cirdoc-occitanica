@@ -17,7 +17,6 @@ export type TerritoireId = keyof typeof TERRITOIRE_SOUS_TITRES
 
 export type TerritoireSection = {
   title: string
-  badge: string
 }
 
 /**
@@ -38,9 +37,9 @@ export const TERRITOIRES_CONFIG: Record<
     label: 'Territoire 1',
     docsCount: '1 240',
     sections: [
-      { title: 'Musique', badge: 'Archive' },
-      { title: 'Fêtes & Traditions', badge: 'PCI' },
-      { title: 'Personnalités', badge: 'Portrait' },
+      { title: 'Musique' },
+      { title: 'Fêtes & Traditions' },
+      { title: 'Personnalités' },
     ],
     hasAgenda: true,
     agendaItems: [
@@ -52,9 +51,9 @@ export const TERRITOIRES_CONFIG: Record<
     label: 'Territoire 2',
     docsCount: '2 180',
     sections: [
-      { title: 'Langue', badge: 'Article' },
-      { title: 'Fêtes & Traditions', badge: 'PCI' },
-      { title: 'Personnalités', badge: 'Portrait' },
+      { title: 'Langue' },
+      { title: 'Fêtes & Traditions' },
+      { title: 'Personnalités' },
     ],
     hasAgenda: true,
     agendaItems: [
@@ -66,9 +65,9 @@ export const TERRITOIRES_CONFIG: Record<
     label: 'Territoire 3',
     docsCount: '890',
     sections: [
-      { title: 'Musique', badge: 'Archive' },
-      { title: 'Fêtes & Traditions', badge: 'PCI' },
-      { title: 'Personnalités', badge: 'Portrait' },
+      { title: 'Musique' },
+      { title: 'Fêtes & Traditions' },
+      { title: 'Personnalités' },
     ],
     hasAgenda: false,
     agendaItems: [],
@@ -77,9 +76,9 @@ export const TERRITOIRES_CONFIG: Record<
     label: 'Territoire 4',
     docsCount: '760',
     sections: [
-      { title: 'Langue', badge: 'Article' },
-      { title: 'Portraits', badge: 'Portrait' },
-      { title: 'Personnalités', badge: 'Portrait' },
+      { title: 'Langue' },
+      { title: 'Portraits' },
+      { title: 'Personnalités' },
     ],
     hasAgenda: true,
     agendaItems: [{ date: '5 juil.', lieu: 'Aix-en-Provence', title: 'Fèsto Vierginenco' }],

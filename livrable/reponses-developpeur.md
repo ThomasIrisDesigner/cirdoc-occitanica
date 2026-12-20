@@ -61,7 +61,7 @@ Principe proposé ❓ : **les mises en une sont manuelles, les rails et les list
 
 **Espace ✅** : chaque espace a ses propres tags de classement (ex. Musiques : Nova cançon, Œuvres musicales, Chansons actuelles, Organologie / Lutherie, Collectages). Un clic sur une pastille **filtre la page** : À la une et les rails sont remplacés par la liste des articles qui ont ce tag. Une seule pastille active à la fois ; un second clic revient à la page normale. L'adresse reste celle de l'espace avec `?filtre=` (ex. `/espaces/musique?filtre=Collectages`). **C'est la « page liste par tag »** : pas besoin d'une page à part.
 
-**Territoire ❓** : chaque territoire a ses propres pastilles de localisation (« Tout » + des lieux du territoire). Proposition : même fonctionnement que les espaces, le clic filtre les rails de la page sur ce lieu, avec `?filtre=`. (Dans le prototype, la pastille s'active mais les rails ne changent pas encore.)
+**Territoire ❓** : chaque territoire a ses propres pastilles de localisation (« Tout » + des lieux du territoire). Proposition : même fonctionnement que les espaces, le clic filtre les rails de la page sur ce lieu, avec `?filtre=`. (Fait dans le prototype, 20 déc. : filtre et lieu sur les cartes.)
 
 ---
 
