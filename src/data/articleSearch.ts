@@ -12,6 +12,8 @@ export type ArticleHit = {
   title: string
   author: string
   space: string
+  /** Le premier tag de l’article, affiché après l’espace. */
+  tag: string
   image: string
   href: string
 }
@@ -21,6 +23,7 @@ const HITS: ArticleHit[] = [
     title: 'Boha, la cornemuse des Landes de Gascogne',
     author: 'Bohaires de Gasconha, CIRDOC',
     space: 'Musiques',
+    tag: 'Organologie / Lutherie',
     image: introMusiques,
     href: '/espaces/musique/boha',
   },
@@ -28,6 +31,7 @@ const HITS: ArticleHit[] = [
     title: 'Les rondeaux gascons',
     author: 'CIRDOC',
     space: 'Musiques',
+    tag: 'Collectages',
     image: uneC,
     href: gabaritPath('musique'),
   },
@@ -35,6 +39,7 @@ const HITS: ArticleHit[] = [
     title: 'Danses et instruments',
     author: 'CIRDOC',
     space: 'Culture vivante',
+    tag: 'Danses',
     image: uneB,
     href: gabaritPath('fetes'),
   },
@@ -42,6 +47,7 @@ const HITS: ArticleHit[] = [
     title: 'Célébrer au fil des saisons',
     author: 'CIRDOC',
     space: 'Culture vivante',
+    tag: 'Fêtes',
     image: uneA,
     href: gabaritPath('fetes'),
   },
@@ -49,6 +55,7 @@ const HITS: ArticleHit[] = [
     title: 'Les gestes qui se transmettent',
     author: 'CIRDOC',
     space: 'Culture vivante',
+    tag: 'Savoir-faire',
     image: uneD,
     href: gabaritPath('fetes'),
   },
@@ -56,6 +63,7 @@ const HITS: ArticleHit[] = [
     title: 'Alain Cadeillan',
     author: 'CIRDOC',
     space: "Figures d'oc",
+    tag: 'Chanson et musique',
     image: introFigures,
     href: gabaritPath('portraits'),
   },
@@ -63,6 +71,7 @@ const HITS: ArticleHit[] = [
     title: 'Les troubadours et la fin’amor',
     author: 'CIRDOC',
     space: 'Littérature',
+    tag: 'Troubadours',
     image: introLitterature,
     href: gabaritPath('langue'),
   },
@@ -70,6 +79,7 @@ const HITS: ArticleHit[] = [
     title: 'Le Larzac, une lutte racontée',
     author: 'CIRDOC',
     space: 'Histoires de…',
+    tag: 'Événements',
     image: introHistoires,
     href: gabaritPath('histoires'),
   },
@@ -86,7 +96,7 @@ export function searchArticles(query: string): ArticleHit[] {
   const tokens = fold(query).split(/\s+/).filter(Boolean)
   if (tokens.length === 0) return []
   return HITS.filter((hit) => {
-    const haystack = fold(`${hit.title} ${hit.author} ${hit.space}`)
+    const haystack = fold(`${hit.title} ${hit.author} ${hit.space} ${hit.tag}`)
     return tokens.every((token) => haystack.includes(token))
   })
 }

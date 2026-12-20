@@ -81,6 +81,11 @@ export function ArticleSearchPage({
                   <span className={`${typography.cardTitleCompact} hit-title article-list-title`}>{item.title}</span>
                   <span className={`${typography.uiCategory} mt-1 block text-[rgb(var(--color-text-brand))]`}>
                     {item.space}
+                    <span aria-hidden="true" className="mx-1.5 text-[rgb(var(--color-text-secondary))]">
+                      ·
+                    </span>
+                    <span className="sr-only">, </span>
+                    {item.tag}
                   </span>
                 </span>
               </Link>

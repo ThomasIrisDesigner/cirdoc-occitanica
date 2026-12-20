@@ -15,55 +15,92 @@ export const LATEST_ARTICLES_PATH = '/derniers-articles'
 /** Une page en demande cinquante articles. La suite s'ajoute sur la même page. */
 export const LATEST_BATCH = 50
 
-const musiques = { label: 'Musiques', image: introMusiques, href: gabaritPath('musique') }
-const vivante = { label: 'Culture vivante', image: uneB, href: gabaritPath('fetes') }
-const figures = { label: "Figures d'oc", image: introFigures, href: gabaritPath('portraits') }
-const litterature = { label: 'Littérature', image: introLitterature, href: gabaritPath('langue') }
-const histoires = { label: 'Histoires de…', image: introHistoires, href: gabaritPath('histoires') }
-const cadre = { label: 'Plein cadre', image: introCadre, href: gabaritPath('cadre') }
+type Space = { label: string; image: string; href: string; tags: string[] }
 
-function hit(
-  space: { label: string; image: string; href: string },
-  title: string,
-  href = space.href,
-  image = space.image,
-): ArticleHit {
-  return { title, author: 'CIRDOC', space: space.label, image, href }
+/** Les tags de chaque espace, dans l’ordre de ses pastilles. */
+const musiques: Space = {
+  label: 'Musiques',
+  image: introMusiques,
+  href: gabaritPath('musique'),
+  tags: ['Nova cançon', 'Œuvres musicales', 'Chansons actuelles', 'Organologie / Lutherie', 'Collectages'],
+}
+const vivante: Space = {
+  label: 'Culture vivante',
+  image: uneB,
+  href: gabaritPath('fetes'),
+  tags: ['Fêtes', 'Carnaval', 'Sports & jeux', 'Gastronomie', 'Savoir-faire', 'Danses', 'Chants'],
+}
+const figures: Space = {
+  label: "Figures d'oc",
+  image: introFigures,
+  href: gabaritPath('portraits'),
+  tags: ['Félibrige', 'Littérature et poésie', 'Chanson et musique', 'Théâtre', 'Arts visuels', 'Presse et médias'],
+}
+const litterature: Space = {
+  label: 'Littérature',
+  image: introLitterature,
+  href: gabaritPath('langue'),
+  tags: ['Poésie', 'Théâtre', 'Linguistique', 'Troubadours', 'Renaissance d’oc', 'Contes & fables'],
+}
+const histoires: Space = {
+  label: 'Histoires de…',
+  image: introHistoires,
+  href: gabaritPath('histoires'),
+  tags: ['Histoire des idées', 'Politique et société', 'Événements', 'Lieux'],
+}
+const cadre: Space = {
+  label: 'Plein cadre',
+  image: introCadre,
+  href: gabaritPath('cadre'),
+  tags: ['Photographie', 'Arts plastiques', 'Cinéma', 'Affiches et éphémères', "Films d'archives"],
+}
+
+function hit(space: Space, title: string, tag: string, href = space.href, image = space.image): ArticleHit {
+  return { title, author: 'CIRDOC', space: space.label, tag, image, href }
+}
+
+/** Les articles d’une liste reçoivent tour à tour les tags de leur espace. */
+function pool(space: Space, titles: string[]) {
+  return titles.map((title, index) => hit(space, title, space.tags[index % space.tags.length]))
 }
 
 const FEATURED: ArticleHit[] = [
-  hit(histoires, 'Dix années de mobilisation', '/espaces/histoires/dix-annees-de-mobilisation'),
-  hit(histoires, 'Le projet d’extension du camp', '/espaces/histoires/le-projet-de-camp'),
-  hit(histoires, 'Les traces imprimées de la lutte', '/espaces/histoires/les-traces-conservees'),
+  hit(histoires, 'Dix années de mobilisation', 'Événements', '/espaces/histoires/dix-annees-de-mobilisation'),
+  hit(histoires, 'Le projet d’extension du camp', 'Politique et société', '/espaces/histoires/le-projet-de-camp'),
+  hit(histoires, 'Les traces imprimées de la lutte', 'Événements', '/espaces/histoires/les-traces-conservees'),
   hit(
     vivante,
     'Le feu de la Saint-Jean rassemble encore les villages, d’un bout à l’autre du pays',
+    'Fêtes',
     gabaritPath('fetes'),
     uneA,
   ),
   hit(
     litterature,
     'Les troubadours et la fin’amor, une poésie d’amour et de guerre qui voyage encore',
+    'Troubadours',
   ),
   hit(
     figures,
     'Bernard Lubat, une vie de musicien entre l’improvisation, la scène et la transmission',
+    'Chanson et musique',
   ),
   hit(
     musiques,
     'La boha des Landes, une cornemuse que l’on fait encore sonner de village en village',
+    'Organologie / Lutherie',
     '/espaces/musique/boha',
   ),
-  hit(cadre, 'Le carnaval de Limoux saisi en images : les bandes, les costumes, tout un hiver'),
-  hit(musiques, 'Les rondeaux gascons', gabaritPath('musique'), uneC),
-  hit(vivante, 'Danses et instruments'),
-  hit(vivante, 'Célébrer au fil des saisons', gabaritPath('fetes'), uneA),
-  hit(vivante, 'Les gestes qui se transmettent', gabaritPath('fetes'), uneD),
-  hit(figures, 'Alain Cadeillan'),
+  hit(cadre, 'Le carnaval de Limoux saisi en images : les bandes, les costumes, tout un hiver', 'Photographie'),
+  hit(musiques, 'Les rondeaux gascons', 'Collectages', gabaritPath('musique'), uneC),
+  hit(vivante, 'Danses et instruments', 'Danses'),
+  hit(vivante, 'Célébrer au fil des saisons', 'Fêtes', gabaritPath('fetes'), uneA),
+  hit(vivante, 'Les gestes qui se transmettent', 'Savoir-faire', gabaritPath('fetes'), uneD),
+  hit(figures, 'Alain Cadeillan', 'Chanson et musique'),
 ]
 
 const POOLS: ArticleHit[][] = [
-  [
+  pool(vivante, [
     'La course landaise, un spectacle qui se joue encore dans les arènes des villages',
     'Les joutes de Sète, un combat de rivière transmis de barque en barque',
     'La bodega, chanter assis autour d’une table après le repas',
@@ -87,8 +124,8 @@ const POOLS: ArticleHit[][] = [
     'Les chants de labour repris lors des veillées',
     'Le tournoi des villages du Lauragais',
     'La confection des costumes de fête, d’une génération à l’autre',
-  ].map((title) => hit(vivante, title)),
-  [
+  ]),
+  pool(litterature, [
     'Max Rouquette, une œuvre écrite au rythme du pays',
     'Bernard Manciet et le grand poème des Landes',
     'Les contes recueillis au fil des veillées',
@@ -112,8 +149,8 @@ const POOLS: ArticleHit[][] = [
     'Un recueil de nouvelles du pays toulousain',
     'La langue des enfants dans les calandretas',
     'Les correspondances des écrivains félibréens',
-  ].map((title) => hit(litterature, title)),
-  [
+  ]),
+  pool(figures, [
     'Marcelle Delpastre, poète et paysanne du Limousin',
     'Simin Palay, du dictionnaire à la grammaire',
     'René Nelli et l’étude des cathares',
@@ -137,8 +174,8 @@ const POOLS: ArticleHit[][] = [
     'Une éditrice qui publie les voix nouvelles',
     'Un archiviste du CIRDOC et les fonds oraux',
     'Une conteuse qui reprend les veillées',
-  ].map((title) => hit(figures, title)),
-  [
+  ]),
+  pool(musiques, [
     'Le galoubet-tambourin, une paire qui fait danser la Provence',
     'L’accordéon diatonique dans les bals d’aujourd’hui',
     'Les cantèras, trois voix et rien d’autre',
@@ -162,8 +199,8 @@ const POOLS: ArticleHit[][] = [
     'Un bal sur la place du village',
     'Le répertoire des montagnards du Comminges',
     'Chanter en chœur sans partition',
-  ].map((title) => hit(musiques, title)),
-  [
+  ]),
+  pool(histoires, [
     'La guerre des Demoiselles en Ariège',
     '1907, la révolte des vignerons du Midi',
     'Les calandretas, une école qui commence dans une cuisine',
@@ -187,8 +224,8 @@ const POOLS: ArticleHit[][] = [
     '1968 dans les lycées du Midi',
     'Les foires anciennes et le commerce des bêtes',
     'Un syndicat paysan né sur le causse',
-  ].map((title) => hit(histoires, title)),
-  [
+  ]),
+  pool(cadre, [
     'Le portrait d’un berger avant la montée',
     'Une noce photographiée en Bigorre',
     'Les affiches des fêtes de Béziers',
@@ -212,7 +249,7 @@ const POOLS: ArticleHit[][] = [
     'Une troupe en répétition',
     'Le portrait d’un félibre',
     'Une place de village un matin de fête',
-  ].map((title) => hit(cadre, title)),
+  ]),
 ]
 
 function interleave(columns: ArticleHit[][]) {
