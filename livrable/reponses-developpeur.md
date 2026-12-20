@@ -188,3 +188,5 @@ Réponse retenue :
 - En haut en rouge : le fil d'Ariane (espace cliquable › titre), pas un tag.
 - En bas « Tags » : tags de l'espace, lieux, tags ajoutés à la main ; tous cliquables vers la page espace/territoire filtrée (`?filtre=`) = la page liste par tag.
 - Cartes d'article : elles affichent un tag, pas le nom de l'espace, y compris sur les rails des pages territoire. Si plusieurs tags : le premier, dans l'ordre choisi par le contributeur.
+- Rails des pages territoire : la carte affiche le tag du territoire (le lieu), comme une page espace affiche le tag de l'espace. Si plusieurs lieux : le premier.
+- Recherche et Derniers articles : nom de l'espace + premier tag, avec un séparateur discret (ex. « CULTURE VIVANTE · FÊTES »). Le prototype n'affiche aujourd'hui que l'espace.
