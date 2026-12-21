@@ -1468,7 +1468,7 @@ summary,
   }
 
   /* Index de Figures d'oc : les lettres occupent la largeur quand elles tiennent.
-     Les noms se lisent en colonnes de 320 px (20rem), de haut en bas puis de gauche à droite,
+     Les noms se lisent en colonnes de 312 px (19,5rem), de haut en bas puis de gauche à droite,
      calées à gauche : autant de colonnes que la largeur du bandeau en contient. */
   .figures-letters {
     justify-content: space-between;
@@ -1481,7 +1481,7 @@ summary,
   .figures-names {
     --figures-cols: 1;
     display: block;
-    width: calc(var(--figures-cols) * 20rem);
+    width: calc(var(--figures-cols) * 19.5rem);
     max-width: calc(100% + 2rem);
     column-count: var(--figures-cols);
     column-gap: 0;
@@ -1897,32 +1897,34 @@ summary,
   }
 }
 
-/* La liste déborde de 2rem (marges négatives) : n colonnes tiennent dès n × 20rem − 2rem. */
-@container figures (min-width: 38rem) {
+/* La liste déborde de 2rem (marges négatives) : n colonnes tiennent dès n × 19,5rem − 2rem.
+   312 px et non 320 : la bascule de 2 à 3 colonnes passe sous 1024 px, avant l'élargissement des marges,
+   sinon le nombre de colonnes redescend à 1024 px. */
+@container figures (min-width: 37rem) {
   .figures-names {
     --figures-cols: 2;
   }
 }
 
-@container figures (min-width: 58rem) {
+@container figures (min-width: 56.5rem) {
   .figures-names {
     --figures-cols: 3;
   }
 }
 
-@container figures (min-width: 78rem) {
+@container figures (min-width: 76rem) {
   .figures-names {
     --figures-cols: 4;
   }
 }
 
-@container figures (min-width: 98rem) {
+@container figures (min-width: 95.5rem) {
   .figures-names {
     --figures-cols: 5;
   }
 }
 
-@container figures (min-width: 118rem) {
+@container figures (min-width: 115rem) {
   .figures-names {
     --figures-cols: 6;
   }
