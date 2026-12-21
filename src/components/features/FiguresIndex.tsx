@@ -108,7 +108,7 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
                 <button
                   type="button"
                   onClick={onOpen}
-                  className="group hit flex w-full items-center gap-4 px-4 py-2 text-left transition-colors hover:bg-[rgb(var(--color-background-warm))] active:bg-[rgb(var(--color-background-warm))] focus-ring"
+                  className="hit flex w-full items-center gap-4 px-4 py-2 text-left focus-ring"
                 >
                   {person.image ? (
                     <img
@@ -119,7 +119,7 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
                   ) : (
                     <span
                       aria-hidden
-                      className="size-12 shrink-0 rounded-control bg-[rgb(var(--color-background-warm))] group-hover:bg-surface group-active:bg-surface"
+                      className="size-12 shrink-0 rounded-control bg-[rgb(var(--color-background-warm))]"
                     />
                   )}
                   <span className={`${typography.reading} hit-title`}>{person.name}</span>
