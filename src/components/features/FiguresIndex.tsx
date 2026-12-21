@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 import { FIGURES } from '@/data/figures'
 import { SliderArrows } from '@/components/features/HomeView'
@@ -33,6 +33,18 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
   const headingId = useId()
   const lettersRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<string | null>(null)
+  /** Toutes les lettres tiennent sur la ligne : les flèches ne servent plus. */
+  const [fits, setFits] = useState(false)
+
+  useEffect(() => {
+    const row = lettersRef.current
+    if (!row) return
+    const measure = () => setFits(row.scrollWidth <= row.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [])
   const names = open ? GROUPS.get(open) : undefined
 
   return (
@@ -44,17 +56,19 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
             <h2 id={headingId} className={typography.heading}>
               Toutes les figures
             </h2>
-            <SliderArrows
-              label="Toutes les figures"
-              onPrev={() => scrollLetters(lettersRef.current, -1)}
-              onNext={() => scrollLetters(lettersRef.current, 1)}
-            />
+            {fits ? null : (
+              <SliderArrows
+                label="Toutes les figures"
+                onPrev={() => scrollLetters(lettersRef.current, -1)}
+                onNext={() => scrollLetters(lettersRef.current, 1)}
+              />
+            )}
           </div>
         </div>
         <div
           ref={lettersRef}
           data-h-scroller="true"
-          className="scrollbar-hidden -mr-4 mb-4 flex gap-2 overflow-x-auto pr-4"
+          className="figures-letters scrollbar-hidden -mr-4 mb-4 flex gap-2 overflow-x-auto pr-4"
         >
           {LETTERS.map((letter) => {
             const available = GROUPS.has(letter)
@@ -88,9 +102,9 @@ export function FiguresIndex({ onOpen }: { onOpen: () => void }) {
           })}
         </div>
         {names ? (
-          <ul className="-mx-4 flex flex-col">
+          <ul className="figures-names -mx-4 flex flex-col">
             {names.map((person) => (
-              <li key={person.name}>
+              <li key={person.name} className="figures-name">
                 <button
                   type="button"
                   onClick={onOpen}

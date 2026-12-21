@@ -1467,6 +1467,22 @@ summary,
     padding-inline: var(--space-6);
   }
 
+  /* Index de Figures d'oc : les lettres occupent la largeur quand elles tiennent,
+     les noms se lisent en colonnes, de haut en bas puis de gauche à droite. */
+  .figures-letters {
+    justify-content: space-between;
+  }
+
+  .figures-names {
+    display: block;
+    column-count: 2;
+    column-gap: 0;
+  }
+
+  .figures-name {
+    break-inside: avoid;
+  }
+
   .article-measure .article-figure-fixed {
     padding: var(--space-6);
   }
@@ -1874,6 +1890,10 @@ summary,
 }
 
 @container page (min-width: 1024px) {
+  .figures-names {
+    column-count: 3;
+  }
+
   .home-gutter,
   .collections-page,
   .article-sheet {
