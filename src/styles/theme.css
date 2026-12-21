@@ -765,7 +765,9 @@ summary,
     background-color: color-mix(in srgb, currentColor 12%, transparent);
   }
 
-  .page-pills .chip:not([aria-pressed='true']):hover {
+  /* Pastilles de filtre et lettres de l'index de Figures d'oc : le même sable doré. */
+  .page-pills .chip:not([aria-pressed='true']):hover,
+  .figures-letters .chip:not([aria-pressed='true']):hover {
     background-color: rgb(var(--color-accent-sand));
   }
 
