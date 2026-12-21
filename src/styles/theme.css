@@ -1467,15 +1467,23 @@ summary,
     padding-inline: var(--space-6);
   }
 
-  /* Index de Figures d'oc : les lettres occupent la largeur quand elles tiennent,
-     les noms se lisent en colonnes, de haut en bas puis de gauche à droite. */
+  /* Index de Figures d'oc : les lettres occupent la largeur quand elles tiennent.
+     Les noms se lisent en colonnes de 320 px (20rem), de haut en bas puis de gauche à droite,
+     calées à gauche : autant de colonnes que la largeur du bandeau en contient. */
   .figures-letters {
     justify-content: space-between;
   }
 
+  .figures-box {
+    container: figures / inline-size;
+  }
+
   .figures-names {
+    --figures-cols: 1;
     display: block;
-    column-count: 2;
+    width: calc(var(--figures-cols) * 20rem);
+    max-width: calc(100% + 2rem);
+    column-count: var(--figures-cols);
     column-gap: 0;
   }
 
@@ -1889,11 +1897,38 @@ summary,
   }
 }
 
-@container page (min-width: 1024px) {
+/* La liste déborde de 2rem (marges négatives) : n colonnes tiennent dès n × 20rem − 2rem. */
+@container figures (min-width: 38rem) {
   .figures-names {
-    column-count: 3;
+    --figures-cols: 2;
   }
+}
 
+@container figures (min-width: 58rem) {
+  .figures-names {
+    --figures-cols: 3;
+  }
+}
+
+@container figures (min-width: 78rem) {
+  .figures-names {
+    --figures-cols: 4;
+  }
+}
+
+@container figures (min-width: 98rem) {
+  .figures-names {
+    --figures-cols: 5;
+  }
+}
+
+@container figures (min-width: 118rem) {
+  .figures-names {
+    --figures-cols: 6;
+  }
+}
+
+@container page (min-width: 1024px) {
   .home-gutter,
   .collections-page,
   .article-sheet {
