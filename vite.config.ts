@@ -24,6 +24,11 @@ function lanPreviewPlugin(): Plugin {
   return {
     name: 'lan-preview',
     configureServer(server) {
+      // Page statique de public/ : en local, Vite n'ouvre pas l'index d'un dossier.
+      server.middlewares.use((req, _res, next) => {
+        if (req.url && /^\/revue\/(\?.*)?$/.test(req.url)) req.url = '/revue/index.html'
+        next()
+      })
       server.middlewares.use('/__lan.json', (_req, res) => {
         const address = server.httpServer?.address()
         const port = typeof address === 'object' && address ? address.port : 5173

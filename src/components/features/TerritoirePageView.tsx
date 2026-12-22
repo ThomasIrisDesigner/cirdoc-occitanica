@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 import bandeauLitterature from '../../../livrable/bandeaux-espaces/litterature.jpg'
 import bandeauLitteratureLarge from '../../../livrable/bandeaux-espaces/litterature-large.jpg'
 import { CollectionsShowcase } from '@/components/features/CollectionsShowcase'
 import { SiteFooter, SiteHeader, SliderArrows } from '@/components/features/HomeView'
+import { Pagination, readPage, TAG_PAGE_SIZE, useFilteredTitle } from '@/components/features/Pagination'
 import { filtrePath } from '@/data/editorialArticle'
 import { RAIL_FILL_IMAGES, RAIL_FILL_TITLES } from '@/data/railFill'
 import { TERRITOIRE_LOCALISATIONS, TERRITOIRE_SOUS_TITRES, TERRITOIRES_CONFIG } from '@/data/territoires'
@@ -58,6 +59,11 @@ export function TerritoirePageView({
   const tagged = place
     ? rails.flatMap((rail) => rail.cards.filter((card) => card.lieu === place).map((card) => ({ ...card, espace: rail.espace })))
     : []
+  const [params] = useSearchParams()
+  const pageCount = Math.ceil(tagged.length / TAG_PAGE_SIZE)
+  const current = readPage(params.get('page'), pageCount)
+  const shown = tagged.slice((current - 1) * TAG_PAGE_SIZE, current * TAG_PAGE_SIZE)
+  useFilteredTitle(config.label, place)
 
   function selectPlace(item: string) {
     navigate(item === places[0] || item === place ? pathname : filtrePath(pathname, item))
@@ -86,7 +92,7 @@ export function TerritoirePageView({
     const target = row.scrollLeft + delta - (row.clientWidth - pill.offsetWidth) / 2
     const max = row.scrollWidth - row.clientWidth
     row.scrollLeft = Math.min(Math.max(0, target), Math.max(0, max))
-  }, [place])
+  }, [place, current])
 
   return (
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
@@ -103,7 +109,10 @@ export function TerritoirePageView({
         <div className="home-gutter relative flex flex-col gap-3">
           <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Territoires</p>
           <div className="relative">
-            <h1 className={typography.title}>{config.label}</h1>
+            <h1 className={typography.title}>
+              {config.label}
+              {place ? <span className="sr-only"> – {place}</span> : null}
+            </h1>
             <p className={`${typography.editorialLead} page-intro-territoire-lead text-[rgb(var(--color-text-secondary))]`}>
               {TERRITOIRE_SOUS_TITRES[terKey]}
             </p>
@@ -134,8 +143,9 @@ export function TerritoirePageView({
 
       {place ? (
         tagged.length > 0 ? (
+          <>
           <ul className="espace-tag-list home-gutter grid grid-cols-2 gap-x-2 gap-y-6 pb-8 pt-6">
-            {tagged.map((card, cardIndex) => (
+            {shown.map((card, cardIndex) => (
               <li key={`${card.title}-${cardIndex}`}>
                 <button
                   type="button"
@@ -148,6 +158,16 @@ export function TerritoirePageView({
               </li>
             ))}
           </ul>
+          {pageCount > 1 ? (
+            <div className="home-gutter pb-10">
+              <Pagination
+                page={current}
+                count={pageCount}
+                href={(n) => `${filtrePath(pathname, place)}${n === 1 ? '' : `&page=${n}`}`}
+              />
+            </div>
+          ) : null}
+          </>
         ) : (
           <p className={`${typography.uiCaption} home-gutter py-8 text-[rgb(var(--color-text-secondary))]`}>
             Aucun article pour l’instant.

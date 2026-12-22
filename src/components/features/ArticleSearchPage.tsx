@@ -1,9 +1,11 @@
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
+import { Pagination, readPage } from '@/components/features/Pagination'
 import { SearchField } from '@/components/features/SearchPanel'
 import { SiteFooter, SiteHeader } from '@/components/features/HomeView'
 import { articleCountLabel, searchArticles } from '@/data/articleSearch'
+import { PAGE_SIZE } from '@/data/latestArticles'
 import type { Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
@@ -25,6 +27,10 @@ export function ArticleSearchPage({
   const [value, setValue] = useState(query)
   const term = query.trim()
   const results = searchArticles(term)
+  const [params] = useSearchParams()
+  const pageCount = Math.ceil(results.length / PAGE_SIZE)
+  const page = readPage(params.get('page'), pageCount)
+  const shown = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   useEffect(() => {
     setValue(query)
@@ -73,7 +79,7 @@ export function ArticleSearchPage({
       {results.length > 0 ? (
         <div className="article-results-sheet">
         <ul className="article-results-list">
-          {results.map((item) => (
+          {shown.map((item) => (
             <li key={item.href + item.title} className="border-t border-[rgb(var(--color-border))] first:border-t-0">
               <Link to={item.href} className={`hit flex items-start gap-3 py-6 ${focusRing}`}>
                 <img src={item.image} alt="" className="home-viva-thumb" />
@@ -92,6 +98,11 @@ export function ArticleSearchPage({
             </li>
           ))}
         </ul>
+        <Pagination
+          page={page}
+          count={pageCount}
+          href={(n) => `/recherche?q=${encodeURIComponent(term)}${n === 1 ? '' : `&page=${n}`}`}
+        />
         </div>
       ) : null}
 

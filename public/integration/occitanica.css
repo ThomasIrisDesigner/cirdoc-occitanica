@@ -455,7 +455,8 @@
 
 /* Pastilles.
    - occ-chip : filtre d'espace ou de territoire, tag d'article. Contour 1 px sable, fond transparent.
-     Active : fond rouille, texte blanc.
+     Active : fond rouille, texte blanc. Filtre en lien : a.occ-chip, page en cours en aria-current="page".
+     Première pastille : « Tout », vers la page sans filtre.
    - occ-chip-territoire : accueil. Fond sable sous 1024 ; dès 1024, contour 1 px #8a7965 + flèche. */
 .occ-chip {
   display: inline-flex;
@@ -472,10 +473,10 @@
   line-height: 18px;
   transition: background-color var(--motion-hover) ease;
 }
-.occ-chip[aria-pressed="true"] { border-color: transparent; background: var(--color-action); color: #ffffff; }
+.occ-chip[aria-pressed="true"], .occ-chip[aria-current="page"] { border-color: transparent; background: var(--color-action); color: #ffffff; }
 @media (hover: hover) {
-  .occ-chip:not([aria-pressed="true"]):hover { background: var(--color-sand-strong); }
-  .occ-chip[aria-pressed="true"]:hover { background: var(--color-action-hover); }
+  .occ-chip:not([aria-pressed="true"], [aria-current="page"]):hover { background: var(--color-sand-strong); }
+  .occ-chip[aria-pressed="true"]:hover, .occ-chip[aria-current="page"]:hover { background: var(--color-action-hover); }
 }
 
 .occ-chip-territoire { padding: 8px 16px; border-color: transparent; background: var(--color-sand); }
@@ -498,6 +499,33 @@
 .occ-dot { position: relative; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
 .occ-dot[aria-current="true"] { background: var(--color-action); }
 .occ-dot::after { content: ""; position: absolute; inset: -8px; }
+
+/* Pagination des listes (Derniers articles, recherche) : 50 résultats par page.
+   nav.occ-pager > ul > li.occ-pager-prev, li.occ-pager-status (« Page 2 sur 3 »), li.occ-pager-num, li.occ-pager-next.
+   Numéro : a.occ-pager-page, page en cours en aria-current="page". Coupure : li.occ-pager-num.occ-pager-gap (…).
+   Précédent / Suivant : a.occ-pager-step (chevron 24 + mot). Sous 768 : « Page 2 sur 3 » remplace les numéros. */
+.occ-pager { padding-top: 32px; border-top: 1px solid var(--color-sand); }
+.occ-pager ul { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.occ-pager-prev { grid-column: 1; justify-self: start; }
+.occ-pager-status { grid-column: 2; }
+.occ-pager-next { grid-column: 3; justify-self: end; }
+.occ-pager-status, .occ-pager-step { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; line-height: 18px; }
+.occ-pager-num { display: none; }
+.occ-pager-step { display: flex; align-items: center; gap: 4px; height: 44px; color: var(--color-ink); text-decoration: none; }
+.occ-pager-step:hover { text-decoration: underline; }
+.occ-pager-page { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--color-sand); border-radius: var(--radius-pill); color: var(--color-ink); font-family: var(--font-ui); font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color var(--motion-hover) ease; }
+.occ-pager-page[aria-current="page"] { border-color: transparent; background: var(--color-action); color: #ffffff; }
+.occ-pager-gap { width: 24px; text-align: center; }
+@media (hover: hover) {
+  .occ-pager-page:not([aria-current="page"]):hover { background: var(--color-sand-strong); }
+  .occ-pager-page[aria-current="page"]:hover { background: var(--color-action-hover); }
+}
+@media (min-width: 768px) {
+  .occ-pager ul { display: flex; justify-content: center; }
+  .occ-pager-status { display: none; }
+  .occ-pager-num { display: block; }
+  .occ-pager-step { padding: 0 8px; }
+}
 
 
 /* --------------------------------------------------------------------------

@@ -58,7 +58,7 @@ const gabarits: Array<{ name: string; pages: string; blocks: string; classes: st
   {
     name: 'Liste',
     pages: 'Recherche, derniers articles',
-    blocks: 'En-tête · Bandeau de recherche · Liste d’articles · Articles plus anciens · Pied de page',
+    blocks: 'En-tête · Bandeau de recherche · Liste d’articles · Pagination · Pied de page',
     classes: 'occ-results-page, occ-search-header, occ-field, occ-results, occ-result, occ-results-fill',
   },
 ]
@@ -71,12 +71,13 @@ const components: Array<[string, string, string]> = [
   ['Pied de page', 'occ-footer, occ-footer-disc, occ-partners (+ occ-partner-grand : CIRDOC ; occ-partner-tres-grand : Collex ; occ-partner-petit : BnF)', 'Toutes les pages. Logos dans ressources/logos/partenaires.'],
   ['Bouton d’action', 'occ-button', '44 px, capitales.'],
   ['Lien d’action', 'occ-link-action', 'Lire l’article →, Voir les derniers articles →'],
-  ['Pastille filtre', 'occ-chip, occ-chip-row', 'Rubriques. Une seule active.'],
+  ['Pastille filtre', 'occ-chip, occ-chip-row', 'Rubriques. « Tout » en premier, une seule active.'],
   ['Pastille territoire', 'occ-chip-territoire', 'Accueil.'],
   ['Champ de recherche', 'occ-field (+ -dark)', 'Liste, Collections, panneau de recherche.'],
   ['Tuile d’espace', 'occ-space-card, occ-mark', 'Accueil. Rail sous 1024, six colonnes dès 1024.'],
   ['Carte de rail', 'occ-rail-card', 'Rubriques, à lire aussi.'],
   ['Ligne d’article', 'occ-result, occ-viva-thumb, occ-list-title', 'Qué de nòu ?, liste, recherche.'],
+  ['Pagination des listes', 'occ-pager, occ-pager-prev, occ-pager-next, occ-pager-status, occ-pager-num, occ-pager-page, occ-pager-step, occ-pager-gap', 'Derniers articles, recherche : 50 par page. Listes filtrées des rubriques : 48. Sous 768, « Page 2 sur 3 » remplace les numéros.'],
   ['Légende d’image', 'occ-legend', 'Corps d’article.'],
   ['Citation, vers', 'type-pull-quote, occ-verse', 'Corps d’article.'],
   ['Image fixée, diaporama', 'occ-figure-fixed, occ-carousel', 'Corps d’article.'],

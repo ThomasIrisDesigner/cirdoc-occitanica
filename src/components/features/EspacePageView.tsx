@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 import introCadre from '@/assets/home/intro-cadre.jpg'
 import introFigures from '@/assets/home/intro-figures.jpg'
@@ -22,6 +22,7 @@ import feteVisual from '@/assets/home/une-b.png'
 import { CollectionsShowcase } from '@/components/features/CollectionsShowcase'
 import { FiguresIndex } from '@/components/features/FiguresIndex'
 import { SiteFooter, SiteHeader, SliderArrows } from '@/components/features/HomeView'
+import { Pagination, readPage, TAG_PAGE_SIZE, useFilteredTitle } from '@/components/features/Pagination'
 import { filtrePath } from '@/data/editorialArticle'
 import { padRailCards } from '@/data/railFill'
 import type { EspaceKey, Screen } from '@/lib/prototypeRoutes'
@@ -249,6 +250,16 @@ const ARTICLES: Partial<Record<EspaceKey, Array<{ title: string; tag: string }>>
   ]),
 )
 
+/** Première pastille : la page de l'espace sans filtre. */
+const ALL = 'Tout'
+
+/** Culture vivante › Fêtes en montre soixante, pour voir la pagination d'une liste filtrée. */
+function taggedArticles(espace: EspaceKey, tag: string) {
+  const cards = (ARTICLES[espace] ?? []).filter((card) => card.tag === tag)
+  if (espace !== 'fetes' || tag !== 'Fêtes') return cards
+  return Array.from({ length: 60 }, (_, index) => cards[index % cards.length])
+}
+
 /** Articles du même espace qui portent l’un des tags, dans l’ordre des tags puis des listes. */
 export function articlesSharingTags(espace: EspaceKey, tags: string[]) {
   const wanted = new Set(tags)
@@ -289,10 +300,15 @@ export function EspacePageView({
   const railRefs = useRef<Array<HTMLDivElement | null>>([])
   const pillsRef = useRef<HTMLDivElement | null>(null)
   const theme = filtre && page.themes.includes(filtre) ? filtre : null
-  const tagged = theme ? (ARTICLES[espace] ?? []).filter((card) => card.tag === theme) : []
+  const [params] = useSearchParams()
+  const tagged = theme ? taggedArticles(espace, theme) : []
+  const pageCount = Math.ceil(tagged.length / TAG_PAGE_SIZE)
+  const current = readPage(params.get('page'), pageCount)
+  const shown = tagged.slice((current - 1) * TAG_PAGE_SIZE, current * TAG_PAGE_SIZE)
+  useFilteredTitle(page.title, theme)
 
   function selectTheme(item: string) {
-    navigate(theme === item ? pathname : filtrePath(pathname, item))
+    navigate(item === ALL || item === theme ? pathname : filtrePath(pathname, item))
   }
 
   useEffect(() => {
@@ -320,7 +336,7 @@ export function EspacePageView({
     const target = row.scrollLeft + delta - (row.clientWidth - pill.offsetWidth) / 2
     const max = row.scrollWidth - row.clientWidth
     row.scrollLeft = Math.min(Math.max(0, target), Math.max(0, max))
-  }, [theme])
+  }, [theme, current])
 
   return (
     <div className="bg-[rgb(var(--color-background-warm))] text-text">
@@ -345,7 +361,10 @@ export function EspacePageView({
         </div>
         <div className="home-gutter relative flex flex-col gap-3">
           <p className={`${typography.uiCategory} text-[rgb(var(--color-text-brand))]`}>Les espaces</p>
-          <h1 className={typography.title}>{page.title}</h1>
+          <h1 className={typography.title}>
+            {page.title}
+            {theme ? <span className="sr-only"> – {theme}</span> : null}
+          </h1>
         </div>
       </section>
 
@@ -376,8 +395,8 @@ export function EspacePageView({
           data-h-scroller="true"
           className="page-rail page-pills scrollbar-hidden -mr-4 flex gap-2 overflow-x-auto"
         >
-          {page.themes.map((item) => {
-            const active = theme === item
+          {[ALL, ...page.themes].map((item) => {
+            const active = item === ALL ? theme === null : theme === item
             return (
               <button
                 key={item}
@@ -400,9 +419,10 @@ export function EspacePageView({
 
       {theme ? (
         tagged.length > 0 ? (
+          <>
           <ul className="espace-tag-list home-gutter grid grid-cols-2 gap-x-2 gap-y-6 pb-8 pt-6">
-            {tagged.map((card) => (
-              <li key={card.title}>
+            {shown.map((card, index) => (
+              <li key={`${card.title}-${index}`}>
                 <button
                   type="button"
                   onClick={() => onOpenGabarit(espace)}
@@ -414,6 +434,16 @@ export function EspacePageView({
               </li>
             ))}
           </ul>
+          {pageCount > 1 ? (
+            <div className="home-gutter pb-10">
+              <Pagination
+                page={current}
+                count={pageCount}
+                href={(n) => `${filtrePath(pathname, theme)}${n === 1 ? '' : `&page=${n}`}`}
+              />
+            </div>
+          ) : null}
+          </>
         ) : (
           <p className={`${typography.uiCaption} home-gutter py-8 text-[rgb(var(--color-text-secondary))]`}>
             Aucun article pour l’instant.

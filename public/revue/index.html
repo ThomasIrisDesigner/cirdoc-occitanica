@@ -254,7 +254,7 @@ const NOTES = {
     rows: [
       ["En-tête et bandeau", "fond sable, image courte (3:1)", "image large", "fond crème, bandeau plus haut", "occ-header-sand, occ-intro"],
       ["Une de l’espace", "photo 16/9, texte dessous", "=", "photo à gauche, texte à droite sur le fond de page", "occ-espace-une, occ-espace-une-copy"],
-      ["Filtres", "pastilles sur une ligne qui défile", "sur plusieurs lignes", "=", "occ-chip-row, occ-chip"],
+      ["Filtres", "« Tout » puis les tags, pastilles sur une ligne qui défile", "sur plusieurs lignes", "=", "occ-chip-row, occ-chip"],
       ["Rails", "cartes 16/9 qui défilent jusqu’au bord de l’écran", "s’arrêtent à la gouttière", "=", "occ-rail, occ-rail-card"],
     ],
   },
@@ -283,6 +283,7 @@ const NOTES = {
       ["Colonne", "gouttière de page", "colonne de 664 centrée", "=", "occ-search-header, occ-results"],
       ["Résultat", "vignette 80 × 88", "vignette 16/9 plus large, texte centré verticalement", "=", "occ-result, occ-viva-thumb"],
       ["Espace avant le pied", "s’étire", "=", "=", "occ-results-fill"],
+      ["Pagination", "Précédent, « Page 2 sur 3 », Suivant, sur une ligne", "les numéros dans des ronds de 40, page en cours en rouille", "=", "occ-pager, occ-pager-page, occ-pager-step, occ-pager-status"],
       ["Recherche sans mot", "renvoie vers Derniers articles", "=", "=", "—"],
     ],
   },
@@ -401,7 +402,7 @@ function show() {
   const missing = ONLY[page] && !ONLY[page].includes(width)
   imgProto.hidden = missing
   $("proto-missing").hidden = !missing
-  if (!missing) imgProto.src = `proto/${width}/${page}.jpg?v=3`
+  if (!missing) imgProto.src = `proto/${width}/${page}.jpg?v=5`
   imgProto.alt = `Prototype, ${LABEL[page]}, ${width} px`
   const dev = devImages[`${width}/${page}`]
   imgDev.hidden = !dev; $("dev-empty").hidden = !!dev
@@ -452,7 +453,7 @@ readHash()
     window.location.assign("/")
   })
 })()
-fetch("mesures.json?v=3").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
+fetch("mesures.json?v=5").then((r) => r.json()).then((d) => { data = d; renderLayers(); renderNotes() }).catch(() => {})
 show()
 </script>
 </body>

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Link } from 'react-router-dom'
 
+import { Pagination } from '@/components/features/Pagination'
 import { SearchField } from '@/components/features/SearchPanel'
 import { PROJECT_DISPLAY_NAME } from '@/config/project'
 import { typography, typeScale } from '@/styles/typography'
@@ -375,6 +376,14 @@ export function DesignSystem() {
                 </a>
                 <p className="text-xs text-[rgb(var(--color-text-secondary))]">
                   Le souligné est déjà là, invisible. Au survol il prend la couleur du titre en <code>--motion-hover</code>. L’image ne bouge pas.
+                </p>
+              </div>
+
+              <div className="@container/page grid gap-3">
+                <h3 className="text-sm font-semibold">Pagination des listes</h3>
+                <Pagination page={5} count={12} href={() => '#composants'} />
+                <p className="text-xs text-[rgb(var(--color-text-secondary))]">
+                  Derniers articles et Recherche, 50 par page. Première page, dernière page, page en cours et ses voisines. Sous 768, « Page 5 sur 12 » remplace les numéros.
                 </p>
               </div>
 

@@ -12,8 +12,8 @@ import type { ArticleHit } from '@/data/articleSearch'
 
 export const LATEST_ARTICLES_PATH = '/derniers-articles'
 
-/** Une page en demande cinquante articles. La suite s'ajoute sur la même page. */
-export const LATEST_BATCH = 50
+/** Cinquante articles par page, dans Derniers articles et dans la Recherche. */
+export const PAGE_SIZE = 50
 
 type Space = { label: string; image: string; href: string; tags: string[] }
 
@@ -264,5 +264,5 @@ function interleave(columns: ArticleHit[][]) {
   return rows
 }
 
-/** Du plus récent au plus ancien. Cent cinquante articles, pour voir la suite s'ajouter. */
+/** Du plus récent au plus ancien. Cent cinquante articles, pour voir trois pages. */
 export const LATEST_ARTICLES: ArticleHit[] = [...FEATURED, ...interleave(POOLS)].slice(0, 150)

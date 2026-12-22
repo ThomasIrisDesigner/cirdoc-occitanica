@@ -1,9 +1,10 @@
-import { useId, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
+import { Pagination, readPage } from '@/components/features/Pagination'
 import { SearchField } from '@/components/features/SearchPanel'
 import { SiteFooter, SiteHeader } from '@/components/features/HomeView'
-import { LATEST_ARTICLES, LATEST_BATCH } from '@/data/latestArticles'
+import { LATEST_ARTICLES, LATEST_ARTICLES_PATH, PAGE_SIZE } from '@/data/latestArticles'
 import type { Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
@@ -13,12 +14,21 @@ export function LatestArticlesPage({ go }: { go: (screen: Screen) => void }) {
   const titleId = useId()
   const navigate = useNavigate()
   const [value, setValue] = useState('')
-  const [visible, setVisible] = useState(LATEST_BATCH)
-  const shown = LATEST_ARTICLES.slice(0, visible)
-  const hasOlder = visible < LATEST_ARTICLES.length
+  const [params] = useSearchParams()
+  const pageCount = Math.ceil(LATEST_ARTICLES.length / PAGE_SIZE)
+  const page = readPage(params.get('page'), pageCount)
+  const shown = LATEST_ARTICLES.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  /** Chaque page de la liste s'ouvre par le haut. */
+  useLayoutEffect(() => {
+    const scroller = rootRef.current?.closest<HTMLElement>('[data-page-scroll]')
+    if (scroller) scroller.scrollTop = 0
+    window.scrollTo(0, 0)
+  }, [page])
 
   return (
-    <div className="article-results bg-surface text-text">
+    <div ref={rootRef} className="article-results bg-surface text-text">
       <div className="article-results-body">
       <SiteHeader go={go} onLogo={() => go('home')} />
 
@@ -69,15 +79,11 @@ export function LatestArticlesPage({ go }: { go: (screen: Screen) => void }) {
           ))}
         </ul>
 
-        {hasOlder ? (
-          <button
-            type="button"
-            onClick={() => setVisible((count) => Math.min(count + LATEST_BATCH, LATEST_ARTICLES.length))}
-            className={`hit flex w-full items-center border-t border-[rgb(var(--color-border))] py-6 text-left ${focusRing}`}
-          >
-            <span className={`${typography.cardTitleCompact} hit-title`}>Articles plus anciens</span>
-          </button>
-        ) : null}
+        <Pagination
+          page={page}
+          count={pageCount}
+          href={(n) => (n === 1 ? LATEST_ARTICLES_PATH : `${LATEST_ARTICLES_PATH}?page=${n}`)}
+        />
       </div>
 
       <div className="article-results-fill" />
