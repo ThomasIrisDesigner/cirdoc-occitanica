@@ -17,7 +17,7 @@ import {
   type ImageCollection,
 } from '@/data/collections'
 import { PRESENTATION_ARTICLE, PRESENTATION_ARTICLE_PATH } from '@/data/editorialArticle'
-import { GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
+import { COLLECTIONS_FIELD_ID, GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
 import type { Screen } from '@/lib/prototypeRoutes'
 import { typography } from '@/styles/typography'
 
@@ -239,8 +239,7 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
   const [fondsOpen, setFondsOpen] = useState(false)
 
   return (
-    <div className="bg-collections text-[rgb(var(--color-background-warm))]">
-      <div className="collections-shell">
+    <div className="collections-shell bg-collections text-[rgb(var(--color-background-warm))]">
       <SiteHeader go={go} onLogo={() => go('home')} tone="dark" />
 
       <section className="collections-intro">
@@ -268,7 +267,7 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
           <div className="flex h-12 items-center overflow-hidden rounded-pill border border-border bg-[rgb(var(--color-background-warm))] text-text focus-within:border-[rgb(var(--color-focus))] focus-within:text-[rgb(var(--color-focus))]">
             <input
               ref={fieldRef}
-              id={`${titleId}-field`}
+              id={COLLECTIONS_FIELD_ID}
               type="text"
               inputMode="search"
               enterKeyHint="search"
@@ -297,7 +296,6 @@ export function CollectionsPageView({ go }: { go: (screen: Screen) => void }) {
         </div>
       </div>
       </section>
-      </div>
 
       <div className="collections-page flex flex-col pb-10">
       <div className="collections-body flex flex-col gap-10">

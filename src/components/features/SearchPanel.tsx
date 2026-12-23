@@ -6,7 +6,7 @@ import { IconMenu, IconSearch } from '@/components/features/HomeIcons'
 import { LanguagePair } from '@/components/features/LanguagePair'
 import { Logo } from '@/components/features/Logo'
 import { useOverlayLock } from '@/components/features/useOverlayLock'
-import { GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
+import { COLLECTIONS_FIELD_ID, GALLICA_ADVANCED, gallicaResultsUrl } from '@/lib/gallica'
 import { typography } from '@/styles/typography'
 
 const RESOURCES = [
@@ -166,21 +166,10 @@ export function SearchPanel({
       }
     }
 
-    const scrollY = window.scrollY
+    // Le défilement est bloqué sans déplacer la page : la barre compacte reste en haut, le volet se pose dessous.
     const html = document.documentElement
-    const body = document.body
-    const previous = {
-      htmlOverflow: html.style.overflow,
-      bodyOverflow: body.style.overflow,
-      position: body.style.position,
-      top: body.style.top,
-      width: body.style.width,
-    }
+    const previousOverflow = html.style.overflow
     html.style.overflow = 'hidden'
-    body.style.overflow = 'hidden'
-    body.style.position = 'fixed'
-    body.style.top = `-${scrollY}px`
-    body.style.width = '100%'
 
     const bar = document.querySelector('header .header-bar')
     if (bar) setSheetTop(bar.getBoundingClientRect().bottom)
@@ -192,12 +181,7 @@ export function SearchPanel({
     return () => {
       document.removeEventListener('keydown', onKey)
       for (const el of locked) el.removeAttribute('inert')
-      html.style.overflow = previous.htmlOverflow
-      body.style.overflow = previous.bodyOverflow
-      body.style.position = previous.position
-      body.style.top = previous.top
-      body.style.width = previous.width
-      window.scrollTo(0, scrollY)
+      html.style.overflow = previousOverflow
       setSheetTop(0)
     }
   }, [open, wide])
@@ -217,6 +201,17 @@ export function SearchPanel({
       return
     }
     window.open(gallicaResultsUrl(term), '_blank', 'noopener,noreferrer')
+  }
+
+  /** Une seule barre Gallica par page : sur Collections, un lien ferme le panneau et mène au champ de la page. */
+  const fieldOnPage = pathname === '/collections'
+  const goToPageField = () => {
+    onClose()
+    // Après la fermeture : la page n'est plus verrouillée et peut recevoir le curseur.
+    window.setTimeout(() => {
+      window.scrollTo(0, 0)
+      document.getElementById(COLLECTIONS_FIELD_ID)?.focus()
+    }, 0)
   }
 
   if (!open) return null
@@ -284,6 +279,19 @@ export function SearchPanel({
             <h2 id={collectionsTitleId} className={typography.heading}>
               Rechercher dans nos collections
             </h2>
+            {fieldOnPage ? (
+              <div className="search-screen-action">
+                <button
+                  type="button"
+                  onClick={goToPageField}
+                  className="hit inline-flex min-h-8 items-center gap-2 self-start focus-ring"
+                >
+                  <span className={`${typography.footerTitle} hit-title`}>Nos documents numérisés sur Gallica</span>
+                  <ArrowRight />
+                </button>
+              </div>
+            ) : (
+              <>
             <form className="mt-4" onSubmit={submitCollections}>
               {collectionFields}
             </form>
@@ -299,6 +307,8 @@ export function SearchPanel({
                 <span className="sr-only">, nouvel onglet</span>
               </a>
             </div>
+              </>
+            )}
           </section>
           <section className="search-screen-block" aria-labelledby={resourcesTitleId}>
             <h2 id={resourcesTitleId} className={typography.heading}>
@@ -410,6 +420,17 @@ export function SearchPanel({
           <h2 id={collectionsTitleId} className={typography.heading}>
             Rechercher dans nos collections
           </h2>
+          {fieldOnPage ? (
+            <button
+              type="button"
+              onClick={goToPageField}
+              className="hit mt-2 inline-flex min-h-11 items-center gap-2 self-start focus-ring"
+            >
+              <span className={`${typography.footerTitle} hit-title`}>Nos documents numérisés sur Gallica</span>
+              <ArrowRight />
+            </button>
+          ) : (
+            <>
           <form
             className="mt-4"
             onSubmit={(event) => {
@@ -442,6 +463,8 @@ export function SearchPanel({
             <ExternalMark />
             <span className="sr-only">, nouvel onglet</span>
           </a>
+            </>
+          )}
         </section>
 
         <div className="h-px bg-[rgb(var(--color-border))]" />

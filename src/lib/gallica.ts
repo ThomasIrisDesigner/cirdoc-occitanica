@@ -12,3 +12,6 @@ export function gallicaResultsUrl(term: string) {
   })
   return `https://gallica.bnf.fr/services/engine/search/sru?${params}`
 }
+
+/** Champ de recherche de la page Collections, la seule barre Gallica de cette page. */
+export const COLLECTIONS_FIELD_ID = 'recherche-collections'
